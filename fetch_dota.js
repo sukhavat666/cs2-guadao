@@ -22,7 +22,7 @@ const path = require('path');
 
 const BASE = 'https://dotaledger.com';
 const OUT = path.join(__dirname, 'dotadata.js');
-const CONCURRENCY = 5;
+const CONCURRENCY = 8;             // 云端境外 IP 访问较慢，提高并发缩短总时长（源站可承受）
 const TOTAL_PAGES = 1160;         // 多抓几页兜底，实际到重复即停
 const PER_PAGE = 35;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -140,7 +140,7 @@ async function main() {
     let page = 1, failed = 0, consecutiveEmpty = 0;
     const t0 = Date.now();
 
-    const MAX_RUN_MS = 14 * 60 * 1000;  // 整体硬上限 14 分钟（源站偶发限流变慢，留足时间抓全；配合定时任务 15 分钟超时）
+    const MAX_RUN_MS = 20 * 60 * 1000;  // 整体硬上限 20 分钟（GitHub Actions 境外 IP 访问源站慢，留足时间抓全；workflow timeout 25 分钟）
     async function worker() {
         while (page <= TOTAL_PAGES && Date.now() - t0 < MAX_RUN_MS) {
             const p = page++;

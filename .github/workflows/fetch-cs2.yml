@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: 检出 gh-pages 分支（含最新数据）
+      - name: 检出 main 分支（含最新数据）
         uses: actions/checkout@v4
         with:
           ref: main
