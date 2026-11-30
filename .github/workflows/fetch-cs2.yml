@@ -4,7 +4,7 @@ name: 抓取 CS2 挂刀行情
 # 完全在 GitHub 云端运行，不依赖本地沙箱是否休眠。
 on:
   schedule:
-    - cron: '5,15,25,35,45,55 * * * *'   # UTC，每 10 分钟
+    - cron: '*/10 * * * *'   # UTC，每 10 分钟
   workflow_dispatch:          # 允许手动触发测试
 
 # CS2 独立锁：不与 DOTA2 串行。DOTA2 抓取慢(可达20分钟)，共用锁会挡住 CS2 的10分钟更新
@@ -28,7 +28,7 @@ jobs:
       - name: 安装 Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'   # puppeteer-core 25.x 要求 >=22.12，用20会偶发Chrome启动超时
           cache: npm
 
       - name: 安装依赖
@@ -38,7 +38,12 @@ jobs:
         run: echo "CHROME_PATH=$(which google-chrome || which chromium || which chromium-browser)" >> $GITHUB_ENV
 
       - name: 抓取 CSQAQ 行情
-        run: node fetch_data.js
+        run: |
+          for i in 1 2; do
+            if node fetch_data.js; then exit 0; fi
+            echo "抓取失败，重试 $i/2"; sleep 10
+          done
+          exit 1
 
       - name: 提交数据变更
         run: |
