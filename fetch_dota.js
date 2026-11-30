@@ -161,7 +161,8 @@ async function main() {
 
     const items = [...all.values()].sort((a, b) => a.ratio - b.ratio);
     const meta = {
-        fetched_at: new Date().toLocaleString('zh-CN', { hour12: false }).replace(/\//g, '-'),
+        // 统一记为北京时间(UTC+8)，避免 GitHub Actions 的 UTC 时区显示成"凌晨"
+        fetched_at: new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 19).replace('T', ' '),
         count: items.length,
         source: 'dotaledger.com (/items 全量分页)',
         currency: 'USD',
