@@ -43,20 +43,23 @@ function steamToHand(p) {
 async function collect(browser, { interceptLow, maxPages, label }) {
     const page = await browser.newPage();
     await page.setViewport({ width: 1440, height: 1000 });
-    if (interceptLow) {
-        await page.setRequestInterception(true);
-        page.on('request', req => {
-            if (/exchange_detail/.test(req.url())) {
-                try {
-                    const body = JSON.parse(req.postData() || '{}');
-                    body.min_price = 0.01;
-                    body.max_price = 1;
-                    req.continue({ postData: JSON.stringify(body) });
-                } catch (e) { req.continue(); }
-            } else req.continue();
-        });
-    }
-    const pages = new Map();
+    // 两轮都开启请求拦截：低价轮改价格区间；失败页补抓时改写 page_index 精确重抓指定页
+    await page.setRequestInterception(true);
+
+    const pages = new Map();        // page_index -> 数据
+    let overridePage = null;        // 非 null 时强制把 exchange_detail 的 page_index 改写为该值
+
+    page.on('request', req => {
+        if (/exchange_detail/.test(req.url())) {
+            try {
+                const body = JSON.parse(req.postData() || '{}');
+                if (interceptLow) { body.min_price = 0.01; body.max_price = 1; }
+                if (overridePage != null) body.page_index = overridePage;
+                req.continue({ postData: JSON.stringify(body) });
+            } catch (e) { req.continue(); }
+        } else req.continue();
+    });
+
     page.on('response', async r => {
         if (!/exchange_detail/.test(r.url())) return;
         try {
@@ -71,33 +74,64 @@ async function collect(browser, { interceptLow, maxPages, label }) {
     await new Promise(r => setTimeout(r, 2200));
     console.log(`[${label}] 初始页:`, pages.size);
 
-    // 逐页点击「下一页」顺序推进：每页确认拿到数据再前进，丢了就重试（应对风控偶发空响应）
+    // 触发一次行情请求：优先点「下一页」，到末页则点「上一页」。返回是否成功触发。
+    const trigger = () => page.evaluate(() => {
+        for (const sel of ['.ant-pagination-next', '.ant-pagination-prev']) {
+            const el = document.querySelector(sel);
+            if (el && !el.classList.contains('ant-pagination-disabled')) {
+                (el.querySelector('a') || el).click();
+                return true;
+            }
+        }
+        return false;
+    });
+
+    // ① 顺序翻页：收集 1..maxPages
     let cursor = 1;
     let stall = 0;
+    let reachable = maxPages;   // 数据源实际可达最大页；提前翻到头时缩小，避免补抓不存在的页
     while (cursor < maxPages) {
         const target = cursor + 1;
         if (pages.has(target)) { cursor = target; stall = 0; continue; }
-
-        const ok = await page.evaluate(() => {
-            const el = document.querySelector('.ant-pagination-next');
-            if (el && !el.classList.contains('ant-pagination-disabled')) { (el.querySelector('a') || el).click(); return true; }
-            return false;
-        });
-        if (!ok) { console.log(`[${label}] 无「下一页」控件，停在 ${cursor}`); break; }
+        const ok = await trigger();
+        if (!ok) { console.log(`[${label}] 无可用翻页控件，停在 ${cursor}`); reachable = cursor; break; }
         await new Promise(r => setTimeout(r, 700 + stall * 500));
-
         if (pages.has(target)) { cursor = target; stall = 0; }
         else {
             stall++;
-            if (stall >= 4) { console.log(`[${label}] 第${target}页连续${stall}次失败，跳过继续`); cursor = target; stall = 0; }
+            if (stall >= 3) {
+                console.log(`[${label}] 第${target}页连续${stall}次失败，留待补抓`);
+                cursor = target; stall = 0;
+            }
         }
         if (target % 10 === 0) console.log(`  [${label}] 到第${target}页, 累计${pages.size}页`);
     }
+    console.log(`[${label}] 首轮完成: ${pages.size} 页 / 目标 ${maxPages} 页`);
+
+    // ② 补抓失败页：拦截请求把 page_index 强制改写成缺页号，精确重抓，不再直接丢弃
+    const missing = [];
+    for (let p = 1; p <= reachable; p++) if (!pages.has(p)) missing.push(p);
+    if (missing.length) {
+        console.log(`[${label}] 补抓缺失页: ${missing.join(',')}`);
+        for (const p of missing) {
+            let got = pages.has(p);
+            for (let attempt = 1; attempt <= 4 && !got; attempt++) {
+                overridePage = p;
+                const ok = await trigger();
+                if (!ok) break;
+                await new Promise(r => setTimeout(r, 900 + attempt * 400));
+                got = pages.has(p);
+            }
+            overridePage = null;
+            console.log(`  [${label}] 补抓第${p}页 ${got ? '成功' : '失败'}`);
+            await new Promise(r => setTimeout(r, 300));
+        }
+    }
+
     console.log(`[${label}] 完成: ${pages.size} 页`);
     await page.close();
     return pages;
 }
-
 function classify(x) {
     const low = (x.market_hash_name || '').toLowerCase();
     const nm = x.name || '';
@@ -117,9 +151,9 @@ async function main() {
     });
 
     // ① 主流区间（大中小件 + 常规印花）
-    const pMain = await collect(browser, { interceptLow: false, maxPages: 30, label: '主流' });
+    const pMain = await collect(browser, { interceptLow: false, maxPages: 60, label: '主流' });
     // ② 低价区间（几毛钱的低折扣印花）
-    const pLow = await collect(browser, { interceptLow: true, maxPages: 22, label: '低价印花' });
+    const pLow = await collect(browser, { interceptLow: true, maxPages: 45, label: '低价印花' });
     await browser.close();
 
     // 合并两轮，去重
