@@ -1,0 +1,52 @@
+name: 抓取 DOTA2 挂刀行情
+
+# 每天抓取 dotaledger 全量 DOTA2 行情（源站每天更新），更新 dotadata.js 并推送到 gh-pages。
+on:
+  schedule:
+    - cron: '30 0 * * *'     # UTC 00:30 = 北京时间 08:30
+  workflow_dispatch:          # 允许手动触发测试
+
+# 全局串行：与 CS2 共用同一个 group，避免两个任务同时 force push 互相覆盖
+concurrency:
+  group: guadao-pages-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: 检出 gh-pages 分支（含最新数据）
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 抓取 dotaledger 全量行情
+        run: node fetch_dota.js
+
+      - name: 提交数据变更（单快照覆盖，避免仓库历史膨胀）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          CURRENT=$(git rev-parse HEAD:dotadata.js 2>/dev/null || echo "")
+          NEW=$(git hash-object dotadata.js)
+          if [ "$CURRENT" = "$NEW" ]; then
+            echo "DOTA2 数据无变化，跳过提交"
+            exit 0
+          fi
+          git checkout --orphan _snapshot
+          git add -A
+          git commit -m "DOTA2 行情 $(date -u +'%Y-%m-%d %H:%M UTC') [skip ci]"
+          git push --force origin HEAD:main

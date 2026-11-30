@@ -1,0 +1,11 @@
+{
+  "name": "cs2-guadao",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.18.1"
+  }
+}

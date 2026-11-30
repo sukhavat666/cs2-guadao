@@ -1,0 +1,56 @@
+name: 抓取 CS2 挂刀行情
+
+# 每 10 分钟抓取 CSQAQ 挂刀行情，更新 realdata.js 并推送到 gh-pages。
+# 完全在 GitHub 云端运行，不依赖本地沙箱是否休眠。
+on:
+  schedule:
+    - cron: '*/10 * * * *'   # UTC，每 10 分钟
+  workflow_dispatch:          # 允许手动触发测试
+
+# 全局串行：与 DOTA2 共用同一个 group，避免两个任务同时 force push 互相覆盖
+concurrency:
+  group: guadao-pages-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 检出 gh-pages 分支（含最新数据）
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 定位 Chrome（ubuntu-latest 预装 Google Chrome）
+        run: echo "CHROME_PATH=$(which google-chrome || which chromium || which chromium-browser)" >> $GITHUB_ENV
+
+      - name: 抓取 CSQAQ 行情
+        run: node fetch_data.js
+
+      - name: 提交数据变更（单快照覆盖，避免仓库历史膨胀）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          CURRENT=$(git rev-parse HEAD:realdata.js 2>/dev/null || echo "")
+          NEW=$(git hash-object realdata.js)
+          if [ "$CURRENT" = "$NEW" ]; then
+            echo "CS2 数据无变化，跳过提交"
+            exit 0
+          fi
+          git checkout --orphan _snapshot
+          git add -A
+          git commit -m "CS2 行情 $(date -u +'%Y-%m-%d %H:%M UTC') [skip ci]"
+          git push --force origin HEAD:main

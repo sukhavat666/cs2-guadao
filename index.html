@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS2 挂刀推荐 · 饰品筛选排名系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 顶部 -->
+        <header class="header">
+            <div class="header-inner">
+                <div class="brand">
+                    <div class="brand-icon"><span class="blade">刀</span></div>
+                    <div>
+                        <h1 id="siteTitle">CS2 挂刀推荐系统</h1>
+                        <p id="siteSubtitle">按「比例 · 流通性」双维度智能筛选，找出最适合挂刀的饰品</p>
+                    </div>
+                </div>
+                <div class="game-switch" id="gameSwitch">
+                    <button class="game-tab active" data-game="cs2">CS2</button>
+                    <button class="game-tab" data-game="dota">DOTA2</button>
+                </div>
+                <div class="header-actions">
+                    <div class="header-badge" id="dataBadge">
+                        <span class="dot"></span> 真实行情加载中…
+                    </div>
+                    <button class="update-btn" id="updateBtn" title="重新载入云端最新行情（云端每10分钟自动抓取）">
+                        <span class="update-btn-icon">↻</span><span class="update-btn-label" id="updateBtnLabel">立即更新</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 数据来源条 -->
+        <div class="source-bar" id="sourceBar"></div>
+
+        <!-- 统计概览 -->
+        <section class="stats" id="stats"></section>
+
+        <!-- 主内容 -->
+        <div class="layout">
+            <!-- 左侧筛选 -->
+            <aside class="sidebar">
+                <div class="panel">
+                    <div class="panel-title">
+                        <span>筛选条件</span>
+                        <button class="btn-reset" id="resetBtn">重置</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>饰品类型</label>
+                        <div class="type-chips" id="typeChips"></div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>饰品规格</label>
+                        <div class="type-chips" id="sizeChips"></div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>比例上限 <span class="hint">越低利润空间越大</span></label>
+                        <div class="range-row">
+                            <input type="range" id="ratioMax" min="0.65" max="1" step="0.01" value="1">
+                            <span class="range-value" id="ratioMaxVal">1.00</span>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>最低求购单数 <span class="hint">Steam 求购深度，T+7 硬门槛</span></label>
+                        <div class="range-row">
+                            <input type="range" id="bidMin" min="0" max="50000" step="500" value="3000">
+                            <span class="range-value" id="bidMinVal">3000</span>
+                        </div>
+                        <p class="weight-note" style="margin-top:6px">这是 Steam 市场的求购单量——砸求购单出货时能接住多少货。求购单越多，7 天后越好出手。低于此值的不管比例多低都不推荐。</p>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>最低流通性 <span class="hint">越高越容易卖出</span></label>
+                        <div class="range-row">
+                            <input type="range" id="liqMin" min="0" max="100" step="5" value="0">
+                            <span class="range-value" id="liqMinVal">0</span>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>价格范围 <span class="hint">BUFF 现价买入成本 ¥</span></label>
+                        <div class="range-row">
+                            <input type="range" id="priceMax" min="1" max="20000" step="1" value="20000">
+                            <span class="range-value" id="priceMaxVal">2万</span>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>搜索饰品</label>
+                        <input type="text" id="searchInput" class="search-input" placeholder="输入名称，如：蝴蝶刀">
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-title"><span>排名权重</span></div>
+                    <div class="filter-group">
+                        <label>比例权重 <span class="hint" id="wRatioVal">40%</span></label>
+                        <input type="range" id="wRatio" min="0" max="100" step="5" value="40" class="weight-range">
+                    </div>
+                    <div class="filter-group">
+                        <label>流通性权重 <span class="hint" id="wLiqVal">60%</span></label>
+                        <input type="range" id="wLiq" min="0" max="100" step="5" value="60" class="weight-range">
+                    </div>
+                    <p class="weight-note">默认流通优先（T+7 下能卖出比差价更重要）。两项自动归一化，可拖动调整。</p>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-title"><span>数据管理</span></div>
+                    <div class="filter-group">
+                        <button class="data-btn" id="importBtn">导入我的数据</button>
+                        <button class="data-btn ghost" id="exportBtn">导出当前数据</button>
+                        <button class="data-btn ghost" id="restoreBtn">恢复原始数据</button>
+                        <p class="weight-note">支持 CSV / JSON。导入后自动重算比例、利润与排名。</p>
+                    </div>
+                </div>
+
+                <div class="panel guide-panel">
+                    <div class="panel-title"><span>挂刀说明</span></div>
+                    <ul class="guide-list">
+                        <li><b>T+7 前提</b>：买入后 7 天才能卖出，差价再大、卖不掉就是纸面利润。</li>
+                        <li><b>三平台比价</b>：买入价取 <b>BUFF / 悠悠有品 / C5 现价最低者</b>（吃卖单立刻拿货）。<b>C5：CSQAQ 数据源无该平台字段</b>，故实际只比 BUFF 与悠悠，有 C5 数据时脚本会自动纳入。</li>
+                        <li><b>卖出</b>＝Steam <b>最高求购价</b>（砸求购单，不是挂单在售价）。</li>
+                        <li><b>到手</b>＝求购价扣 Steam 真实手续费：交易费 5%＋CS2 游戏费 10%，<b>每笔各最低约 ¥0.07</b>。低价件两笔都触底＝固定扣约 ¥0.14（如求购 ¥0.24 → 到手 ¥0.10），高价件才按 15% 比例扣。<b>注意：这是「按最高价成交1件」的单价</b>。</li>
+                        <li><b>比例</b>＝最低买入价÷到手余额（与 CSQAQ 官网一致，越低越好）；<b>利润</b>＝到手余额−买入价。</li>
+                        <li class="guide-warn"><b>⚠ 求购量会失真</b>：CSQAQ 只给「最高求购价＋求购总量(所有价位相加)」。Steam 求购是<b>阶梯式</b>的——最高价那档往往只有几单，绝大多数堆在更低价位。<b>求购量≠能按最高价成交的量</b>，砸穿顶档后要按更低档成交，实际到手低于「到手」列。本表用「求购总量÷成交量」标注风险：<span class="bid-health bh-ok">✓</span>正常 / <span class="bid-health bh-warn">偏高</span>＞20 / <span class="bid-health bh-risk">虚高</span>＞100。</li>
+                        <li><b>印花</b>是低折扣高发区：单价越小、越容易出深折，点右上「🎯 印花专区」只看印花。</li>
+                        <li><b>购买辅助</b>：每行「BUFF/悠悠/C5/Steam」按饰品名直达对应平台搜索页，「复制名/复制价」把名称和买入目标价复制到剪贴板，方便你粘贴下单。<b>仅跳转和复制，不登录、不下单、不碰账号</b>；各平台命名可能与本站略有差异，搜不到就用「复制名」自行搜索。</li>
+                        <li>数据来自 CSQAQ 挂刀行情，<b>云端每 10 分钟自动抓取更新</b>（GitHub Actions 定时，无需开着本地），时间见顶部；点「立即更新」可重新载入最新。行情随时变，务必自行核实。</li>
+                        <li class="guide-dota"><b>🌐 DOTA2 专区</b>：点顶部切换到 DOTA2。数据源为 <b>dotaledger.com</b>（全量 4 万+ 饰品，源站每天更新）。<b>海外盘、美元计价</b>：买入取 DMarket/Skinport 等第三方最低挂价，卖出取 Steam 最高求购价，到手按 Steam 手续费 5%＋DOTA2 费 10%（每笔最低 $0.01）扣，流通性用 30 天成交量。<b>与 CS2 人民币 BUFF 盘口径不同，比例数字勿直接比较</b>。点「立即更新」可手动重抓全量（约 6 分钟）。</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- 右侧内容 -->
+            <main class="main">
+                <!-- 排序栏 -->
+                <div class="toolbar">
+                    <div class="toolbar-left">
+                        <label>排序：</label>
+                        <select id="sortBy">
+                            <option value="score">综合评分</option>
+                            <option value="ratio">比例（低→高）</option>
+                            <option value="liquidity">流通性（高→低）</option>
+                            <option value="profit">预估利润（高→低）</option>
+                            <option value="profitRate">利润率（高→低）</option>
+                            <option value="ask">最低售价（高→低）</option>
+                        </select>
+                        <button class="sticker-only" id="stickerOnly">🎯 印花专区</button>
+                    </div>
+                    <div class="toolbar-right">
+                        <span class="auto-refresh" id="autoRefresh" title="云端 GitHub Actions 每10分钟自动抓取 CSQAQ 行情">☁ 云端更新中</span>
+                        <button class="view-toggle" id="refreshNow" title="立即重抓最新行情">↻ 刷新</button>
+                        <span class="result-count" id="resultCount">共 0 件</span>
+                        <button class="view-toggle" id="viewToggle">视图：表格</button>
+                    </div>
+                </div>
+
+                <!-- 散点图 -->
+                <div class="panel chart-panel">
+                    <div class="panel-title">
+                        <span>比例 × 流通性 分布图</span>
+                        <span class="chart-legend">气泡大小 = 预估利润 · 越靠左上越优</span>
+                    </div>
+                    <div class="chart-wrap">
+                        <svg id="scatter" viewBox="0 0 800 340" preserveAspectRatio="xMidYMid meet"></svg>
+                    </div>
+                </div>
+
+                <!-- 列表 -->
+                <div class="panel list-panel">
+                    <div id="tableWrap"></div>
+                    <div id="cardWrap" class="card-wrap hidden"></div>
+                    <div class="empty-state hidden" id="emptyState">
+                        <div class="empty-icon">📭</div>
+                        <p id="emptyHint">当前没有饰品数据。点左侧「导入我的数据」，把你核实过的真实价格粘贴进来即可开始排名。</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <p>数据来源：CSQAQ 挂刀行情，<b>每 3 分钟自动更新</b>（抓取时间见顶部），价格人民币 CNY。买入按 BUFF/悠悠有品/C5 现价取最低（CSQAQ 无 C5 字段时只比 BUFF 与悠悠），卖出按 Steam 最高求购价（非挂单在售价），到手按 Steam 真实手续费计算（交易费5%+游戏费10%，每笔各最低约¥0.07，低价件固定扣约¥0.14，如求购¥0.24→到手¥0.10），比例=最低买入价÷到手余额（与官网一致），利润=到手−买入。<b>⚠ 关键风险：CSQAQ 的求购量为「所有价位求购相加的总量」，而 Steam 求购是阶梯式的，最高求购价那一档通常只有极少单；本表的「到手/利润」是按最高价成交单件的理想值，砸穿顶档后实际到手会更低。求购总量÷成交量比值越高，「虚高」风险越大（标签：✓正常/偏高/虚高）。</b>CS 市场 T+7，价格与深度随时变动；本表仅作筛选参考，实际能否成交、到手价与提现成本请自行核实。</p>
+        </footer>
+    </div>
+
+    <!-- 导入弹窗 -->
+    <div class="modal hidden" id="importModal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3>导入饰品数据</h3>
+                <button class="modal-close" id="closeModal">×</button>
+            </div>
+            <p class="modal-desc">每行一条，CSV 格式：<code>名称,类型,规格,磨损,Steam求购价,BUFF现价,悠悠现价,C5现价,最低价来源,求购单数,成交量,在售数量</code><br><b>买入价</b>=三平台现价最低者；<b>Steam求购价</b>=砸求购单卖出，到手按 Steam 真实手续费算（交易费5%+游戏费10%，每笔各最低约¥0.07，低价件固定扣约¥0.14）；比例=买入价÷到手。C5 无数据可留空。规格填「大件/中件/小件」。<b>流通性按求购单数+成交量+在售数自动算</b>；也可粘贴 JSON 数组（name/type/size/wear/steam/buff/yyyp/c5/bidCount/volume/listings）。带表头首行自动跳过。</p>
+            <textarea id="importText" spellcheck="false" placeholder="蝴蝶刀 | 渐变之色,刀具,大件,崭新出厂,13800,10350,48,165,120&#10;印花 | 2025布达佩斯,印花,小件,崭新出厂,0.07,0.03,1352,420,1500"></textarea>
+            <p class="modal-error hidden" id="importError"></p>
+            <div class="modal-actions">
+                <button class="btn-primary" id="doImport">导入并应用</button>
+                <button class="btn-secondary" id="cancelImport">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="realdata.js"></script>
+    <script src="dotadata.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
