@@ -199,9 +199,10 @@ async function main() {
     items.sort((a, b) => a.officialRatio - b.officialRatio);
     const nStamp = items.filter(d => d.type === '印花').length;
 
-    const now = new Date();
+    // 统一记为北京时间(UTC+8)：GitHub Actions 服务器时区是 UTC，直接用本地时间会显示成"凌晨"，误导用户
+    const now = new Date(Date.now() + 8 * 60 * 60 * 1000);
     const pad = n => String(n).padStart(2, '0');
-    const fetched = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    const fetched = `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}-${pad(now.getUTCDate())} ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())}`;
     const out = {
         meta: {
             source: 'CSQAQ 挂刀行情 (csqaq.com/exchange · /proxies/api/v1/info/exchange_detail)',
