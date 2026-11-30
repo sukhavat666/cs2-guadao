@@ -52,14 +52,14 @@ function switchGame(game) {
     META = src.meta;
     RAW = REAL.map(d => ({ ...d }));
     DATA = RAW.map(enrich);
-    // 门槛口径重置：CS2 求购单数 3000；DOTA2 30天成交量 50
+    // 门槛口径重置：CS2 有效求购量 300；DOTA2 30天成交量 50
     state.type = '全部'; state.size = '全部'; state.ratioMax = 1;
-    state.bidMin = game === 'dota' ? 50 : 3000;
+    state.bidMin = game === 'dota' ? 50 : 300;
     state.liqMin = 0; state.priceMax = 20000; state.search = '';
     state.sortBy = 'score'; state.wRatio = 40; state.wLiq = 60;
     // 同步控件
     $('bidMin').max = game === 'dota' ? 5000 : 50000;
-    $('bidMin').step = game === 'dota' ? 10 : 500;
+    $('bidMin').step = game === 'dota' ? 10 : 50;
     $('bidMin').value = state.bidMin; $('bidMinVal').textContent = state.bidMin;
     $('ratioMax').value = 1; $('ratioMaxVal').textContent = '1.00';
     $('liqMin').value = 0; $('liqMinVal').textContent = '0';
@@ -99,7 +99,19 @@ function enrich(d) {
         : toHand - d.purchase;
     const profit = Math.abs(profitRaw) < 10 ? Math.round(profitRaw * 100) / 100 : Math.round(profitRaw);
     const profitRate = profit / d.purchase;
-    // 流通性（T+7 关键）：求购单深度为主 + 成交量 + 在售数
+    // 有效求购量：CSQAQ 只给「最高求购价 + 所有价位求购总量」，其中大量求购单
+    // 实际低于买入价，砸到那些档位是亏损的；用「利润空间 × 深度健康度」保守折算。
+    //   marginFactor = clamp((1 - 比例)/0.3, 0, 1)：比例≤0.7 不打折，比例≥1 归零
+    //   healthFactor = risk 0.2 / warn 0.5 / ok 1（求购总量÷成交量虚高折扣）
+    // DOTA2 口径是 30 天成交量，无求购阶梯问题，保持原值。
+    const rawBid = Number(d.bidCount) || 0;
+    let effectiveBid = rawBid;
+    if (d.game !== 'dota') {
+        const marginFactor = clamp((1 - ratio) / 0.3, 0, 1);
+        const healthFactor = d.bidHealth === 'risk' ? 0.2 : d.bidHealth === 'warn' ? 0.5 : 1;
+        effectiveBid = Math.round(rawBid * marginFactor * healthFactor);
+    }
+    // 流通性（T+7 关键）：有效求购单深度为主 + 成交量 + 在售数
     // 求购单越多，能吃进的货越多、7天后越好出手；这是薄盘/厚盘的核心区分
     let liquidity = d.liquidity;
     if (liquidity == null || isNaN(liquidity)) {
@@ -111,7 +123,7 @@ function enrich(d) {
             const listScore = clamp(Math.log10(list + 1) / Math.log10(500), 0, 1) * 100;
             liquidity = Math.round(volScore * 0.8 + listScore * 0.2);
         } else {
-            const bidN = Number(d.bidCount) || 0;       // Steam 求购单数（深度，量级几千~几万）
+            const bidN = effectiveBid;                  // 有效求购单数（按利润空间/虚高折扣）
             const vol = Number(d.volume) || 0;          // 日成交量
             const list = Number(d.listings) || 0;       // 在售数
             // Steam 求购数：log 刻度，100→~40分，1000→~60分，10000→~80分，50000+→满分
@@ -123,7 +135,7 @@ function enrich(d) {
     }
     // 比例得分：最低现价÷到手余额 0.15→满分，0.65→0分（低价印花可达0.15深折）
     const ratioScore = clamp((0.65 - ratio) / 0.5, 0, 1) * 100;
-    return { ...d, toHand, ratio, profit, profitRate, liquidity, ratioScore };
+    return { ...d, toHand, ratio, profit, profitRate, rawBid, effectiveBid, liquidity, ratioScore };
 }
 let RAW = REAL.map(d => ({ ...d }));   // 原始副本，供"恢复原始数据"用
 let DATA = RAW.map(enrich);
@@ -134,7 +146,7 @@ const state = {
     type: '全部',
     size: '全部',
     ratioMax: 1,
-    bidMin: 3000,        // T+7 硬门槛：最低 Steam 求购单数（深度）；DOTA2 切到 30 天成交量口径
+    bidMin: 300,         // T+7 硬门槛：最低「有效求购量」（已按利润空间/虚高折算）；DOTA2 切到 30 天成交量口径
     liqMin: 0,
     priceMax: 20000,
     search: '',
@@ -286,7 +298,7 @@ function getResults() {
         (state.type === '全部' || d.type === state.type) &&
         (state.size === '全部' || d.size === state.size) &&
         d.ratio <= state.ratioMax + 1e-9 &&
-        (Number(d.bidCount) || 0) >= state.bidMin &&   // T+7 硬门槛：求购单深度
+        d.effectiveBid >= state.bidMin &&   // T+7 硬门槛：有效求购量（已折算）
         d.liquidity >= state.liqMin &&
         d.purchase <= state.priceMax &&
         d.name.toLowerCase().includes(state.search.toLowerCase())
@@ -440,7 +452,7 @@ function renderTable(list) {
     const isDota = state.game === 'dota';
     const head = `<thead><tr>
         <th>#</th><th>饰品名称</th><th>类型</th><th>规格</th><th>比例</th><th>最低售价(买入)</th>
-        <th>Steam求购价</th><th>到手</th><th>预估利润</th><th>${isDota ? '30天成交' : '求购总量⚠'}</th><th>流通性</th><th>综合评分</th><th>建议</th><th>购买辅助</th>
+        <th>Steam求购价</th><th>到手</th><th>预估利润</th><th>${isDota ? '30天成交' : '有效求购 / 总量⚠'}</th><th>流通性</th><th>综合评分</th><th>建议</th><th>购买辅助</th>
     </tr></thead>`;
     const rows = list.map((d, i) => {
         const rec = recForScore(d.score);
@@ -463,7 +475,9 @@ function renderTable(list) {
             <td class="num" title="Steam最高求购价 ${fmtY(d.steam)}（阶梯买单顶格价，该档可能仅几单）。${d.steamSell != null ? 'Steam在售价 ' + fmtY(d.steamSell) + ' · 价差 ' + fmtY(d.steamSell - d.steam) : ''}">${fmtY(d.steam)}</td>
             <td class="num dim" title="到手=最高求购价扣手续费后的单价。⚠ 这是「每按最高价成交1件」的到手，不是总量能成交的金额：Steam求购阶梯式，最高价档可能只有几单，砸穿后要按更低价成交，实际到手更低。">${fmtY(d.toHand != null ? d.toHand : steamToHand(d.steam))}</td>
             <td class="num profit" style="color:${c}">${d.profit > 0 ? '+' : ''}${fmtY(d.profit)}</td>
-            <td class="num"><span class="bid-depth ${(Number(d.bidCount)||0) >= 10000 ? 'deep' : (Number(d.bidCount)||0) >= 3000 ? 'mid' : 'thin'}">${Number(d.bidCount)||0} ${isDota ? '件' : '单'}</span>${d.bidHealth ? `<span class="bid-health bh-${d.bidHealth}" title="求购深度健康度：求购总量÷成交量=${d.bidRatio ?? '—'}。${d.bidHealth === 'risk' ? '虚高存疑：求购远大于成交，最高价档可能只有几单' : d.bidHealth === 'warn' ? '偏高：求购多为低价档堆积，最高价可成交量存疑' : '正常：求购与成交匹配度尚可'}">${d.bidHealth === 'risk' ? '虚高' : d.bidHealth === 'warn' ? '偏高' : '✓'}</span>` : ''}</td>
+            <td class="num">${isDota
+                ? `<span class="bid-depth">${Number(d.bidCount)||0} 件</span>`
+                : `<span class="bid-depth ${d.effectiveBid >= 10000 ? 'deep' : d.effectiveBid >= 3000 ? 'mid' : 'thin'}" title="原始求购总量 ${Number(d.rawBid)||0} 单，其中大量低于买入价；有效求购量=原始总量×利润空间系数×健康系数">${d.effectiveBid} 有效</span><span class="dim" style="font-size:11px"> / ${Number(d.rawBid)||0} 总</span>`}${d.bidHealth ? `<span class="bid-health bh-${d.bidHealth}" title="求购深度健康度：求购总量÷成交量=${d.bidRatio ?? '—'}。${d.bidHealth === 'risk' ? '虚高存疑：求购远大于成交，最高价档可能只有几单' : d.bidHealth === 'warn' ? '偏高：求购多为低价档堆积，最高价可成交量存疑' : '正常：求购与成交匹配度尚可'}">${d.bidHealth === 'risk' ? '虚高' : d.bidHealth === 'warn' ? '偏高' : '✓'}</span>` : ''}</td>
             <td class="num"><span class="liq-bar"><span class="liq-bar-inner" style="width:${d.liquidity}%"></span></span>${Math.round(d.liquidity)}</td>
             <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-bar-inner" style="width:${d.score}%;background:${c}"></div></div><span class="score-num" style="color:${c}">${d.score.toFixed(0)}</span></div></td>
             <td><span class="recommend ${rec.cls}">${rec.text}</span></td>
@@ -488,7 +502,7 @@ function renderCards(list) {
                 <div class="card-metric"><div class="k">最低售价</div><div class="v">${fmtY(d.purchase)}<small style="font-size:10px;color:#8b98a9"> ${d.bestPlatform}</small></div></div>
                 <div class="card-metric"><div class="k">Steam求购价</div><div class="v">${fmtY(d.steam)}</div></div>
                 <div class="card-metric"><div class="k">预估利润</div><div class="v" style="color:${c}">${fmtY(d.profit)}</div></div>
-                <div class="card-metric"><div class="k">求购总量${d.bidHealth ? ` <span class="bid-health bh-${d.bidHealth}">${d.bidHealth === 'risk' ? '虚高' : d.bidHealth === 'warn' ? '偏高' : '✓'}</span>` : ''}</div><div class="v" style="color:#bc8cff">${Number(d.bidCount)||0} 单</div></div>
+                <div class="card-metric"><div class="k">有效求购量${d.bidHealth ? ` <span class="bid-health bh-${d.bidHealth}">${d.bidHealth === 'risk' ? '虚高' : d.bidHealth === 'warn' ? '偏高' : '✓'}</span>` : ''}</div><div class="v" style="color:#bc8cff">${d.effectiveBid} <small style="font-size:10px;color:#8b98a9">/ 总 ${Number(d.rawBid)||0}</small></div></div>
                 <div class="card-metric"><div class="k">流通性</div><div class="v" style="color:#58a6ff">${Math.round(d.liquidity)}</div></div>
             </div>
             ${buyOpsHtml(d, 'card-buy-ops')}
@@ -856,8 +870,8 @@ function bindEvents() {
             state.type = '印花'; state.size = '全部'; state.sortBy = 'ratio'; state.bidMin = 2;
             $('sortBy').value = 'ratio'; $('bidMin').value = 2; $('bidMinVal').textContent = '2';
         } else {
-            Object.assign(state, { type: '全部', size: '全部', sortBy: 'score', bidMin: 3000 });
-            $('sortBy').value = 'score'; $('bidMin').value = 3000; $('bidMinVal').textContent = '3000';
+            Object.assign(state, { type: '全部', size: '全部', sortBy: 'score', bidMin: 300 });
+            $('sortBy').value = 'score'; $('bidMin').value = 300; $('bidMinVal').textContent = '300';
         }
         renderChips(); renderAll();
     };
@@ -867,9 +881,9 @@ function bindEvents() {
 
     $('resetBtn').onclick = () => {
         $('stickerOnly').classList.remove('active');
-        Object.assign(state, { type: '全部', size: '全部', ratioMax: 1, bidMin: 3000, liqMin: 0, priceMax: 20000, search: '', sortBy: 'score', wRatio: 40, wLiq: 60 });
+        Object.assign(state, { type: '全部', size: '全部', ratioMax: 1, bidMin: 300, liqMin: 0, priceMax: 20000, search: '', sortBy: 'score', wRatio: 40, wLiq: 60 });
         $('ratioMax').value = 1; $('ratioMaxVal').textContent = '1.00';
-        $('bidMin').value = 3000; $('bidMinVal').textContent = '3000';
+        $('bidMin').value = 300; $('bidMinVal').textContent = '300';
         $('liqMin').value = 0; $('liqMinVal').textContent = '0';
         $('priceMax').value = 20000; $('priceMaxVal').textContent = '2万';
         $('searchInput').value = ''; $('sortBy').value = 'score';
