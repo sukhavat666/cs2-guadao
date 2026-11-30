@@ -6,9 +6,9 @@ on:
     - cron: '30 0 * * *'     # UTC 00:30 = 北京时间 08:30
   workflow_dispatch:          # 允许手动触发测试
 
-# 全局串行：与 CS2 共用同一个 group，避免两个任务同时 force push 互相覆盖
+# DOTA2 独立锁：抓取慢，不阻塞 CS2 的10分钟更新
 concurrency:
-  group: guadao-pages-deploy
+  group: guadao-dota
   cancel-in-progress: false
 
 permissions:
@@ -36,17 +36,18 @@ jobs:
       - name: 抓取 dotaledger 全量行情
         run: node fetch_dota.js
 
-      - name: 提交数据变更（单快照覆盖，避免仓库历史膨胀）
+      - name: 提交数据变更
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          CURRENT=$(git rev-parse HEAD:dotadata.js 2>/dev/null || echo "")
-          NEW=$(git hash-object dotadata.js)
-          if [ "$CURRENT" = "$NEW" ]; then
+          git add dotadata.js
+          if git diff --cached --quiet; then
             echo "DOTA2 数据无变化，跳过提交"
             exit 0
           fi
-          git checkout --orphan _snapshot
-          git add -A
           git commit -m "DOTA2 行情 $(date -u +'%Y-%m-%d %H:%M UTC') [skip ci]"
-          git push --force origin HEAD:main
+          # 与 CS2 并发 push 时可能冲突，rebase 重试
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            echo "push 冲突，重试 $i"; sleep 3
+          done
