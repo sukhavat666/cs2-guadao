@@ -39,6 +39,42 @@ function steamToHand(p) {
     return p / 1.15;
 }
 
+/**
+ * C5 补充：CSQAQ 数据源没有 C5 现价字段，用 skinpan 的 C5 挂售价补齐。
+ * c5data.js 由 fetch_c5.js 生成（shopName -> {pay:美分, sale:美分}）。
+ * 返回 null 表示无可用 C5 数据，主流程照常（纯 CSQAQ）运行。
+ */
+function loadC5() {
+    try {
+        const file = path.join(__dirname, 'c5data.js');
+        if (!fs.existsSync(file)) return null;
+        const src = fs.readFileSync(file, 'utf8');
+        const m = src.match(/window\.C5DATA\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
+        if (!m) return null;
+        const o = JSON.parse(m[1]);
+        if (!o.prices || !Object.keys(o.prices).length) return null;
+        return o;
+    } catch (e) { return null; }
+}
+
+/**
+ * 动态校准 skinpan 美分 -> 人民币元的汇率 FX。
+ * 用两边共有的 Steam 在售价：CSQAQ.steam_sell_price(元) / skinpan.sale(美分)，取大件(>¥10)中位数，
+ * 避开低价件手续费触底带来的失真。skinpan 的 pay(美分) 乘此 FX 即为 C5 人民币现价。
+ */
+function calibrateFX(raw, c5) {
+    const pairs = [];
+    for (const x of raw) {
+        const sp = c5.prices[x.market_hash_name];
+        if (!sp || !sp.sale) continue;
+        const steamSell = Number(x.steam_sell_price) || 0;
+        if (steamSell > 10) pairs.push(steamSell / sp.sale);
+    }
+    if (pairs.length < 20) return 0.0683; // 样本不足用实测兜底值
+    pairs.sort((a, b) => a - b);
+    return +pairs[Math.floor(pairs.length / 2)].toFixed(6);
+}
+
 // 单轮抓取：interceptLow=true 时把请求价格区间改为 0.01~1 专抓低价印花
 async function collect(browser, { interceptLow, maxPages, label }) {
     const page = await browser.newPage();
@@ -152,16 +188,26 @@ async function main() {
     const raw = [...merged.values()];
     console.log('去重后合计:', raw.length, '件');
 
+    // C5 补充：skinpan 提供 CSQAQ 缺失的 C5 在售价；用 Steam 在售价动态校准汇率
+    const c5src = loadC5();
+    const c5fx = c5src ? calibrateFX(raw, c5src) : null;
+    let c5Matched = 0, c5Cheapest = 0;
+    if (c5src) console.log(`C5 补充已加载 ${Object.keys(c5src.prices).length} 件，汇率FX=${c5fx}（${c5src.fetched_at}）`);
+    else console.log('C5 补充不可用，本轮仅用 CSQAQ 的 BUFF/悠悠价');
+
     const items = [];
     let skippedFlat = 0;   // 卖价≈求购价(无挂刀价差)剔除计数
     for (const x of raw) {
-        // 三比价：BUFF / 悠悠有品现价取最低（C5 数据源无字段）
+        // 三比价：BUFF / 悠悠有品现价取最低；C5 由 skinpan 补充（CSQAQ 本身无此字段）
         const buff = Number(x.buff_sell_price) > 0 ? Number(x.buff_sell_price) : null;
         const yyyp = Number(x.yyyp_sell_price) > 0 ? Number(x.yyyp_sell_price) : null;
-        const c5 = Number(x.c5_sell_price) > 0 ? Number(x.c5_sell_price) : null; // CSQAQ 暂无
+        const c5sp = c5src ? c5src.prices[x.market_hash_name] : null;
+        const c5 = c5sp && c5sp.pay > 0 ? +(c5sp.pay * c5fx).toFixed(3) : null;
+        if (c5 != null) c5Matched++;
         const sellers = [buff, yyyp, c5].filter(v => v != null);
         if (!sellers.length) continue;
         const cost = Math.min(...sellers);
+        if (c5 != null && cost === c5) c5Cheapest++;
         const steamBuy = Number(x.steam_buy_price) || 0;
         const steamSell = Number(x.steam_sell_price) || 0;
         if (!x.name || cost <= 0 || steamBuy <= 0) continue;
@@ -222,12 +268,14 @@ async function main() {
     const fetched = `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}-${pad(now.getUTCDate())} ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())}`;
     const out = {
         meta: {
-            source: 'CSQAQ 挂刀行情 (csqaq.com/exchange · /proxies/api/v1/info/exchange_detail)',
+            source: 'CSQAQ 挂刀行情 (csqaq.com/exchange) + skinpan C5Game 现价补充',
             fetched_at: fetched,
-            fx: '价格均为人民币 CNY，CSQAQ 实时数据',
-            platforms: '买入比价：BUFF / 悠悠有品现价取最低；C5：CSQAQ 数据源未提供该平台价格',
-            note: `买入=BUFF/悠悠现价取最低(吃卖单)；卖出=Steam最高求购价(砸求购单)；到手=求购价扣Steam真实手续费；比例=买入÷到手(与官网一致)；利润=到手−买入。印花 ${nStamp} 件，已剔除「卖价≈求购价」${skippedFlat} 件。`,
-            feeRule: 'Steam交易费5%(最低$0.01)+CS2游戏费10%(最低$0.01)，按约7.1汇率：求购价≤¥0.84扣¥0.14；¥0.84~1.49扣(10%比例+¥0.07)；>¥1.49按15%比例。',
+            fx: '价格均为人民币 CNY；CSQAQ 实时数据，C5 由 skinpan 美分按 Steam 在售价动态换算',
+            platforms: c5src
+                ? `买入比价：BUFF / 悠悠有品 / C5Game 现价取最低（匹配 ${c5Matched} 件，其中 ${c5Cheapest} 件 C5 为最低；C5 源 ${c5src.fetched_at}）`
+                : '买入比价：BUFF / 悠悠有品现价取最低（本轮 C5 补充源不可用）',
+            note: `买入=BUFF/悠悠/C5现价取最低(吃卖单)；卖出=Steam最高求购价(砸求购单)；到手=求购价扣Steam真实手续费；比例=买入÷到手(与官网一致)；利润=到手−买入。印花 ${nStamp} 件，已剔除「卖价≈求购价」${skippedFlat} 件。`,
+            feeRule: 'Steam交易费5%(最低$0.01)+CS2游戏费10%(最低$0.01)，按约7.1汇率：求购价≤¥0.84扣¥0.14；¥0.84~1.49扣(10%比例+¥0.07)；>¥1.49按15%比例。C5 现价来自 skinpan，到手仍按本网站手续费规则计算（未采用 skinpan 的12.65%）。',
             bidNote: '⚠ 求购量失真提示：CSQAQ 只提供「最高求购价 + 求购总量(所有价位相加)」，无法给出每个价位各有多少单。Steam 求购是阶梯式的——最高价那一档往往只有几单，绝大多数求购堆在更低价位。因此「求购量」≠「能按最高价成交的量」。本表用 求购总量/成交量 比值标注风险：比值>20 偏高、>100 虚高存疑。砸求购单时实际到手可能低于「到手」列，务必自行核实。',
             skippedFlat,
             count: items.length,

@@ -37,7 +37,11 @@ jobs:
       - name: 定位 Chrome（ubuntu-latest 预装 Google Chrome）
         run: echo "CHROME_PATH=$(which google-chrome || which chromium || which chromium-browser)" >> $GITHUB_ENV
 
-      - name: 抓取 CSQAQ 行情
+      - name: 抓取 skinpan C5 现价（CSQAQ 缺失的平台补充）
+        continue-on-error: true   # C5 补充失败不影响 CSQAQ 主流程
+        run: node fetch_c5.js
+
+      - name: 抓取 CSQAQ 行情（含 C5 补充）
         run: |
           for i in 1 2; do
             if node fetch_data.js; then exit 0; fi
