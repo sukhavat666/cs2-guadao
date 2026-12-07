@@ -159,31 +159,43 @@ async function main() {
     }
     await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
 
-    const items = [...all.values()].sort((a, b) => a.ratio - b.ratio);
+    const allItems = [...all.values()].sort((a, b) => a.ratio - b.ratio);
     const meta = {
         // 统一记为北京时间(UTC+8)，避免 GitHub Actions 的 UTC 时区显示成"凌晨"
         fetched_at: new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 19).replace('T', ' '),
-        count: items.length,
+        count: 0, // 下面填瘦身后件数
         source: 'dotaledger.com (/items 全量分页)',
         currency: 'USD',
         feeRule: 'Steam交易费5%+DOTA2发行商费10%，每笔向下取整到分、最低$0.01；到手按最高求购价扣费',
-        note: `DOTA2 海外盘：买入=各第三方市场最低挂价(美元)，卖出=Steam最高求购价(砸求购单)，到手=求购价扣Steam真实手续费，比例=买入÷到手，利润=到手−买入，流通性=30天成交量。源站每天更新，共 ${items.length} 件（已剔除卖价≈求购价）。失败页 ${failed}。`,
+        note: '',
         pages: page - 1,
     };
     // 防劣化：若本次抓到的件数明显少于旧数据（<70%），说明抓取不完整，保留旧数据不覆盖
+    // 注意：旧文件可能已被瘦身，比较基准用 meta.totalScanned(全量) 回退到 count，避免基准变小误判
     let prevCount = 0;
     try {
         const old = fs.readFileSync(OUT, 'utf8');
         const mm = old.match(/DOTADATA\s*=\s*(\{.*\})\s*;/);
-        if (mm) prevCount = JSON.parse(mm[1]).meta.count || 0;
+        if (mm) { const om = JSON.parse(mm[1]).meta || {}; prevCount = om.totalScanned || om.count || 0; }
     } catch (e) {}
-    if (prevCount > 0 && items.length < prevCount * 0.70) {
-        console.log(`完成：${items.length} 件，保留旧数据（本次低于旧数据 ${prevCount} 件的70%，疑似抓取不完整），用时 ${((Date.now() - t0) / 1000).toFixed(0)}s，失败页 ${failed}`);
+    if (prevCount > 0 && allItems.length < prevCount * 0.70) {
+        console.log(`完成：全量 ${allItems.length} 件，保留旧数据（本次低于旧数据 ${prevCount} 件的70%，疑似抓取不完整），用时 ${((Date.now() - t0) / 1000).toFixed(0)}s，失败页 ${failed}`);
         return;
     }
-    const js = 'window.DOTADATA = ' + JSON.stringify({ meta, items }) + ';\n';
+
+    // ===== 瘦身：只保留有挂刀价值的 ratio ≤ KEEP_MAX 的件 =====
+    // ratio = 买入÷到手；≥1 表示买入比到手还贵，是亏损件，对挂刀无任何价值
+    // 全量约 1.3 万件里 2/3 都是 ratio>1 的亏损件，砍掉后文件从 4.5MB 降到约 1.2MB
+    const KEEP_MAX = 1.05; // 留一点临界缓冲（1.0~1.05 接近持平，可能仍有人要）
+    const kept = allItems.filter(x => (typeof x.ratio === 'number' ? x.ratio : 99) <= KEEP_MAX);
+    meta.count = kept.length;
+    meta.totalScanned = allItems.length;
+    meta.keepRule = `仅保留 ratio ≤ ${KEEP_MAX} 的有价值件（ratio=买入÷到手，≥1 为亏损件已剔除）`;
+    meta.note = `DOTA2 海外盘：买入=各第三方市场最低挂价(美元)，卖出=Steam最高求购价(砸求购单)，到手=求购价扣Steam真实手续费，比例=买入÷到手，利润=到手−买入，流通性=30天成交量。源站每天更新，全量扫描 ${allItems.length} 件，保留 ratio≤${KEEP_MAX} 的 ${kept.length} 件（亏损件已剔除以加速加载）。失败页 ${failed}。`;
+
+    const js = 'window.DOTADATA = ' + JSON.stringify({ meta, items: kept }) + ';\n';
     fs.writeFileSync(OUT, js, 'utf8');
-    console.log(`完成：${items.length} 件，写入 ${OUT}，用时 ${((Date.now() - t0) / 1000).toFixed(0)}s，失败页 ${failed}`);
-    console.log('比例最低的 3 件：', items.slice(0, 3).map(x => `${x.name} ${x.ratio}`).join(' | '));
+    console.log(`完成：全量 ${allItems.length} 件 → 保留 ${kept.length} 件(ratio≤${KEEP_MAX})，写入 ${OUT}，用时 ${((Date.now() - t0) / 1000).toFixed(0)}s，失败页 ${failed}，文件大小 ${(js.length / 1048576).toFixed(2)}MB`);
+    console.log('比例最低的 3 件：', kept.slice(0, 3).map(x => `${x.name} ${x.ratio}`).join(' | '));
 }
 main().catch(e => { console.error('抓取失败:', e); process.exit(1); });
