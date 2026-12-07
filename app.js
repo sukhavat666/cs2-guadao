@@ -7,10 +7,11 @@
    利润 = toHand − purchase
    officialRatio / officialProfit = 抓取时算好的比例与净收益（优先采用）
    bidCount = Steam 求购单数(深度,量级上万) / volume 日成交量 / listings 在售数 = 流通深度(T+7)依据  */
-/* 双数据源：CS2=realdata.js(window.REALDATA, 人民币 BUFF/悠悠盘)；DOTA2=dotadata.js(window.DOTADATA, 美元海外盘) */
+/* 双数据源：CS2=realdata.js(window.REALDATA, 人民币 BUFF/悠悠盘)；DOTA2=dotadata.js(window.DOTADATA, 美元海外盘)
+   DOTA2 采用懒加载：首屏不加载 dotadata.js（数 MB），仅切到 DOTA2 标签时才拉取。 */
 const SOURCES = {
     cs2:  { items: (window.REALDATA && window.REALDATA.items) || [], meta: (window.REALDATA && window.REALDATA.meta) || {} },
-    dota: { items: (window.DOTADATA && window.DOTADATA.items) || [], meta: (window.DOTADATA && window.DOTADATA.meta) || {} },
+    dota: { items: [], meta: {} },  // 懒加载：切换标签时由 loadDotaData() 填充
 };
 let REAL = SOURCES.cs2.items;
 let META = SOURCES.cs2.meta;
@@ -42,10 +43,14 @@ function dotaType(type, rarity) {
 }
 
 // 切换游戏：替换数据源、重置筛选门槛、重渲染
-function switchGame(game) {
+// DOTA2 懒加载：首次切换时先拉取 dotadata.js（数 MB），期间显示 loading，失败则不切换
+async function switchGame(game) {
     if (game !== 'cs2' && game !== 'dota') return;
+    if (game === 'dota' && !SOURCES.dota.items.length) {
+        const ok = await loadDotaData({ render: false, status: true });
+        if (!ok || !SOURCES.dota.items.length) { alert('DOTA2 数据加载失败，请检查网络后重试。'); return; }
+    }
     const src = SOURCES[game];
-    if (game === 'dota' && !src.items.length) { alert('DOTA2 数据尚未就绪，请稍后或先更新。'); return; }
     state.game = game;
     isCustomData = false;
     REAL = game === 'dota' ? adaptDota(src.items) : src.items;
@@ -715,23 +720,43 @@ async function reloadFromServer() {
     }
 }
 
+// 拉取 dotadata.js 并填充 SOURCES.dota（懒加载核心）。返回 true/false。
+// render=true 时顺带把当前视图切到 DOTA2 数据并重渲染；标签切换时传 false，由 switchGame 统一渲染。
+let dotaLoadPromise = null;   // 防重复加载：并发点击只拉一次
+async function loadDotaData({ render = true, status = true } = {}) {
+    if (dotaLoadPromise) return dotaLoadPromise;
+    dotaLoadPromise = (async () => {
+        try {
+            if (status) setRefreshStatus('loading', '⏳ DOTA2 数据加载中…');
+            const resp = await fetch('dotadata.js?_t=' + Date.now(), { cache: 'no-store' });
+            const txt = await resp.text();
+            const m = txt.match(/window\.DOTADATA\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
+            if (!m) throw new Error('DOTA2 数据格式解析失败');
+            const obj = JSON.parse(m[1]);
+            if (!obj.items || !obj.items.length) throw new Error('DOTA2 数据为空');
+            SOURCES.dota = { items: obj.items, meta: obj.meta || {} };
+            if (render) {
+                REAL = adaptDota(obj.items); META = obj.meta || {};
+                RAW = REAL.map(d => ({ ...d }));
+                DATA = RAW.map(enrich);
+                DATA.forEach((d, i) => d.idx = i);
+                renderChips(); renderAll(); renderSource();
+            }
+            if (status) setRefreshStatus('ok', '✓ 已更新');
+            return true;
+        } catch (e) {
+            if (status) setRefreshStatus('err', '⚠ DOTA2 载入失败，点↻重试');
+            console.error('DOTA2 加载失败:', e);
+            return false;
+        } finally {
+            dotaLoadPromise = null;
+        }
+    })();
+    return dotaLoadPromise;
+}
+
 async function reloadDotaFromServer() {
-    try {
-        setRefreshStatus('loading', '⏳ 载入中…');
-        const resp = await fetch('dotadata.js?_t=' + Date.now(), { cache: 'no-store' });
-        const txt = await resp.text();
-        const m = txt.match(/window\.DOTADATA\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
-        if (!m) throw new Error('DOTA2 数据格式解析失败');
-        const obj = JSON.parse(m[1]);
-        if (!obj.items || !obj.items.length) throw new Error('DOTA2 数据为空');
-        SOURCES.dota = { items: obj.items, meta: obj.meta || {} };
-        REAL = adaptDota(obj.items); META = obj.meta || {};
-        RAW = REAL.map(d => ({ ...d }));
-        DATA = RAW.map(enrich);
-        DATA.forEach((d, i) => d.idx = i);
-        renderChips(); renderAll(); renderSource();
-        setRefreshStatus('ok', '✓ 已更新');
-    } catch (e) { setRefreshStatus('err', '⚠ DOTA2 载入失败'); }
+    await loadDotaData({ render: true, status: true });
 }
 
 async function requestDotaRefresh() {
