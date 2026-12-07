@@ -133,7 +133,7 @@
                         <li><b>印花</b>是低折扣高发区：单价越小、越容易出深折，点右上「🎯 印花专区」只看印花。</li>
                         <li><b>购买辅助</b>：每行「BUFF/悠悠/C5/Steam」按饰品名直达对应平台搜索页，「复制名/复制价」把名称和买入目标价复制到剪贴板，方便你粘贴下单。<b>仅跳转和复制，不登录、不下单、不碰账号</b>；各平台命名可能与本站略有差异，搜不到就用「复制名」自行搜索。</li>
                         <li>数据来自 CSQAQ 挂刀行情，<b>云端每 10 分钟自动抓取更新</b>（GitHub Actions 定时，无需开着本地），时间见顶部；点「立即更新」可重新载入最新。行情随时变，务必自行核实。</li>
-                        <li class="guide-dota"><b>🌐 DOTA2 专区</b>：点顶部切换到 DOTA2。数据源为 <b>dotaledger.com</b>（全量 4 万+ 饰品，源站每天更新）。<b>海外盘、美元计价</b>：买入取 DMarket/Skinport 等第三方最低挂价，卖出取 Steam 最高求购价，到手按 Steam 手续费 5%＋DOTA2 费 10%（每笔最低 $0.01）扣，流通性用 30 天成交量。<b>与 CS2 人民币 BUFF 盘口径不同，比例数字勿直接比较</b>。点「立即更新」可手动重抓全量（约 6 分钟）。</li>
+                        <li class="guide-dota"><b>🌐 DOTA2 专区</b>：点顶部切换到 DOTA2（首次切换会加载数据，稍候片刻）。数据源为 <b>dotaledger.com</b>（全量扫描后仅保留 ratio≤1.05 的有价值饰品，源站每天更新）。<b>海外盘、美元计价</b>：买入取 DMarket/Skinport 等第三方最低挂价，卖出取 Steam 最高求购价，到手按 Steam 手续费 5%＋DOTA2 费 10%（每笔最低 $0.01）扣，流通性用 30 天成交量。<b>与 CS2 人民币 BUFF 盘口径不同，比例数字勿直接比较</b>。点「立即更新」可手动重抓全量（约 6 分钟）。</li>
                     </ul>
                 </div>
             </aside>
@@ -208,7 +208,7 @@
     </div>
 
     <script src="realdata.js"></script>
-    <script src="dotadata.js"></script>
+    <!-- dotadata.js 采用懒加载：仅切到 DOTA2 标签时才拉取，避免首屏下载数 MB 数据 -->
     <script src="app.js"></script>
 </body>
 </html>
