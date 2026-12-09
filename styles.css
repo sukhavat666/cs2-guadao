@@ -84,6 +84,10 @@ body {
 .src-sep { color: #3d4a3f; }
 .src-note { color: #d29922; }
 .src-warn { color: #ff7b72; font-weight: 600; }
+/* 求购价为 CSQAQ 估算值的醒目提示 */
+.est-mark { display: inline-block; margin-left: 4px; padding: 0 4px; font-size: 9px; line-height: 15px; background: #5c2a12; color: #ff9d6b; border-radius: 4px; cursor: help; font-weight: 700; vertical-align: middle; }
+.est-badge { display: inline-block; margin-left: 3px; padding: 0 3px; font-size: 9px; line-height: 13px; background: #5c2a12; color: #ff9d6b; border-radius: 3px; cursor: help; vertical-align: middle; }
+.est-price { color: #e8a06b; }
 .guide-warn { border-left: 2px solid #f85149; padding-left: 10px !important; margin-top: 4px; }
 .guide-warn b { color: #ff7b72; }
 .guide-dota { border-left: 2px solid #d29922; padding-left: 10px !important; margin-top: 4px; }
