@@ -212,9 +212,12 @@ async function main() {
         const steamSell = Number(x.steam_sell_price) || 0;
         if (!x.name || cost <= 0 || steamBuy <= 0) continue;
 
-        // 剔除「Steam 在售价≈求购价」：砸求购单和直接挂卖没价差，无挂刀意义
-        // 阈值 ¥0.01：页面显示到分(如0.21/0.21)的差都在此内；含相等与倒挂
-        if (steamSell > 0 && (steamSell - steamBuy) <= 0.01) { skippedFlat++; continue; }
+        // 剔除「Steam 求购价≈在售价」的假求购价：
+        // 经核实 CSQAQ 的 steam_buy_price 普遍是「在售价×0.85~0.99」估算出来的，非真实买单簿最高价。
+        // 其中求购价/在售价 > 0.95（差不到 5%）几乎全是「在售价−1分」凑数，砸不出真实价差，
+        // 且这类件往往 Steam 实际无求购单（skinpan 交叉验证 sellBids=0）。一律剔除，避免误导。
+        const buySellRatio = steamSell > 0 ? steamBuy / steamSell : 0;
+        if (steamSell > 0 && buySellRatio > 0.95) { skippedFlat++; continue; }
 
         const toHand = steamToHand(steamBuy);
         const ratio = toHand > 0 ? cost / toHand : 9.9999;
@@ -254,6 +257,8 @@ async function main() {
             bestPlatform,
             bidCount, volume, listings,
             bidRatio: +bidRatio.toFixed(1), bidHealth,
+            buyEst: true,                          // 求购价为 CSQAQ 估算值，非真实买单簿（前端需标注）
+            buySellRatio: +buySellRatio.toFixed(3), // 求购价/在售价，供核验提示
             officialRatio: +ratio.toFixed(4),
             officialProfit: +profit.toFixed(3),
         });
@@ -274,9 +279,9 @@ async function main() {
             platforms: c5src
                 ? `买入比价：BUFF / 悠悠有品 / C5Game 现价取最低（匹配 ${c5Matched} 件，其中 ${c5Cheapest} 件 C5 为最低；C5 源 ${c5src.fetched_at}）`
                 : '买入比价：BUFF / 悠悠有品现价取最低（本轮 C5 补充源不可用）',
-            note: `买入=BUFF/悠悠/C5现价取最低(吃卖单)；卖出=Steam最高求购价(砸求购单)；到手=求购价扣Steam真实手续费；比例=买入÷到手(与官网一致)；利润=到手−买入。印花 ${nStamp} 件，已剔除「卖价≈求购价」${skippedFlat} 件。`,
+            note: `买入=BUFF/悠悠/C5现价取最低(吃卖单)；卖出=Steam求购价(砸求购单)；到手=求购价扣Steam真实手续费；比例=买入÷到手；利润=到手−买入。印花 ${nStamp} 件，已剔除「求购价≈在售价」的假求购件 ${skippedFlat} 件。`,
             feeRule: 'Steam交易费5%(最低$0.01)+CS2游戏费10%(最低$0.01)，按约7.1汇率：求购价≤¥0.84扣¥0.14；¥0.84~1.49扣(10%比例+¥0.07)；>¥1.49按15%比例。C5 现价来自 skinpan，到手仍按本网站手续费规则计算（未采用 skinpan 的12.65%）。',
-            bidNote: '⚠ 求购量失真提示：CSQAQ 只提供「最高求购价 + 求购总量(所有价位相加)」，无法给出每个价位各有多少单。Steam 求购是阶梯式的——最高价那一档往往只有几单，绝大多数求购堆在更低价位。因此「求购量」≠「能按最高价成交的量」。本表用 求购总量/成交量 比值标注风险：比值>20 偏高、>100 虚高存疑。砸求购单时实际到手可能低于「到手」列，务必自行核实。',
+            bidNote: '⚠⚠ 求购价/求购量双重失真，务必自行核实：①【求购价是估算】经交叉验证，CSQAQ 的 steam_buy_price 普遍是「在售价×0.85~0.99」估算值，并非 Steam 真实买单簿最高价；已剔除求购价/在售价>0.95 的假求购件（如 SG553 军队之辉略磨，报0.27 但 Steam 实际无求购单）。剩余的求购价也仅供量级参考，砸单前请在 Steam 市场实盘确认「最高求购价」真实存在。②【求购量失真】CSQAQ 只给最高求购价+求购总量(所有价位相加)，最高价那档往往只有几单，其余堆在更低价位。本表用 求购总量/成交量 比值标注：>20 偏高、>100 虚高存疑。到手/利润是按该估算价成交的理想值，实际可能更低。',
             skippedFlat,
             count: items.length,
         },
