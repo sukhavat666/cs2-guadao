@@ -374,7 +374,7 @@ function renderSource() {
            <span class="src-sep">|</span>
            <span>买入=BUFF/悠悠/C5最低现价 · 卖出=Steam求购价(扣真实手续费到手)</span>
            <span class="src-sep">|</span>
-           <span>已剔除「求购价≈在售价」假求购 ${m.skippedFlat != null ? m.skippedFlat : '—'} 件</span>
+           <span>全量保留 ${m.count != null ? m.count : '—'} 件 · 求购价均为估算</span>
            <span class="src-sep">|</span>
            <span class="src-note">${m.platforms || 'C5 数据源未提供'}</span>
            <span class="src-sep">|</span>
@@ -479,7 +479,7 @@ function renderTable(list) {
             ${priceCell}
             <td class="num${isDota ? '' : ' est-price'}" title="${isDota
                 ? 'Steam最高求购价 ' + fmtY(d.steam) + '（阶梯买单顶格价，该档可能仅几单）'
-                : '⚠ 求购价 ' + fmtY(d.steam) + ' 是 CSQAQ 估算值（约为在售价×' + (d.buySellRatio != null ? d.buySellRatio : '0.85~0.95') + '），非 Steam 真实买单簿最高价。' + (d.steamSell != null ? 'Steam在售价 ' + fmtY(d.steamSell) + '。' : '') + '砸单前务必到 Steam 市场确认该求购价真实存在！'}">${fmtY(d.steam)}${isDota ? '' : '<span class="est-badge">估</span>'}</td>
+                : '⚠ 求购价 ' + fmtY(d.steam) + ' 是 CSQAQ 估算值（在售价×0.85~0.97），非 Steam 真实买单簿最高价；比值高低不代表真假。' + (d.steamSell != null ? 'Steam在售价 ' + fmtY(d.steamSell) + (d.buySellRatio != null ? '，估算比值 ' + d.buySellRatio : '') + '。' : '') + '砸单前务必到 Steam 市场确认该求购价真实存在！'}">${fmtY(d.steam)}${isDota ? '' : '<span class="est-badge">估</span>'}</td>
             <td class="num dim" title="到手=最高求购价扣手续费后的单价。⚠ 这是「每按最高价成交1件」的到手，不是总量能成交的金额：Steam求购阶梯式，最高价档可能只有几单，砸穿后要按更低价成交，实际到手更低。">${fmtY(d.toHand != null ? d.toHand : steamToHand(d.steam))}</td>
             <td class="num profit" style="color:${c}">${d.profit > 0 ? '+' : ''}${fmtY(d.profit)}</td>
             <td class="num">${isDota
