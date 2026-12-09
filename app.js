@@ -372,13 +372,13 @@ function renderSource() {
            <span class="src-sep">|</span>
            <span>${m.fx || '人民币 CNY'}</span>
            <span class="src-sep">|</span>
-           <span>买入=BUFF/悠悠最低现价 · 卖出=Steam最高求购价(扣真实手续费到手)</span>
+           <span>买入=BUFF/悠悠/C5最低现价 · 卖出=Steam求购价(扣真实手续费到手)</span>
            <span class="src-sep">|</span>
-           <span>已剔除卖价≈求购价 ${m.skippedFlat != null ? m.skippedFlat : '—'} 件</span>
+           <span>已剔除「求购价≈在售价」假求购 ${m.skippedFlat != null ? m.skippedFlat : '—'} 件</span>
            <span class="src-sep">|</span>
            <span class="src-note">${m.platforms || 'C5 数据源未提供'}</span>
            <span class="src-sep">|</span>
-           <span class="src-warn">⚠ 求购量为全档总量，非最高价可成交量（阶梯失真，求购量列看健康度标签）</span>`
+           <span class="src-warn">⚠⚠ 求购价是 CSQAQ 估算值（非真实买单簿），求购量为全档总量（非最高价可成交量）——砸单前务必到 Steam 实盘核实</span>`
         : `<span class="src-label" style="background:#3a2f12;color:#e3b341">等待数据</span>
            <span class="src-note">当前无饰品数据。请点左侧「导入我的数据」粘贴真实数据，网站只负责按求购价和流通性计算排名。</span>`;
 }
@@ -457,7 +457,7 @@ function renderTable(list) {
     const isDota = state.game === 'dota';
     const head = `<thead><tr>
         <th>#</th><th>饰品名称</th><th>类型</th><th>规格</th><th>比例</th><th>最低售价(买入)</th>
-        <th>Steam求购价</th><th>到手</th><th>预估利润</th><th>${isDota ? '30天成交' : '有效求购 / 总量⚠'}</th><th>流通性</th><th>综合评分</th><th>建议</th><th>购买辅助</th>
+        <th>${isDota ? 'Steam求购价' : '求购价<span class="est-mark" title="CSQAQ 估算价，非真实买单簿，砸单前请到 Steam 实盘核实">估⚠</span>'}</th><th>到手</th><th>预估利润</th><th>${isDota ? '30天成交' : '有效求购 / 总量⚠'}</th><th>流通性</th><th>综合评分</th><th>建议</th><th>购买辅助</th>
     </tr></thead>`;
     const rows = list.map((d, i) => {
         const rec = recForScore(d.score);
@@ -477,7 +477,9 @@ function renderTable(list) {
             <td><span class="size-tag size-${d.size}">${d.size}</span></td>
             <td class="num ratio" style="color:${d.ratio <= 0.4 ? '#3fb950' : d.ratio <= 0.6 ? '#e3b341' : '#8b98a9'}">${d.ratio.toFixed(3)}</td>
             ${priceCell}
-            <td class="num" title="Steam最高求购价 ${fmtY(d.steam)}（阶梯买单顶格价，该档可能仅几单）。${d.steamSell != null ? 'Steam在售价 ' + fmtY(d.steamSell) + ' · 价差 ' + fmtY(d.steamSell - d.steam) : ''}">${fmtY(d.steam)}</td>
+            <td class="num${isDota ? '' : ' est-price'}" title="${isDota
+                ? 'Steam最高求购价 ' + fmtY(d.steam) + '（阶梯买单顶格价，该档可能仅几单）'
+                : '⚠ 求购价 ' + fmtY(d.steam) + ' 是 CSQAQ 估算值（约为在售价×' + (d.buySellRatio != null ? d.buySellRatio : '0.85~0.95') + '），非 Steam 真实买单簿最高价。' + (d.steamSell != null ? 'Steam在售价 ' + fmtY(d.steamSell) + '。' : '') + '砸单前务必到 Steam 市场确认该求购价真实存在！'}">${fmtY(d.steam)}${isDota ? '' : '<span class="est-badge">估</span>'}</td>
             <td class="num dim" title="到手=最高求购价扣手续费后的单价。⚠ 这是「每按最高价成交1件」的到手，不是总量能成交的金额：Steam求购阶梯式，最高价档可能只有几单，砸穿后要按更低价成交，实际到手更低。">${fmtY(d.toHand != null ? d.toHand : steamToHand(d.steam))}</td>
             <td class="num profit" style="color:${c}">${d.profit > 0 ? '+' : ''}${fmtY(d.profit)}</td>
             <td class="num">${isDota
