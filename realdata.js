@@ -1,14 +1,14 @@
 window.REALDATA = {
  "meta": {
   "source": "CSQAQ 挂刀行情 (csqaq.com/exchange) + skinpan C5Game 现价补充",
-  "fetched_at": "2026-12-21 10:53:47",
+  "fetched_at": "2026-12-21 10:57:23",
   "fx": "价格均为人民币 CNY；CSQAQ 实时数据，C5 由 skinpan 美分按 Steam 在售价动态换算",
-  "platforms": "买入比价：BUFF / 悠悠有品 / C5Game 现价取最低（匹配 2210 件，其中 156 件 C5 为最低；C5 源 2026-12-21 10:52:48）",
-  "note": "买入=BUFF/悠悠/C5现价取最低(吃卖单)；卖出=Steam求购价(砸求购单)；到手=求购价扣Steam真实手续费；比例=买入÷到手；利润=到手−买入。印花 884 件。全部求购价为 CSQAQ 估算值，砸单前务必到 Steam 实盘核实。",
+  "platforms": "买入比价：BUFF / 悠悠有品 / C5Game 现价取最低（匹配 2275 件，其中 163 件 C5 为最低；C5 源 2026-12-21 10:56:04）",
+  "note": "买入=BUFF/悠悠/C5现价取最低(吃卖单)；卖出=Steam求购价(砸求购单)；到手=求购价扣Steam真实手续费；比例=买入÷到手；利润=到手−买入。印花 899 件。全部求购价为 CSQAQ 估算值，砸单前务必到 Steam 实盘核实。",
   "feeRule": "Steam交易费5%(最低$0.01)+CS2游戏费10%(最低$0.01)，按约7.1汇率：求购价≤¥0.84扣¥0.14；¥0.84~1.49扣(10%比例+¥0.07)；>¥1.49按15%比例。C5 现价来自 skinpan，到手仍按本网站手续费规则计算（未采用 skinpan 的12.65%）。",
   "bidNote": "⚠⚠ 求购价/求购量双重失真，务必自行核实：①【求购价是估算】经交叉验证，CSQAQ 的 steam_buy_price 是「在售价×0.85~0.97」估算值，并非 Steam 真实买单簿最高价；求购价/在售价比值高低与真假无关（如 SG553 军队之辉三档磨损比值 0.846/0.964/0.968 全是估算），故不再按比值剔除，全量保留并统一标注。本表求购价仅供量级参考，砸单前请在 Steam 市场实盘确认「最高求购价」真实存在。②【求购量失真】CSQAQ 只给最高求购价+求购总量(所有价位相加)，最高价那档往往只有几单，其余堆在更低价位。本表用 求购总量/成交量 比值标注：>20 偏高、>100 虚高存疑。到手/利润是按该估算价成交的理想值，实际可能更低。",
-  "highRatio": 950,
-  "count": 2598
+  "highRatio": 965,
+  "count": 2647
  },
  "items": [
   {
@@ -633,33 +633,6 @@ window.REALDATA = {
    "officialProfit": 0.04
   },
   {
-   "name": "印花 | mezii（刺绣）| 2025年布达佩斯锦标赛",
-   "hashName": "Sticker | mezii (Embroidered) | Budapest 2025",
-   "type": "印花",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 0.03,
-   "steam": 0.21,
-   "steamSell": 0.21,
-   "toHand": 0.07,
-   "ask": 0.03,
-   "prices": {
-    "buff": 0.05,
-    "yyyp": 0.03,
-    "c5": null
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 1,
-   "volume": 95,
-   "listings": 273,
-   "bidRatio": 0,
-   "bidHealth": "ok",
-   "buyEst": true,
-   "buySellRatio": 1,
-   "officialRatio": 0.4286,
-   "officialProfit": 0.04
-  },
-  {
    "name": "印花 | NEOFRAG（闪耀）| 2023年巴黎锦标赛",
    "hashName": "Sticker | NEOFRAG (Glitter) | Paris 2023",
    "type": "印花",
@@ -970,7 +943,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.23,
     "yyyp": 0.06,
-    "c5": 0.212
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 646,
@@ -1726,7 +1699,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.77,
     "yyyp": 0.27,
-    "c5": 0.828
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 846,
@@ -1880,26 +1853,26 @@ window.REALDATA = {
    "type": "枪械",
    "size": "小件",
    "wear": "—",
-   "purchase": 23.04,
+   "purchase": 22.99,
    "steam": 46.46,
    "steamSell": 47,
    "toHand": 40.4,
-   "ask": 23.04,
+   "ask": 22.99,
    "prices": {
     "buff": 23.66,
-    "yyyp": 23.04,
+    "yyyp": 22.99,
     "c5": 24.314
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 13177,
    "volume": 20,
-   "listings": 1424,
+   "listings": 1429,
    "bidRatio": 658.9,
    "bidHealth": "risk",
    "buyEst": true,
    "buySellRatio": 0.989,
-   "officialRatio": 0.5703,
-   "officialProfit": 17.36
+   "officialRatio": 0.5691,
+   "officialProfit": 17.41
   },
   {
    "name": "P250 | 沙丘之黄 (久经沙场)",
@@ -2509,7 +2482,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.12,
     "yyyp": 0.04,
-    "c5": null
+    "c5": 0.117
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 81,
@@ -2651,6 +2624,33 @@ window.REALDATA = {
    "volume": 96,
    "listings": 141,
    "bidRatio": 0.1,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 1,
+   "officialRatio": 0.5714,
+   "officialProfit": 0.03
+  },
+  {
+   "name": "印花 | mezii（刺绣）| 2025年布达佩斯锦标赛",
+   "hashName": "Sticker | mezii (Embroidered) | Budapest 2025",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.04,
+   "steam": 0.21,
+   "steamSell": 0.21,
+   "toHand": 0.07,
+   "ask": 0.04,
+   "prices": {
+    "buff": 0.05,
+    "yyyp": 0.04,
+    "c5": null
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 1,
+   "volume": 95,
+   "listings": 272,
+   "bidRatio": 0,
    "bidHealth": "ok",
    "buyEst": true,
    "buySellRatio": 1,
@@ -3670,7 +3670,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.27,
     "yyyp": 0.46,
-    "c5": 0.563
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 983,
@@ -4242,7 +4242,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 3221,
    "volume": 153,
-   "listings": 467,
+   "listings": 466,
    "bidRatio": 21.1,
    "bidHealth": "warn",
    "buyEst": true,
@@ -4669,7 +4669,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.45,
     "yyyp": 0.46,
-    "c5": 0.711
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 1132,
@@ -4681,33 +4681,6 @@ window.REALDATA = {
    "buySellRatio": 0.965,
    "officialRatio": 0.6522,
    "officialProfit": 0.24
-  },
-  {
-   "name": "印花 | Kaze | 2024年上海锦标赛",
-   "hashName": "Sticker | Kaze | Shanghai 2024",
-   "type": "印花",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 1,
-   "steam": 1.76,
-   "steamSell": 2.23,
-   "toHand": 1.53,
-   "ask": 1,
-   "prices": {
-    "buff": 1.73,
-    "yyyp": 1,
-    "c5": 1.263
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 2156,
-   "volume": 31,
-   "listings": 409,
-   "bidRatio": 69.5,
-   "bidHealth": "warn",
-   "buyEst": true,
-   "buySellRatio": 0.789,
-   "officialRatio": 0.6534,
-   "officialProfit": 0.53
   },
   {
    "name": "印花 | S1ren | 2022年安特卫普锦标赛",
@@ -5187,7 +5160,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 24743,
    "volume": 15,
-   "listings": 532,
+   "listings": 533,
    "bidRatio": 1649.5,
    "bidHealth": "risk",
    "buyEst": true,
@@ -5263,7 +5236,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.79,
     "yyyp": 0.64,
-    "c5": null
+    "c5": 1.147
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 5083,
@@ -5587,7 +5560,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.39,
     "yyyp": 0.26,
-    "c5": 0.594
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 764,
@@ -6168,33 +6141,6 @@ window.REALDATA = {
    "officialProfit": 0.737
   },
   {
-   "name": "沙漠之鹰 | 书法涂鸦 (久经沙场)",
-   "hashName": "Desert Eagle | Calligraffiti (Field-Tested)",
-   "type": "印花",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 1.5,
-   "steam": 2.48,
-   "steamSell": 2.54,
-   "toHand": 2.157,
-   "ask": 1.5,
-   "prices": {
-    "buff": 1.57,
-    "yyyp": 1.5,
-    "c5": 1.55
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 48260,
-   "volume": 305,
-   "listings": 253,
-   "bidRatio": 158.2,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.976,
-   "officialRatio": 0.6956,
-   "officialProfit": 0.657
-  },
-  {
    "name": "XM1014 | 锈蚀烈焰 (久经沙场)",
    "hashName": "XM1014 | Oxide Blaze (Field-Tested)",
    "type": "枪械",
@@ -6274,33 +6220,6 @@ window.REALDATA = {
    "buySellRatio": 0.983,
    "officialRatio": 0.6977,
    "officialProfit": 0.13
-  },
-  {
-   "name": "印花 | 击杀数",
-   "hashName": "Sticker | Kill Count",
-   "type": "印花",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 4,
-   "steam": 6.59,
-   "steamSell": 6.63,
-   "toHand": 5.73,
-   "ask": 4,
-   "prices": {
-    "buff": 4,
-    "yyyp": 4.91,
-    "c5": 4.873
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 1984,
-   "volume": 14,
-   "listings": 114,
-   "bidRatio": 141.7,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.994,
-   "officialRatio": 0.698,
-   "officialProfit": 1.73
   },
   {
    "name": "印花 | Grim（全息）| 2023年巴黎锦标赛",
@@ -6505,7 +6424,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.78,
     "yyyp": 0.8,
-    "c5": 0.924
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 27498,
@@ -6856,7 +6775,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.44,
     "yyyp": 1.6,
-    "c5": null
+    "c5": 1.603
    },
    "bestPlatform": "BUFF",
    "bidCount": 26784,
@@ -7234,7 +7153,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.19,
     "yyyp": 0.05,
-    "c5": null
+    "c5": 0.903
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 3,
@@ -8476,7 +8395,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.48,
     "yyyp": 1.54,
-    "c5": 1.55
+    "c5": 1.593
    },
    "bestPlatform": "BUFF",
    "bidCount": 46507,
@@ -8515,6 +8434,33 @@ window.REALDATA = {
    "buySellRatio": 0.982,
    "officialRatio": 0.7187,
    "officialProfit": 0.665
+  },
+  {
+   "name": "沙漠之鹰 | 书法涂鸦 (久经沙场)",
+   "hashName": "Desert Eagle | Calligraffiti (Field-Tested)",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 1.55,
+   "steam": 2.48,
+   "steamSell": 2.54,
+   "toHand": 2.157,
+   "ask": 1.55,
+   "prices": {
+    "buff": 1.57,
+    "yyyp": 1.56,
+    "c5": 1.55
+   },
+   "bestPlatform": "C5",
+   "bidCount": 48260,
+   "volume": 305,
+   "listings": 252,
+   "bidRatio": 158.2,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.976,
+   "officialRatio": 0.7188,
+   "officialProfit": 0.607
   },
   {
    "name": "双持贝瑞塔 | 碎片 (久经沙场)",
@@ -8746,7 +8692,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.2,
     "yyyp": 1.55,
-    "c5": null
+    "c5": 1.55
    },
    "bestPlatform": "BUFF",
    "bidCount": 39830,
@@ -9624,6 +9570,33 @@ window.REALDATA = {
    "officialProfit": 0.536
   },
   {
+   "name": "XM1014 | 幽独 (战痕累累)",
+   "hashName": "XM1014 | Solitude (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 1.932,
+   "steam": 3.02,
+   "steamSell": 3.17,
+   "toHand": 2.626,
+   "ask": 1.932,
+   "prices": {
+    "buff": 2.07,
+    "yyyp": 2.57,
+    "c5": 1.932
+   },
+   "bestPlatform": "C5",
+   "bidCount": 7721,
+   "volume": 154,
+   "listings": 235,
+   "bidRatio": 50.1,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.953,
+   "officialRatio": 0.7357,
+   "officialProfit": 0.694
+  },
+  {
    "name": "印花 | Complexity Gaming（闪耀）| 2022年安特卫普锦标赛",
    "hashName": "Sticker | Complexity Gaming (Glitter) | Antwerp 2022",
    "type": "印花",
@@ -9745,7 +9718,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.5,
     "yyyp": 1.56,
-    "c5": 1.561
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 33750,
@@ -10636,7 +10609,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.42,
     "yyyp": 2.42,
-    "c5": 2.708
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 1796,
@@ -10731,33 +10704,6 @@ window.REALDATA = {
    "officialProfit": 1.116
   },
   {
-   "name": "XM1014 | 幽独 (战痕累累)",
-   "hashName": "XM1014 | Solitude (Battle-Scarred)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 1.964,
-   "steam": 3.02,
-   "steamSell": 3.17,
-   "toHand": 2.626,
-   "ask": 1.964,
-   "prices": {
-    "buff": 2.07,
-    "yyyp": 2.57,
-    "c5": 1.964
-   },
-   "bestPlatform": "C5",
-   "bidCount": 7721,
-   "volume": 154,
-   "listings": 235,
-   "bidRatio": 50.1,
-   "bidHealth": "warn",
-   "buyEst": true,
-   "buySellRatio": 0.953,
-   "officialRatio": 0.7479,
-   "officialProfit": 0.662
-  },
-  {
    "name": "USP 消音版 | 27 (久经沙场)",
    "hashName": "USP-S | 27 (Field-Tested)",
    "type": "枪械",
@@ -10797,13 +10743,13 @@ window.REALDATA = {
    "ask": 1.88,
    "prices": {
     "buff": 1.88,
-    "yyyp": 1.99,
+    "yyyp": 1.98,
     "c5": 2.081
    },
    "bestPlatform": "BUFF",
    "bidCount": 26290,
    "volume": 91,
-   "listings": 120,
+   "listings": 121,
    "bidRatio": 288.9,
    "bidHealth": "risk",
    "buyEst": true,
@@ -10986,13 +10932,13 @@ window.REALDATA = {
    "ask": 0.15,
    "prices": {
     "buff": 0.15,
-    "yyyp": 0.24,
+    "yyyp": 0.23,
     "c5": 0.212
    },
    "bestPlatform": "BUFF",
    "bidCount": 16249,
    "volume": 1813,
-   "listings": 1696,
+   "listings": 1697,
    "bidRatio": 9,
    "bidHealth": "ok",
    "buyEst": true,
@@ -11256,13 +11202,13 @@ window.REALDATA = {
    "ask": 3.32,
    "prices": {
     "buff": 3.32,
-    "yyyp": 3.4,
+    "yyyp": 3.51,
     "c5": 3.397
    },
    "bestPlatform": "BUFF",
    "bidCount": 18764,
    "volume": 155,
-   "listings": 3769,
+   "listings": 3759,
    "bidRatio": 121.1,
    "bidHealth": "risk",
    "buyEst": true,
@@ -11311,7 +11257,7 @@ window.REALDATA = {
    "prices": {
     "buff": 20,
     "yyyp": 18,
-    "c5": null
+    "c5": 19.514
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 1306,
@@ -11595,33 +11541,6 @@ window.REALDATA = {
    "officialProfit": 0.07
   },
   {
-   "name": "双持贝瑞塔 | 通风机 (崭新出厂)",
-   "hashName": "Dual Berettas | Ventilators (Factory New)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 2.23,
-   "steam": 3.38,
-   "steamSell": 3.42,
-   "toHand": 2.939,
-   "ask": 2.23,
-   "prices": {
-    "buff": 2.23,
-    "yyyp": 2.49,
-    "c5": 2.347
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 13719,
-   "volume": 27,
-   "listings": 507,
-   "bidRatio": 508.1,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.988,
-   "officialRatio": 0.7587,
-   "officialProfit": 0.709
-  },
-  {
    "name": "P90 | 摧枯拉朽 (崭新出厂)",
    "hashName": "P90 | Teardown (Factory New)",
    "type": "枪械",
@@ -11645,6 +11564,33 @@ window.REALDATA = {
    "bidHealth": "risk",
    "buyEst": true,
    "buySellRatio": 0.963,
+   "officialRatio": 0.7587,
+   "officialProfit": 0.709
+  },
+  {
+   "name": "双持贝瑞塔 | 通风机 (崭新出厂)",
+   "hashName": "Dual Berettas | Ventilators (Factory New)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 2.23,
+   "steam": 3.38,
+   "steamSell": 3.42,
+   "toHand": 2.939,
+   "ask": 2.23,
+   "prices": {
+    "buff": 2.23,
+    "yyyp": 2.49,
+    "c5": 2.347
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 13719,
+   "volume": 27,
+   "listings": 507,
+   "bidRatio": 508.1,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.988,
    "officialRatio": 0.7587,
    "officialProfit": 0.709
   },
@@ -11986,7 +11932,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.45,
     "yyyp": 0.76,
-    "c5": 0.849
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 2369,
@@ -12160,6 +12106,33 @@ window.REALDATA = {
    "buySellRatio": 0.965,
    "officialRatio": 0.7638,
    "officialProfit": 1.089
+  },
+  {
+   "name": "格洛克 18 型 | 蓝色裂纹 (战痕累累)",
+   "hashName": "Glock-18 | Blue Fissure (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 16.446,
+   "steam": 24.76,
+   "steamSell": 24.78,
+   "toHand": 21.53,
+   "ask": 16.446,
+   "prices": {
+    "buff": 18,
+    "yyyp": 22,
+    "c5": 16.446
+   },
+   "bestPlatform": "C5",
+   "bidCount": 4445,
+   "volume": 13,
+   "listings": 40,
+   "bidRatio": 341.9,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.999,
+   "officialRatio": 0.7638,
+   "officialProfit": 5.084
   },
   {
    "name": "R8 左轮手枪（StatTrak™） | 骸骨锻造 (久经沙场)",
@@ -12471,7 +12444,7 @@ window.REALDATA = {
    "ask": 24.55,
    "prices": {
     "buff": 24.55,
-    "yyyp": 31.21,
+    "yyyp": 31.19,
     "c5": 27.584
    },
    "bestPlatform": "BUFF",
@@ -12646,6 +12619,33 @@ window.REALDATA = {
    "buySellRatio": 0.956,
    "officialRatio": 0.7684,
    "officialProfit": 0.874
+  },
+  {
+   "name": "UMP-45（纪念品） | 设施系列·深色图 (略有磨损)",
+   "hashName": "Souvenir UMP-45 | Facility Dark (Minimal Wear)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.1,
+   "steam": 0.27,
+   "steamSell": 0.28,
+   "toHand": 0.13,
+   "ask": 0.1,
+   "prices": {
+    "buff": 0.31,
+    "yyyp": 0.1,
+    "c5": 0.732
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 279,
+   "volume": 23,
+   "listings": 214,
+   "bidRatio": 12.1,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.964,
+   "officialRatio": 0.7692,
+   "officialProfit": 0.03
   },
   {
    "name": "印花 | FlameZ | 2022年里约热内卢锦标赛",
@@ -12864,33 +12864,6 @@ window.REALDATA = {
    "officialProfit": 0.15
   },
   {
-   "name": "MAC-10（StatTrak™） | 错觉 (战痕累累)",
-   "hashName": "StatTrak™ MAC-10 | Sakkaku (Battle-Scarred)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 1.954,
-   "steam": 2.92,
-   "steamSell": 3.01,
-   "toHand": 2.539,
-   "ask": 1.954,
-   "prices": {
-    "buff": 2.19,
-    "yyyp": 1.96,
-    "c5": 1.954
-   },
-   "bestPlatform": "C5",
-   "bidCount": 10243,
-   "volume": 191,
-   "listings": 417,
-   "bidRatio": 53.6,
-   "bidHealth": "warn",
-   "buyEst": true,
-   "buySellRatio": 0.97,
-   "officialRatio": 0.7696,
-   "officialProfit": 0.585
-  },
-  {
    "name": "AUG | 汤姆猫 (战痕累累)",
    "hashName": "AUG | Tom Cat (Battle-Scarred)",
    "type": "枪械",
@@ -12904,7 +12877,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.65,
     "yyyp": 1.64,
-    "c5": 1.646
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 11846,
@@ -12972,6 +12945,60 @@ window.REALDATA = {
    "officialProfit": 1.784
   },
   {
+   "name": "FN57 | 霸意大名 (破损不堪)",
+   "hashName": "Five-SeveN | Violent Daimyo (Well-Worn)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 1.91,
+   "steam": 2.85,
+   "steamSell": 3.18,
+   "toHand": 2.478,
+   "ask": 1.91,
+   "prices": {
+    "buff": 1.91,
+    "yyyp": 2.59,
+    "c5": 2.505
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 4916,
+   "volume": 49,
+   "listings": 59,
+   "bidRatio": 100.3,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.896,
+   "officialRatio": 0.7707,
+   "officialProfit": 0.568
+  },
+  {
+   "name": "印花 | INS（闪耀）| 2024年上海锦标赛",
+   "hashName": "Sticker | INS (Glitter) | Shanghai 2024",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 2.83,
+   "steam": 4.22,
+   "steamSell": 4.27,
+   "toHand": 3.67,
+   "ask": 2.83,
+   "prices": {
+    "buff": 3.07,
+    "yyyp": 2.83,
+    "c5": 4.162
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 749,
+   "volume": 20,
+   "listings": 77,
+   "bidRatio": 37.5,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.988,
+   "officialRatio": 0.7712,
+   "officialProfit": 0.84
+  },
+  {
    "name": "P90 | 异星世界 (久经沙场)",
    "hashName": "P90 | Off World (Field-Tested)",
    "type": "枪械",
@@ -13022,6 +13049,33 @@ window.REALDATA = {
    "bidHealth": "risk",
    "buyEst": true,
    "buySellRatio": 0.901,
+   "officialRatio": 0.7719,
+   "officialProfit": 0.579
+  },
+  {
+   "name": "MAC-10（StatTrak™） | 错觉 (战痕累累)",
+   "hashName": "StatTrak™ MAC-10 | Sakkaku (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 1.96,
+   "steam": 2.92,
+   "steamSell": 3.01,
+   "toHand": 2.539,
+   "ask": 1.96,
+   "prices": {
+    "buff": 2.19,
+    "yyyp": 1.96,
+    "c5": 1.975
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 10243,
+   "volume": 191,
+   "listings": 417,
+   "bidRatio": 53.6,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.97,
    "officialRatio": 0.7719,
    "officialProfit": 0.579
   },
@@ -13213,33 +13267,6 @@ window.REALDATA = {
    "buySellRatio": 0.812,
    "officialRatio": 0.7737,
    "officialProfit": 0.535
-  },
-  {
-   "name": "印花 | INS（闪耀）| 2024年上海锦标赛",
-   "hashName": "Sticker | INS (Glitter) | Shanghai 2024",
-   "type": "印花",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 2.84,
-   "steam": 4.22,
-   "steamSell": 4.27,
-   "toHand": 3.67,
-   "ask": 2.84,
-   "prices": {
-    "buff": 3.07,
-    "yyyp": 2.84,
-    "c5": 4.162
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 749,
-   "volume": 20,
-   "listings": 77,
-   "bidRatio": 37.5,
-   "bidHealth": "warn",
-   "buyEst": true,
-   "buySellRatio": 0.988,
-   "officialRatio": 0.7739,
-   "officialProfit": 0.83
   },
   {
    "name": "沙漠之鹰 | 蓝色层压板 (久经沙场)",
@@ -13498,12 +13525,12 @@ window.REALDATA = {
    "prices": {
     "buff": 0.67,
     "yyyp": 0.94,
-    "c5": 0.86
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 22659,
    "volume": 146,
-   "listings": 435,
+   "listings": 434,
    "bidRatio": 155.2,
    "bidHealth": "risk",
    "buyEst": true,
@@ -13552,7 +13579,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.59,
     "yyyp": 1.29,
-    "c5": null
+    "c5": 1.497
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 6470,
@@ -13611,7 +13638,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 33816,
    "volume": 214,
-   "listings": 204,
+   "listings": 203,
    "bidRatio": 158,
    "bidHealth": "risk",
    "buyEst": true,
@@ -13660,7 +13687,7 @@ window.REALDATA = {
    "prices": {
     "buff": 11.47,
     "yyyp": 12.08,
-    "c5": null
+    "c5": 13.75
    },
    "bestPlatform": "BUFF",
    "bidCount": 4410,
@@ -13836,33 +13863,6 @@ window.REALDATA = {
    "officialProfit": 0.847
   },
   {
-   "name": "FN57 | 霸意大名 (破损不堪)",
-   "hashName": "Five-SeveN | Violent Daimyo (Well-Worn)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 1.93,
-   "steam": 2.85,
-   "steamSell": 3.18,
-   "toHand": 2.478,
-   "ask": 1.93,
-   "prices": {
-    "buff": 1.93,
-    "yyyp": 2.59,
-    "c5": 2.505
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 4916,
-   "volume": 49,
-   "listings": 61,
-   "bidRatio": 100.3,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.896,
-   "officialRatio": 0.7788,
-   "officialProfit": 0.548
-  },
-  {
    "name": "印花 | kyousuke（刺绣）| 2025年布达佩斯锦标赛",
    "hashName": "Sticker | kyousuke (Embroidered) | Budapest 2025",
    "type": "印花",
@@ -13915,6 +13915,33 @@ window.REALDATA = {
    "buySellRatio": 0.864,
    "officialRatio": 0.779,
    "officialProfit": 0.596
+  },
+  {
+   "name": "动物寓言胶囊",
+   "hashName": "Bestiary Capsule",
+   "type": "武器箱",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 3.72,
+   "steam": 5.49,
+   "steamSell": 6.5,
+   "toHand": 4.774,
+   "ask": 3.72,
+   "prices": {
+    "buff": 3.72,
+    "yyyp": 4.29,
+    "c5": 4.64
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 3739,
+   "volume": 31,
+   "listings": 347,
+   "bidRatio": 120.6,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.845,
+   "officialRatio": 0.7792,
+   "officialProfit": 1.054
   },
   {
    "name": "P2000 | 都市危机 (略有磨损)",
@@ -14106,6 +14133,33 @@ window.REALDATA = {
    "officialProfit": 0.553
   },
   {
+   "name": "印花 | 击杀数",
+   "hashName": "Sticker | Kill Count",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 4.47,
+   "steam": 6.59,
+   "steamSell": 6.63,
+   "toHand": 5.73,
+   "ask": 4.47,
+   "prices": {
+    "buff": 4.47,
+    "yyyp": 4.91,
+    "c5": 4.873
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 1984,
+   "volume": 14,
+   "listings": 113,
+   "bidRatio": 141.7,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.994,
+   "officialRatio": 0.78,
+   "officialProfit": 1.26
+  },
+  {
    "name": "印花 | 小丑鼻子",
    "hashName": "Sticker | Clown Nose",
    "type": "印花",
@@ -14254,7 +14308,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.11,
     "yyyp": 1.42,
-    "c5": null
+    "c5": 1.497
    },
    "bestPlatform": "BUFF",
    "bidCount": 5302,
@@ -14293,33 +14347,6 @@ window.REALDATA = {
    "buySellRatio": 0.969,
    "officialRatio": 0.7832,
    "officialProfit": 0.349
-  },
-  {
-   "name": "动物寓言胶囊",
-   "hashName": "Bestiary Capsule",
-   "type": "武器箱",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 3.74,
-   "steam": 5.49,
-   "steamSell": 6.5,
-   "toHand": 4.774,
-   "ask": 3.74,
-   "prices": {
-    "buff": 3.74,
-    "yyyp": 4.29,
-    "c5": 4.651
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 3739,
-   "volume": 31,
-   "listings": 348,
-   "bidRatio": 120.6,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.845,
-   "officialRatio": 0.7834,
-   "officialProfit": 1.034
   },
   {
    "name": "MAC-10 | 鼠鼠我呀 (战痕累累)",
@@ -14511,6 +14538,33 @@ window.REALDATA = {
    "officialProfit": 0.08
   },
   {
+   "name": "印花 | Kaze | 2024年上海锦标赛",
+   "hashName": "Sticker | Kaze | Shanghai 2024",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 1.2,
+   "steam": 1.76,
+   "steamSell": 2.23,
+   "toHand": 1.53,
+   "ask": 1.2,
+   "prices": {
+    "buff": 1.73,
+    "yyyp": 1.2,
+    "c5": 1.263
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 2156,
+   "volume": 31,
+   "listings": 408,
+   "bidRatio": 69.5,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.789,
+   "officialRatio": 0.7841,
+   "officialProfit": 0.33
+  },
+  {
    "name": "MAC-10 | 白鲑鱼 (久经沙场)",
    "hashName": "MAC-10 | Whitefish (Field-Tested)",
    "type": "枪械",
@@ -14524,7 +14578,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.06,
     "yyyp": 2.38,
-    "c5": 2.123
+    "c5": 2.113
    },
    "bestPlatform": "BUFF",
    "bidCount": 32154,
@@ -14632,7 +14686,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.93,
     "yyyp": 3.83,
-    "c5": null
+    "c5": 3.652
    },
    "bestPlatform": "BUFF",
    "bidCount": 9859,
@@ -15063,7 +15117,7 @@ window.REALDATA = {
    "ask": 1.39,
    "prices": {
     "buff": 1.39,
-    "yyyp": 1.61,
+    "yyyp": 1.6,
     "c5": 1.433
    },
    "bestPlatform": "BUFF",
@@ -15280,7 +15334,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.07,
     "yyyp": 1.94,
-    "c5": null
+    "c5": 2.442
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 42433,
@@ -15739,7 +15793,7 @@ window.REALDATA = {
    "prices": {
     "buff": 8.89,
     "yyyp": 9.99,
-    "c5": null
+    "c5": 10.723
    },
    "bestPlatform": "BUFF",
    "bidCount": 6147,
@@ -16419,7 +16473,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 23497,
    "volume": 721,
-   "listings": 165,
+   "listings": 168,
    "bidRatio": 32.6,
    "bidHealth": "warn",
    "buyEst": true,
@@ -16590,33 +16644,6 @@ window.REALDATA = {
    "officialProfit": 2.604
   },
   {
-   "name": "封装的创世终端机",
-   "hashName": "Sealed Genesis Terminal",
-   "type": "印花",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 0.159,
-   "steam": 0.34,
-   "steamSell": 0.35,
-   "toHand": 0.2,
-   "ask": 0.159,
-   "prices": {
-    "buff": 0.19,
-    "yyyp": 0.17,
-    "c5": 0.159
-   },
-   "bestPlatform": "C5",
-   "bidCount": 807205,
-   "volume": 63836,
-   "listings": 31022,
-   "bidRatio": 12.6,
-   "bidHealth": "ok",
-   "buyEst": true,
-   "buySellRatio": 0.971,
-   "officialRatio": 0.795,
-   "officialProfit": 0.041
-  },
-  {
    "name": "XM1014（StatTrak™） | 知更鸟 (久经沙场)",
    "hashName": "StatTrak™ XM1014 | Mockingbird (Field-Tested)",
    "type": "枪械",
@@ -16743,7 +16770,7 @@ window.REALDATA = {
    "bestPlatform": "C5",
    "bidCount": 94639,
    "volume": 381,
-   "listings": 6479,
+   "listings": 6482,
    "bidRatio": 248.4,
    "bidHealth": "risk",
    "buyEst": true,
@@ -16792,7 +16819,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.61,
     "yyyp": 0.55,
-    "c5": 0.711
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 934,
@@ -16905,7 +16932,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 1068,
    "volume": 107,
-   "listings": 219,
+   "listings": 221,
    "bidRatio": 10,
    "bidHealth": "ok",
    "buyEst": true,
@@ -17386,7 +17413,7 @@ window.REALDATA = {
    "prices": {
     "buff": 3.94,
     "yyyp": 3.8,
-    "c5": null
+    "c5": 4.799
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 29929,
@@ -17683,7 +17710,7 @@ window.REALDATA = {
    "prices": {
     "buff": 10.55,
     "yyyp": 12.59,
-    "c5": null
+    "c5": 12.327
    },
    "bestPlatform": "BUFF",
    "bidCount": 4012,
@@ -17695,6 +17722,33 @@ window.REALDATA = {
    "buySellRatio": 0.959,
    "officialRatio": 0.8029,
    "officialProfit": 2.589
+  },
+  {
+   "name": "Tec-9 | 蓝钛 (崭新出厂)",
+   "hashName": "Tec-9 | Blue Titanium (Factory New)",
+   "type": "枪械",
+   "size": "中件",
+   "wear": "—",
+   "purchase": 101.44,
+   "steam": 145.26,
+   "steamSell": 145.65,
+   "toHand": 126.313,
+   "ask": 101.44,
+   "prices": {
+    "buff": 111.99,
+    "yyyp": 101.44,
+    "c5": 107.235
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 3019,
+   "volume": 11,
+   "listings": 616,
+   "bidRatio": 274.5,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.997,
+   "officialRatio": 0.8031,
+   "officialProfit": 24.873
   },
   {
    "name": "MP5-SD | 静态学 (久经沙场)",
@@ -17845,12 +17899,12 @@ window.REALDATA = {
    "prices": {
     "buff": 0.94,
     "yyyp": 0.87,
-    "c5": null
+    "c5": 0.998
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 1266,
    "volume": 31,
-   "listings": 566,
+   "listings": 567,
    "bidRatio": 40.8,
    "bidHealth": "warn",
    "buyEst": true,
@@ -17872,7 +17926,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.87,
     "yyyp": 0.99,
-    "c5": 1.147
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 24598,
@@ -18709,7 +18763,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1,
     "yyyp": 1.32,
-    "c5": null
+    "c5": 1.242
    },
    "bestPlatform": "BUFF",
    "bidCount": 682,
@@ -19153,33 +19207,6 @@ window.REALDATA = {
    "buySellRatio": 0.924,
    "officialRatio": 0.8115,
    "officialProfit": 2.272
-  },
-  {
-   "name": "Tec-9 | 蓝钛 (崭新出厂)",
-   "hashName": "Tec-9 | Blue Titanium (Factory New)",
-   "type": "枪械",
-   "size": "中件",
-   "wear": "—",
-   "purchase": 102.5,
-   "steam": 145.26,
-   "steamSell": 145.65,
-   "toHand": 126.313,
-   "ask": 102.5,
-   "prices": {
-    "buff": 111.99,
-    "yyyp": 102.5,
-    "c5": 107.235
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 3019,
-   "volume": 11,
-   "listings": 600,
-   "bidRatio": 274.5,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.997,
-   "officialRatio": 0.8115,
-   "officialProfit": 23.813
   },
   {
    "name": "MAC-10 | 捕猎者 (破损不堪)",
@@ -19762,7 +19789,7 @@ window.REALDATA = {
    "prices": {
     "buff": 5.93,
     "yyyp": 4.04,
-    "c5": null
+    "c5": 4.247
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 16597,
@@ -19875,7 +19902,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 31984,
    "volume": 331,
-   "listings": 2547,
+   "listings": 2545,
    "bidRatio": 96.6,
    "bidHealth": "warn",
    "buyEst": true,
@@ -20437,7 +20464,7 @@ window.REALDATA = {
    "prices": {
     "buff": 7.99,
     "yyyp": 7.64,
-    "c5": 8.377
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 3012,
@@ -20841,13 +20868,13 @@ window.REALDATA = {
    "ask": 0.9,
    "prices": {
     "buff": 0.9,
-    "yyyp": 0.93,
+    "yyyp": 0.97,
     "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 53219,
    "volume": 20372,
-   "listings": 24313,
+   "listings": 23812,
    "bidRatio": 2.6,
    "bidHealth": "ok",
    "buyEst": true,
@@ -21207,6 +21234,33 @@ window.REALDATA = {
    "officialProfit": 0.09
   },
   {
+   "name": "加利尔 AR | 黑砂 (破损不堪)",
+   "hashName": "Galil AR | Black Sand (Well-Worn)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 2.14,
+   "steam": 3,
+   "steamSell": 3.24,
+   "toHand": 2.609,
+   "ask": 2.14,
+   "prices": {
+    "buff": 2.25,
+    "yyyp": 2.14,
+    "c5": 2.347
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 15729,
+   "volume": 101,
+   "listings": 126,
+   "bidRatio": 155.7,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.926,
+   "officialRatio": 0.8203,
+   "officialProfit": 0.469
+  },
+  {
    "name": "SG 553 | 擎天神 (略有磨损)",
    "hashName": "SG 553 | Atlas (Minimal Wear)",
    "type": "枪械",
@@ -21234,31 +21288,31 @@ window.REALDATA = {
    "officialProfit": 0.469
   },
   {
-   "name": "加利尔 AR | 黑砂 (破损不堪)",
-   "hashName": "Galil AR | Black Sand (Well-Worn)",
-   "type": "枪械",
+   "name": "印花 | NiKo（闪耀） | 2022年安特卫普锦标赛",
+   "hashName": "Sticker | NiKo (Glitter) | Antwerp 2022",
+   "type": "印花",
    "size": "小件",
    "wear": "—",
-   "purchase": 2.14,
-   "steam": 3,
-   "steamSell": 3.24,
-   "toHand": 2.609,
-   "ask": 2.14,
+   "purchase": 2.69,
+   "steam": 3.77,
+   "steamSell": 4.92,
+   "toHand": 3.278,
+   "ask": 2.69,
    "prices": {
-    "buff": 2.25,
-    "yyyp": 2.14,
-    "c5": 2.347
+    "buff": 3.04,
+    "yyyp": 2.69,
+    "c5": 3.09
    },
    "bestPlatform": "悠悠有品",
-   "bidCount": 15729,
-   "volume": 101,
-   "listings": 116,
-   "bidRatio": 155.7,
-   "bidHealth": "risk",
+   "bidCount": 1500,
+   "volume": 22,
+   "listings": 726,
+   "bidRatio": 68.2,
+   "bidHealth": "warn",
    "buyEst": true,
-   "buySellRatio": 0.926,
-   "officialRatio": 0.8203,
-   "officialProfit": 0.469
+   "buySellRatio": 0.766,
+   "officialRatio": 0.8206,
+   "officialProfit": 0.588
   },
   {
    "name": "XM1014（StatTrak™） | 剧毒水银 (久经沙场)",
@@ -21284,33 +21338,6 @@ window.REALDATA = {
    "bidHealth": "risk",
    "buyEst": true,
    "buySellRatio": 0.924,
-   "officialRatio": 0.8206,
-   "officialProfit": 0.588
-  },
-  {
-   "name": "印花 | NiKo（闪耀） | 2022年安特卫普锦标赛",
-   "hashName": "Sticker | NiKo (Glitter) | Antwerp 2022",
-   "type": "印花",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 2.69,
-   "steam": 3.77,
-   "steamSell": 4.92,
-   "toHand": 3.278,
-   "ask": 2.69,
-   "prices": {
-    "buff": 3.04,
-    "yyyp": 2.69,
-    "c5": null
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 1500,
-   "volume": 22,
-   "listings": 726,
-   "bidRatio": 68.2,
-   "bidHealth": "warn",
-   "buyEst": true,
-   "buySellRatio": 0.766,
    "officialRatio": 0.8206,
    "officialProfit": 0.588
   },
@@ -21490,7 +21517,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.79,
     "yyyp": 1.1,
-    "c5": null
+    "c5": 1.55
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 1364,
@@ -21679,7 +21706,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.38,
     "yyyp": 1.49,
-    "c5": 1.401
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 14952,
@@ -21900,7 +21927,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 106533,
    "volume": 1307,
-   "listings": 529,
+   "listings": 531,
    "bidRatio": 81.5,
    "bidHealth": "warn",
    "buyEst": true,
@@ -22057,7 +22084,7 @@ window.REALDATA = {
    "prices": {
     "buff": 3.75,
     "yyyp": 3.89,
-    "c5": null
+    "c5": 3.907
    },
    "bestPlatform": "BUFF",
    "bidCount": 25563,
@@ -22111,7 +22138,7 @@ window.REALDATA = {
    "prices": {
     "buff": 3.32,
     "yyyp": 4.49,
-    "c5": null
+    "c5": 4.152
    },
    "bestPlatform": "BUFF",
    "bidCount": 3173,
@@ -22386,7 +22413,7 @@ window.REALDATA = {
    "bestPlatform": "悠悠有品",
    "bidCount": 25586,
    "volume": 335,
-   "listings": 168,
+   "listings": 167,
    "bidRatio": 76.4,
    "bidHealth": "warn",
    "buyEst": true,
@@ -22462,7 +22489,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.41,
     "yyyp": 2.09,
-    "c5": 2.58
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 30006,
@@ -22489,7 +22516,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.6,
     "yyyp": 0.57,
-    "c5": 0.786
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 8722,
@@ -22514,14 +22541,14 @@ window.REALDATA = {
    "toHand": 9.574,
    "ask": 7.91,
    "prices": {
-    "buff": 8.62,
+    "buff": 8.2,
     "yyyp": 7.91,
     "c5": 8.303
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 33357,
    "volume": 179,
-   "listings": 406,
+   "listings": 407,
    "bidRatio": 186.4,
    "bidHealth": "risk",
    "buyEst": true,
@@ -22678,7 +22705,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.1,
     "yyyp": 3,
-    "c5": 2.336
+    "c5": 2.293
    },
    "bestPlatform": "BUFF",
    "bidCount": 10590,
@@ -23028,13 +23055,13 @@ window.REALDATA = {
    "ask": 0.29,
    "prices": {
     "buff": 0.29,
-    "yyyp": 0.47,
+    "yyyp": 0.46,
     "c5": 0.446
    },
    "bestPlatform": "BUFF",
    "bidCount": 21879,
    "volume": 503,
-   "listings": 880,
+   "listings": 881,
    "bidRatio": 43.5,
    "bidHealth": "warn",
    "buyEst": true,
@@ -23164,7 +23191,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.11,
     "yyyp": 1.36,
-    "c5": null
+    "c5": 1.433
    },
    "bestPlatform": "BUFF",
    "bidCount": 9142,
@@ -23421,33 +23448,6 @@ window.REALDATA = {
    "officialProfit": 0.176
   },
   {
-   "name": "印花 | Team Liquid（全息）| 2023年巴黎锦标赛",
-   "hashName": "Sticker | Team Liquid (Holo) | Paris 2023",
-   "type": "印花",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 3.79,
-   "steam": 5.25,
-   "steamSell": 5.68,
-   "toHand": 4.565,
-   "ask": 3.79,
-   "prices": {
-    "buff": 4.09,
-    "yyyp": 3.79,
-    "c5": 4.014
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 22665,
-   "volume": 120,
-   "listings": 4773,
-   "bidRatio": 188.9,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.924,
-   "officialRatio": 0.8302,
-   "officialProfit": 0.775
-  },
-  {
    "name": "印花 | 100 Thieves（全息）| 2020 RMR",
    "hashName": "Sticker | 100 Thieves (Holo) | 2020 RMR",
    "type": "印花",
@@ -23466,7 +23466,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 7366,
    "volume": 700,
-   "listings": 2419,
+   "listings": 2413,
    "bidRatio": 10.5,
    "bidHealth": "ok",
    "buyEst": true,
@@ -23493,7 +23493,7 @@ window.REALDATA = {
    "bestPlatform": "悠悠有品",
    "bidCount": 11566,
    "volume": 11,
-   "listings": 1001,
+   "listings": 994,
    "bidRatio": 1051.5,
    "bidHealth": "risk",
    "buyEst": true,
@@ -23542,7 +23542,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.36,
     "yyyp": 1.3,
-    "c5": null
+    "c5": 1.433
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 36646,
@@ -23677,7 +23677,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.53,
     "yyyp": 2.86,
-    "c5": null
+    "c5": 2.792
    },
    "bestPlatform": "BUFF",
    "bidCount": 10394,
@@ -23880,6 +23880,33 @@ window.REALDATA = {
    "officialProfit": 1.583
   },
   {
+   "name": "印花 | Team Liquid（全息）| 2023年巴黎锦标赛",
+   "hashName": "Sticker | Team Liquid (Holo) | Paris 2023",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 3.8,
+   "steam": 5.25,
+   "steamSell": 5.68,
+   "toHand": 4.565,
+   "ask": 3.8,
+   "prices": {
+    "buff": 4.09,
+    "yyyp": 3.8,
+    "c5": 4.014
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 22665,
+   "volume": 120,
+   "listings": 4765,
+   "bidRatio": 188.9,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.924,
+   "officialRatio": 0.8324,
+   "officialProfit": 0.765
+  },
+  {
    "name": "加利尔 AR（StatTrak™） | 黑砂 (久经沙场)",
    "hashName": "StatTrak™ Galil AR | Black Sand (Field-Tested)",
    "type": "枪械",
@@ -23918,14 +23945,14 @@ window.REALDATA = {
    "toHand": 2.27,
    "ask": 1.89,
    "prices": {
-    "buff": 2.53,
+    "buff": 2.52,
     "yyyp": 1.89,
     "c5": 2.485
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 11832,
    "volume": 13,
-   "listings": 74,
+   "listings": 75,
    "bidRatio": 910.2,
    "bidHealth": "risk",
    "buyEst": true,
@@ -24055,7 +24082,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.78,
     "yyyp": 0.79,
-    "c5": 0.796
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 46654,
@@ -24163,7 +24190,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.42,
     "yyyp": 1.5,
-    "c5": null
+    "c5": 1.71
    },
    "bestPlatform": "BUFF",
    "bidCount": 35201,
@@ -24406,7 +24433,7 @@ window.REALDATA = {
    "prices": {
     "buff": 5.22,
     "yyyp": 5.97,
-    "c5": 5.446
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 6254,
@@ -24852,33 +24879,6 @@ window.REALDATA = {
    "officialProfit": 0.186
   },
   {
-   "name": "格洛克 18 型 | 蓝色裂纹 (战痕累累)",
-   "hashName": "Glock-18 | Blue Fissure (Battle-Scarred)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 18,
-   "steam": 24.76,
-   "steamSell": 24.78,
-   "toHand": 21.53,
-   "ask": 18,
-   "prices": {
-    "buff": 18,
-    "yyyp": 22,
-    "c5": null
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 4445,
-   "volume": 13,
-   "listings": 40,
-   "bidRatio": 341.9,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.999,
-   "officialRatio": 0.836,
-   "officialProfit": 3.53
-  },
-  {
    "name": "印花 | FlyQuest（闪耀）| 2024年上海锦标赛",
    "hashName": "Sticker | FlyQuest (Glitter) | Shanghai 2024",
    "type": "印花",
@@ -24946,7 +24946,7 @@ window.REALDATA = {
    "prices": {
     "buff": 7.39,
     "yyyp": 5.9,
-    "c5": 8.918
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 180,
@@ -25068,33 +25068,6 @@ window.REALDATA = {
    "officialProfit": 0.37
   },
   {
-   "name": "P90 | 兰迪快冲 (久经沙场)",
-   "hashName": "P90 | Randy Rush (Field-Tested)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 2.6,
-   "steam": 3.57,
-   "steamSell": 4.29,
-   "toHand": 3.104,
-   "ask": 2.6,
-   "prices": {
-    "buff": 3,
-    "yyyp": 2.6,
-    "c5": 3.132
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 10855,
-   "volume": 120,
-   "listings": 245,
-   "bidRatio": 90.5,
-   "bidHealth": "warn",
-   "buyEst": true,
-   "buySellRatio": 0.832,
-   "officialRatio": 0.8375,
-   "officialProfit": 0.504
-  },
-  {
    "name": "MP9 | 致命毒药 (破损不堪)",
    "hashName": "MP9 | Deadly Poison (Well-Worn)",
    "type": "枪械",
@@ -25118,6 +25091,33 @@ window.REALDATA = {
    "bidHealth": "risk",
    "buyEst": true,
    "buySellRatio": 0.989,
+   "officialRatio": 0.8375,
+   "officialProfit": 0.504
+  },
+  {
+   "name": "P90 | 兰迪快冲 (久经沙场)",
+   "hashName": "P90 | Randy Rush (Field-Tested)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 2.6,
+   "steam": 3.57,
+   "steamSell": 4.29,
+   "toHand": 3.104,
+   "ask": 2.6,
+   "prices": {
+    "buff": 3,
+    "yyyp": 2.6,
+    "c5": 3.132
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 10855,
+   "volume": 120,
+   "listings": 245,
+   "bidRatio": 90.5,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.832,
    "officialRatio": 0.8375,
    "officialProfit": 0.504
   },
@@ -25392,33 +25392,6 @@ window.REALDATA = {
    "officialProfit": 0.907
   },
   {
-   "name": "Tec-9 | 碎蛋白石 (战痕累累)",
-   "hashName": "Tec-9 | Cracked Opal (Battle-Scarred)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 1.4,
-   "steam": 1.92,
-   "steamSell": 2.25,
-   "toHand": 1.67,
-   "ask": 1.4,
-   "prices": {
-    "buff": 1.49,
-    "yyyp": 1.4,
-    "c5": 1.54
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 13252,
-   "volume": 43,
-   "listings": 70,
-   "bidRatio": 308.2,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.853,
-   "officialRatio": 0.8385,
-   "officialProfit": 0.27
-  },
-  {
    "name": "SG 553（StatTrak™） | 轻空 (久经沙场)",
    "hashName": "StatTrak™ SG 553 | Aerial (Field-Tested)",
    "type": "枪械",
@@ -25442,6 +25415,33 @@ window.REALDATA = {
    "bidHealth": "risk",
    "buyEst": true,
    "buySellRatio": 0.877,
+   "officialRatio": 0.8385,
+   "officialProfit": 0.27
+  },
+  {
+   "name": "Tec-9 | 碎蛋白石 (战痕累累)",
+   "hashName": "Tec-9 | Cracked Opal (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 1.4,
+   "steam": 1.92,
+   "steamSell": 2.25,
+   "toHand": 1.67,
+   "ask": 1.4,
+   "prices": {
+    "buff": 1.49,
+    "yyyp": 1.4,
+    "c5": 1.54
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 13252,
+   "volume": 43,
+   "listings": 70,
+   "bidRatio": 308.2,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.853,
    "officialRatio": 0.8385,
    "officialProfit": 0.27
   },
@@ -26148,33 +26148,6 @@ window.REALDATA = {
    "officialProfit": 93.77
   },
   {
-   "name": "沙漠之鹰 | 蓝色层压板 (破损不堪)",
-   "hashName": "Desert Eagle | Blue Ply (Well-Worn)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 1.64,
-   "steam": 2.24,
-   "steamSell": 2.68,
-   "toHand": 1.948,
-   "ask": 1.64,
-   "prices": {
-    "buff": 1.64,
-    "yyyp": 1.85,
-    "c5": 1.794
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 50059,
-   "volume": 510,
-   "listings": 170,
-   "bidRatio": 98.2,
-   "bidHealth": "warn",
-   "buyEst": true,
-   "buySellRatio": 0.836,
-   "officialRatio": 0.842,
-   "officialProfit": 0.308
-  },
-  {
    "name": "CZ75 | 做旧手艺 (战痕累累)",
    "hashName": "CZ75-Auto | Distressed (Battle-Scarred)",
    "type": "枪械",
@@ -26431,7 +26404,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.41,
     "yyyp": 1.4,
-    "c5": 1.582
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 11216,
@@ -26836,7 +26809,7 @@ window.REALDATA = {
    "prices": {
     "buff": 9,
     "yyyp": 9.39,
-    "c5": null
+    "c5": 10.872
    },
    "bestPlatform": "BUFF",
    "bidCount": 6452,
@@ -27160,7 +27133,7 @@ window.REALDATA = {
    "prices": {
     "buff": 20,
     "yyyp": 16.92,
-    "c5": null
+    "c5": 17.911
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 3311,
@@ -27348,7 +27321,7 @@ window.REALDATA = {
    "ask": 0.6,
    "prices": {
     "buff": 0.6,
-    "yyyp": 0.66,
+    "yyyp": 0.64,
     "c5": 0.605
    },
    "bestPlatform": "BUFF",
@@ -27957,6 +27930,33 @@ window.REALDATA = {
    "officialProfit": 0.03
   },
   {
+   "name": "封装的创世终端机",
+   "hashName": "Sealed Genesis Terminal",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.17,
+   "steam": 0.34,
+   "steamSell": 0.35,
+   "toHand": 0.2,
+   "ask": 0.17,
+   "prices": {
+    "buff": 0.19,
+    "yyyp": 0.17,
+    "c5": 0.181
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 807205,
+   "volume": 63836,
+   "listings": 30909,
+   "bidRatio": 12.6,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.971,
+   "officialRatio": 0.85,
+   "officialProfit": 0.03
+  },
+  {
    "name": "内格夫 | 军队之辉 (崭新出厂)",
    "hashName": "Negev | Army Sheen (Factory New)",
    "type": "枪械",
@@ -28173,33 +28173,6 @@ window.REALDATA = {
    "officialProfit": 1.382
   },
   {
-   "name": "印花 | Vitality（金色）| 2025年布达佩斯锦标赛",
-   "hashName": "Sticker | Vitality (Gold) | Budapest 2025",
-   "type": "印花",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 12.539,
-   "steam": 16.95,
-   "steamSell": 18.68,
-   "toHand": 14.739,
-   "ask": 12.539,
-   "prices": {
-    "buff": 13.8,
-    "yyyp": 12.7,
-    "c5": 12.539
-   },
-   "bestPlatform": "C5",
-   "bidCount": 508,
-   "volume": 69,
-   "listings": 224,
-   "bidRatio": 7.4,
-   "bidHealth": "ok",
-   "buyEst": true,
-   "buySellRatio": 0.907,
-   "officialRatio": 0.8507,
-   "officialProfit": 2.2
-  },
-  {
    "name": "印花 | ZywOo（闪耀）| 2022年里约热内卢锦标赛",
    "hashName": "Sticker | ZywOo (Glitter) | Rio 2022",
    "type": "印花",
@@ -28347,7 +28320,7 @@ window.REALDATA = {
    "ask": 4.79,
    "prices": {
     "buff": 4.79,
-    "yyyp": 6.32,
+    "yyyp": 6.31,
     "c5": 5.553
    },
    "bestPlatform": "BUFF",
@@ -28888,7 +28861,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.25,
     "yyyp": 1.99,
-    "c5": null
+    "c5": 2.367
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 24467,
@@ -28954,33 +28927,6 @@ window.REALDATA = {
    "buySellRatio": 0.932,
    "officialRatio": 0.8545,
    "officialProfit": 77.296
-  },
-  {
-   "name": "新星 | 目镜 (战痕累累)",
-   "hashName": "Nova | Ocular (Battle-Scarred)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 2.177,
-   "steam": 2.93,
-   "steamSell": 3.01,
-   "toHand": 2.548,
-   "ask": 2.177,
-   "prices": {
-    "buff": 2.3,
-    "yyyp": 2.66,
-    "c5": 2.177
-   },
-   "bestPlatform": "C5",
-   "bidCount": 5099,
-   "volume": 140,
-   "listings": 336,
-   "bidRatio": 36.4,
-   "bidHealth": "warn",
-   "buyEst": true,
-   "buySellRatio": 0.973,
-   "officialRatio": 0.8545,
-   "officialProfit": 0.371
   },
   {
    "name": "Tec-9（StatTrak™） | 破铜烂铁 (战痕累累)",
@@ -29224,6 +29170,33 @@ window.REALDATA = {
    "buySellRatio": 0.852,
    "officialRatio": 0.8554,
    "officialProfit": 0.304
+  },
+  {
+   "name": "2024年上海锦标赛竞争组印花胶囊",
+   "hashName": "Shanghai 2024 Contenders Sticker Capsule",
+   "type": "武器箱",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 1.89,
+   "steam": 2.54,
+   "steamSell": 2.69,
+   "toHand": 2.209,
+   "ask": 1.89,
+   "prices": {
+    "buff": 1.98,
+    "yyyp": 1.89,
+    "c5": 2.293
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 93126,
+   "volume": 1300,
+   "listings": 6729,
+   "bidRatio": 71.6,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.944,
+   "officialRatio": 0.8557,
+   "officialProfit": 0.319
   },
   {
    "name": "截短霰弹枪 | 模拟输入 (破损不堪)",
@@ -29838,7 +29811,7 @@ window.REALDATA = {
    "bestPlatform": "悠悠有品",
    "bidCount": 5,
    "volume": 17,
-   "listings": 456,
+   "listings": 457,
    "bidRatio": 0.3,
    "bidHealth": "ok",
    "buyEst": true,
@@ -30000,7 +29973,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 10,
    "volume": 497,
-   "listings": 989,
+   "listings": 982,
    "bidRatio": 0,
    "bidHealth": "ok",
    "buyEst": true,
@@ -30535,7 +30508,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.99,
     "yyyp": 1.06,
-    "c5": null
+    "c5": 1.147
    },
    "bestPlatform": "BUFF",
    "bidCount": 7970,
@@ -31161,7 +31134,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 8813,
    "volume": 71,
-   "listings": 118,
+   "listings": 138,
    "bidRatio": 124.1,
    "bidHealth": "risk",
    "buyEst": true,
@@ -31330,33 +31303,6 @@ window.REALDATA = {
    "buySellRatio": 0.909,
    "officialRatio": 0.8602,
    "officialProfit": 0.762
-  },
-  {
-   "name": "2024年上海锦标赛竞争组印花胶囊",
-   "hashName": "Shanghai 2024 Contenders Sticker Capsule",
-   "type": "武器箱",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 1.9,
-   "steam": 2.54,
-   "steamSell": 2.69,
-   "toHand": 2.209,
-   "ask": 1.9,
-   "prices": {
-    "buff": 1.98,
-    "yyyp": 1.9,
-    "c5": 2.293
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 93126,
-   "volume": 1300,
-   "listings": 6728,
-   "bidRatio": 71.6,
-   "bidHealth": "warn",
-   "buyEst": true,
-   "buySellRatio": 0.944,
-   "officialRatio": 0.8602,
-   "officialProfit": 0.309
   },
   {
    "name": "格洛克 18 型（StatTrak™） | 战鹰 (略有磨损)",
@@ -31539,7 +31485,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 7647,
    "volume": 56,
-   "listings": 355,
+   "listings": 354,
    "bidRatio": 136.6,
    "bidHealth": "risk",
    "buyEst": true,
@@ -31669,7 +31615,7 @@ window.REALDATA = {
    "prices": {
     "buff": 3.4,
     "yyyp": 5.7,
-    "c5": null
+    "c5": 3.801
    },
    "bestPlatform": "BUFF",
    "bidCount": 3050,
@@ -31791,33 +31737,6 @@ window.REALDATA = {
    "officialProfit": 0.639
   },
   {
-   "name": "G3SG1 | 橙光冲击 (久经沙场)",
-   "hashName": "G3SG1 | Orange Crash (Field-Tested)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 2,
-   "steam": 2.67,
-   "steamSell": 3.24,
-   "toHand": 2.322,
-   "ask": 2,
-   "prices": {
-    "buff": 2.14,
-    "yyyp": 2,
-    "c5": 2.293
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 19799,
-   "volume": 61,
-   "listings": 161,
-   "bidRatio": 324.6,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.824,
-   "officialRatio": 0.8614,
-   "officialProfit": 0.322
-  },
-  {
    "name": "XM1014 | 特克卢喷射者 (久经沙场)",
    "hashName": "XM1014 | Teclu Burner (Field-Tested)",
    "type": "枪械",
@@ -31843,6 +31762,33 @@ window.REALDATA = {
    "buySellRatio": 0.863,
    "officialRatio": 0.8614,
    "officialProfit": 0.965
+  },
+  {
+   "name": "G3SG1 | 橙光冲击 (久经沙场)",
+   "hashName": "G3SG1 | Orange Crash (Field-Tested)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 2,
+   "steam": 2.67,
+   "steamSell": 3.24,
+   "toHand": 2.322,
+   "ask": 2,
+   "prices": {
+    "buff": 2.14,
+    "yyyp": 2,
+    "c5": 2.293
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 19799,
+   "volume": 61,
+   "listings": 161,
+   "bidRatio": 324.6,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.824,
+   "officialRatio": 0.8614,
+   "officialProfit": 0.322
   },
   {
    "name": "印花 | FlyQuest（金色）| 2025年奥斯汀锦标赛",
@@ -31899,6 +31845,33 @@ window.REALDATA = {
    "officialProfit": 0.341
   },
   {
+   "name": "印花 | Vitality（金色）| 2025年布达佩斯锦标赛",
+   "hashName": "Sticker | Vitality (Gold) | Budapest 2025",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 12.7,
+   "steam": 16.95,
+   "steamSell": 18.68,
+   "toHand": 14.739,
+   "ask": 12.7,
+   "prices": {
+    "buff": 13.8,
+    "yyyp": 12.7,
+    "c5": null
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 508,
+   "volume": 69,
+   "listings": 224,
+   "bidRatio": 7.4,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.907,
+   "officialRatio": 0.8617,
+   "officialProfit": 2.039
+  },
+  {
    "name": "SG 553 | 黯翼 (久经沙场)",
    "hashName": "SG 553 | Darkwing (Field-Tested)",
    "type": "枪械",
@@ -31939,7 +31912,7 @@ window.REALDATA = {
    "prices": {
     "buff": 20.9,
     "yyyp": 22,
-    "c5": null
+    "c5": 22.848
    },
    "bestPlatform": "BUFF",
    "bidCount": 5596,
@@ -32088,33 +32061,6 @@ window.REALDATA = {
    "officialProfit": 0.45
   },
   {
-   "name": "MP7 | 权力之心 (久经沙场)",
-   "hashName": "MP7 | Powercore (Field-Tested)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 4.44,
-   "steam": 5.92,
-   "steamSell": 6.92,
-   "toHand": 5.148,
-   "ask": 4.44,
-   "prices": {
-    "buff": 4.44,
-    "yyyp": 5.83,
-    "c5": 4.502
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 16992,
-   "volume": 62,
-   "listings": 304,
-   "bidRatio": 274.1,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.855,
-   "officialRatio": 0.8625,
-   "officialProfit": 0.708
-  },
-  {
    "name": "AUG | 弹跳线条 (略有磨损)",
    "hashName": "AUG | Ricochet (Minimal Wear)",
    "type": "枪械",
@@ -32140,6 +32086,33 @@ window.REALDATA = {
    "buySellRatio": 0.949,
    "officialRatio": 0.8625,
    "officialProfit": 0.359
+  },
+  {
+   "name": "MP7 | 权力之心 (久经沙场)",
+   "hashName": "MP7 | Powercore (Field-Tested)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 4.44,
+   "steam": 5.92,
+   "steamSell": 6.92,
+   "toHand": 5.148,
+   "ask": 4.44,
+   "prices": {
+    "buff": 4.44,
+    "yyyp": 5.83,
+    "c5": 4.502
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 16992,
+   "volume": 62,
+   "listings": 304,
+   "bidRatio": 274.1,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.855,
+   "officialRatio": 0.8625,
+   "officialProfit": 0.708
   },
   {
    "name": "布章 | 凤凰",
@@ -32182,7 +32155,7 @@ window.REALDATA = {
    "prices": {
     "buff": 3.66,
     "yyyp": 4.43,
-    "c5": null
+    "c5": 4.513
    },
    "bestPlatform": "BUFF",
    "bidCount": 6254,
@@ -32358,6 +32331,33 @@ window.REALDATA = {
    "officialProfit": 3.47
   },
   {
+   "name": "MP7 | 卷云 (崭新出厂)",
+   "hashName": "MP7 | Cirrus (Factory New)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 48,
+   "steam": 63.98,
+   "steamSell": 67.41,
+   "toHand": 55.635,
+   "ask": 48,
+   "prices": {
+    "buff": 48,
+    "yyyp": 49.9,
+    "c5": 53.66
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 15502,
+   "volume": 26,
+   "listings": 1793,
+   "bidRatio": 596.2,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.949,
+   "officialRatio": 0.8628,
+   "officialProfit": 7.635
+  },
+  {
    "name": "格洛克 18 型 | 核子花园 (战痕累累)",
    "hashName": "Glock-18 | Nuclear Garden (Battle-Scarred)",
    "type": "枪械",
@@ -32430,7 +32430,7 @@ window.REALDATA = {
    "bestPlatform": "悠悠有品",
    "bidCount": 8398,
    "volume": 50,
-   "listings": 258,
+   "listings": 259,
    "bidRatio": 168,
    "bidHealth": "risk",
    "buyEst": true,
@@ -32479,7 +32479,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.56,
     "yyyp": 2.95,
-    "c5": 4.587
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 304,
@@ -33154,7 +33154,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.03,
     "yyyp": 1,
-    "c5": null
+    "c5": 1.083
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 1291,
@@ -33559,7 +33559,7 @@ window.REALDATA = {
    "prices": {
     "buff": 10.17,
     "yyyp": 9.98,
-    "c5": null
+    "c5": 12.422
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 1954,
@@ -33654,33 +33654,6 @@ window.REALDATA = {
    "officialProfit": 0.319
   },
   {
-   "name": "XM1014 | 滑流 (久经沙场)",
-   "hashName": "XM1014 | Slipstream (Field-Tested)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 1.63,
-   "steam": 2.16,
-   "steamSell": 2.69,
-   "toHand": 1.878,
-   "ask": 1.63,
-   "prices": {
-    "buff": 1.63,
-    "yyyp": 1.7,
-    "c5": 1.73
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 12465,
-   "volume": 139,
-   "listings": 134,
-   "bidRatio": 89.7,
-   "bidHealth": "warn",
-   "buyEst": true,
-   "buySellRatio": 0.803,
-   "officialRatio": 0.8678,
-   "officialProfit": 0.248
-  },
-  {
    "name": "R8 左轮手枪 | 深红之网 (战痕累累)",
    "hashName": "R8 Revolver | Crimson Web (Battle-Scarred)",
    "type": "枪械",
@@ -33708,6 +33681,60 @@ window.REALDATA = {
    "officialProfit": 0.248
   },
   {
+   "name": "XM1014 | 滑流 (久经沙场)",
+   "hashName": "XM1014 | Slipstream (Field-Tested)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 1.63,
+   "steam": 2.16,
+   "steamSell": 2.69,
+   "toHand": 1.878,
+   "ask": 1.63,
+   "prices": {
+    "buff": 1.63,
+    "yyyp": 1.7,
+    "c5": 1.73
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 12465,
+   "volume": 139,
+   "listings": 134,
+   "bidRatio": 89.7,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.803,
+   "officialRatio": 0.8678,
+   "officialProfit": 0.248
+  },
+  {
+   "name": "M4A4（StatTrak™） | 涡轮 (战痕累累)",
+   "hashName": "StatTrak™ M4A4 | Turbine (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 10.946,
+   "steam": 14.5,
+   "steamSell": 14.58,
+   "toHand": 12.609,
+   "ask": 10.946,
+   "prices": {
+    "buff": 11.17,
+    "yyyp": 13.99,
+    "c5": 10.946
+   },
+   "bestPlatform": "C5",
+   "bidCount": 4401,
+   "volume": 19,
+   "listings": 85,
+   "bidRatio": 231.6,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.995,
+   "officialRatio": 0.8681,
+   "officialProfit": 1.663
+  },
+  {
    "name": "印花 | 潜伏者",
    "hashName": "Sticker | Lurker",
    "type": "印花",
@@ -33733,33 +33760,6 @@ window.REALDATA = {
    "buySellRatio": 0.782,
    "officialRatio": 0.8681,
    "officialProfit": 0.353
-  },
-  {
-   "name": "MP7 | 卷云 (崭新出厂)",
-   "hashName": "MP7 | Cirrus (Factory New)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 48.3,
-   "steam": 63.98,
-   "steamSell": 67.41,
-   "toHand": 55.635,
-   "ask": 48.3,
-   "prices": {
-    "buff": 48.3,
-    "yyyp": 49.9,
-    "c5": 53.692
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 15502,
-   "volume": 26,
-   "listings": 1792,
-   "bidRatio": 596.2,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.949,
-   "officialRatio": 0.8682,
-   "officialProfit": 7.335
   },
   {
    "name": "印花 | 准备作战（全息）",
@@ -33949,6 +33949,33 @@ window.REALDATA = {
    "buySellRatio": 0.979,
    "officialRatio": 0.8693,
    "officialProfit": 2.104
+  },
+  {
+   "name": "印花 | ropz | 2024年上海锦标赛",
+   "hashName": "Sticker | ropz | Shanghai 2024",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.2,
+   "steam": 0.37,
+   "steamSell": 0.39,
+   "toHand": 0.23,
+   "ask": 0.2,
+   "prices": {
+    "buff": 0.27,
+    "yyyp": 0.2,
+    "c5": 0.319
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 2032,
+   "volume": 123,
+   "listings": 1134,
+   "bidRatio": 16.5,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.949,
+   "officialRatio": 0.8696,
+   "officialProfit": 0.03
   },
   {
    "name": "MP9（纪念品） | 滑移 (战痕累累)",
@@ -34194,33 +34221,6 @@ window.REALDATA = {
    "officialProfit": 2.077
   },
   {
-   "name": "印花 | OG（全息）| 2020 RMR",
-   "hashName": "Sticker | OG (Holo) | 2020 RMR",
-   "type": "印花",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 1.1,
-   "steam": 1.46,
-   "steamSell": 1.51,
-   "toHand": 1.264,
-   "ask": 1.1,
-   "prices": {
-    "buff": 1.26,
-    "yyyp": 1.1,
-    "c5": 1.221
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 8176,
-   "volume": 87,
-   "listings": 660,
-   "bidRatio": 94,
-   "bidHealth": "warn",
-   "buyEst": true,
-   "buySellRatio": 0.967,
-   "officialRatio": 0.8705,
-   "officialProfit": 0.164
-  },
-  {
    "name": "印花 | 小短手~",
    "hashName": "Sticker | Small Arms",
    "type": "印花",
@@ -34244,6 +34244,33 @@ window.REALDATA = {
    "bidHealth": "risk",
    "buyEst": true,
    "buySellRatio": 0.973,
+   "officialRatio": 0.8705,
+   "officialProfit": 0.164
+  },
+  {
+   "name": "印花 | OG（全息）| 2020 RMR",
+   "hashName": "Sticker | OG (Holo) | 2020 RMR",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 1.1,
+   "steam": 1.46,
+   "steamSell": 1.51,
+   "toHand": 1.264,
+   "ask": 1.1,
+   "prices": {
+    "buff": 1.26,
+    "yyyp": 1.1,
+    "c5": 1.221
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 8176,
+   "volume": 87,
+   "listings": 660,
+   "bidRatio": 94,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.967,
    "officialRatio": 0.8705,
    "officialProfit": 0.164
   },
@@ -34273,6 +34300,33 @@ window.REALDATA = {
    "buySellRatio": 0.995,
    "officialRatio": 0.8705,
    "officialProfit": 0.649
+  },
+  {
+   "name": "USP 消音版 | 沙漠战术 (久经沙场)",
+   "hashName": "USP-S | Desert Tactical (Field-Tested)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.99,
+   "steam": 1.32,
+   "steamSell": 1.47,
+   "toHand": 1.136,
+   "ask": 0.99,
+   "prices": {
+    "buff": 1,
+    "yyyp": 0.99,
+    "c5": 0.998
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 31272,
+   "volume": 486,
+   "listings": 646,
+   "bidRatio": 64.3,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.898,
+   "officialRatio": 0.8712,
+   "officialProfit": 0.146
   },
   {
    "name": "截短霰弹枪 | 启示录 (略有磨损)",
@@ -34570,6 +34624,33 @@ window.REALDATA = {
    "buySellRatio": 0.785,
    "officialRatio": 0.8727,
    "officialProfit": 0.14
+  },
+  {
+   "name": "MP9 | 生化泄漏 (崭新出厂)",
+   "hashName": "MP9 | Bioleak (Factory New)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 2.74,
+   "steam": 3.61,
+   "steamSell": 3.69,
+   "toHand": 3.139,
+   "ask": 2.74,
+   "prices": {
+    "buff": 2.74,
+    "yyyp": 2.93,
+    "c5": 2.867
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 16065,
+   "volume": 90,
+   "listings": 997,
+   "bidRatio": 178.5,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.978,
+   "officialRatio": 0.8729,
+   "officialProfit": 0.399
   },
   {
    "name": "印花 | Complexity Gaming（金色）| 2023年巴黎锦标赛",
@@ -35625,6 +35706,33 @@ window.REALDATA = {
    "officialProfit": 0.281
   },
   {
+   "name": "格洛克 18 型 | 城里的月光 (略有磨损)",
+   "hashName": "Glock-18 | Moonrise (Minimal Wear)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 7.41,
+   "steam": 9.73,
+   "steamSell": 9.8,
+   "toHand": 8.461,
+   "ask": 7.41,
+   "prices": {
+    "buff": 7.57,
+    "yyyp": 7.41,
+    "c5": 7.857
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 40880,
+   "volume": 234,
+   "listings": 1021,
+   "bidRatio": 174.7,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.993,
+   "officialRatio": 0.8758,
+   "officialProfit": 1.051
+  },
+  {
    "name": "印花 | 点火（全息）",
    "hashName": "Sticker | Lit (Holo)",
    "type": "印花",
@@ -35663,14 +35771,14 @@ window.REALDATA = {
    "toHand": 68.278,
    "ask": 59.8,
    "prices": {
-    "buff": 65,
+    "buff": 63,
     "yyyp": 59.8,
     "c5": 64.777
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 27246,
    "volume": 73,
-   "listings": 2467,
+   "listings": 2468,
    "bidRatio": 373.2,
    "bidHealth": "risk",
    "buyEst": true,
@@ -35922,33 +36030,6 @@ window.REALDATA = {
    "officialProfit": 0.365
   },
   {
-   "name": "格洛克 18 型 | 城里的月光 (略有磨损)",
-   "hashName": "Glock-18 | Moonrise (Minimal Wear)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 7.42,
-   "steam": 9.73,
-   "steamSell": 9.8,
-   "toHand": 8.461,
-   "ask": 7.42,
-   "prices": {
-    "buff": 7.57,
-    "yyyp": 7.42,
-    "c5": 7.857
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 40880,
-   "volume": 234,
-   "listings": 1020,
-   "bidRatio": 174.7,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.993,
-   "officialRatio": 0.877,
-   "officialProfit": 1.041
-  },
-  {
    "name": "印花 | paiN Gaming（全息）| 2025年布达佩斯锦标赛",
    "hashName": "Sticker | paiN Gaming (Holo) | Budapest 2025",
    "type": "印花",
@@ -36183,7 +36264,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 20778,
    "volume": 60,
-   "listings": 426,
+   "listings": 427,
    "bidRatio": 346.3,
    "bidHealth": "risk",
    "buyEst": true,
@@ -36205,7 +36286,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.23,
     "yyyp": 2.24,
-    "c5": null
+    "c5": 2.293
    },
    "bestPlatform": "BUFF",
    "bidCount": 44338,
@@ -36354,33 +36435,6 @@ window.REALDATA = {
    "officialProfit": 0.263
   },
   {
-   "name": "MP9 | 生化泄漏 (崭新出厂)",
-   "hashName": "MP9 | Bioleak (Factory New)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 2.76,
-   "steam": 3.61,
-   "steamSell": 3.69,
-   "toHand": 3.139,
-   "ask": 2.76,
-   "prices": {
-    "buff": 2.76,
-    "yyyp": 2.93,
-    "c5": 2.867
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 16065,
-   "volume": 90,
-   "listings": 995,
-   "bidRatio": 178.5,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.978,
-   "officialRatio": 0.8792,
-   "officialProfit": 0.379
-  },
-  {
    "name": "印花 | MOUZ（全息）| 2025年奥斯汀锦标赛",
    "hashName": "Sticker | MOUZ (Holo) | Austin 2025",
    "type": "印花",
@@ -36399,7 +36453,7 @@ window.REALDATA = {
    "bestPlatform": "悠悠有品",
    "bidCount": 1182,
    "volume": 81,
-   "listings": 2560,
+   "listings": 2547,
    "bidRatio": 14.6,
    "bidHealth": "ok",
    "buyEst": true,
@@ -36664,7 +36718,7 @@ window.REALDATA = {
    "prices": {
     "buff": 37.99,
     "yyyp": 39.44,
-    "c5": null
+    "c5": 41.716
    },
    "bestPlatform": "BUFF",
    "bidCount": 2426,
@@ -36676,6 +36730,33 @@ window.REALDATA = {
    "buySellRatio": 0.97,
    "officialRatio": 0.8805,
    "officialProfit": 5.158
+  },
+  {
+   "name": "AK-47 | 狩猎网格 (战痕累累)",
+   "hashName": "AK-47 | Safari Mesh (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.361,
+   "steam": 0.55,
+   "steamSell": 0.57,
+   "toHand": 0.41,
+   "ask": 0.361,
+   "prices": {
+    "buff": 0.51,
+    "yyyp": 0.41,
+    "c5": 0.361
+   },
+   "bestPlatform": "C5",
+   "bidCount": 88792,
+   "volume": 737,
+   "listings": 823,
+   "bidRatio": 120.5,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.965,
+   "officialRatio": 0.8805,
+   "officialProfit": 0.049
   },
   {
    "name": "CZ75（StatTrak™） | 印花板 (破损不堪)",
@@ -36799,7 +36880,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.69,
     "yyyp": 2.79,
-    "c5": null
+    "c5": 2.867
    },
    "bestPlatform": "BUFF",
    "bidCount": 10534,
@@ -36907,7 +36988,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.13,
     "yyyp": 1.44,
-    "c5": null
+    "c5": 1.211
    },
    "bestPlatform": "BUFF",
    "bidCount": 960,
@@ -37047,7 +37128,7 @@ window.REALDATA = {
    "bestPlatform": "悠悠有品",
    "bidCount": 69174,
    "volume": 607,
-   "listings": 1158,
+   "listings": 1157,
    "bidRatio": 114,
    "bidHealth": "risk",
    "buyEst": true,
@@ -37176,7 +37257,7 @@ window.REALDATA = {
    "ask": 10,
    "prices": {
     "buff": 10,
-    "yyyp": 11.78,
+    "yyyp": 11.59,
     "c5": 10.575
    },
    "bestPlatform": "BUFF",
@@ -37501,7 +37582,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.38,
     "yyyp": 0.39,
-    "c5": 0.648
+    "c5": 0.626
    },
    "bestPlatform": "BUFF",
    "bidCount": 1694,
@@ -37513,6 +37594,33 @@ window.REALDATA = {
    "buySellRatio": 0.588,
    "officialRatio": 0.8837,
    "officialProfit": 0.05
+  },
+  {
+   "name": "2024年哥本哈根锦标赛竞争组亲笔签名胶囊",
+   "hashName": "Copenhagen 2024 Contenders Autograph Capsule",
+   "type": "武器箱",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.9,
+   "steam": 1.19,
+   "steamSell": 1.26,
+   "toHand": 1.018,
+   "ask": 0.9,
+   "prices": {
+    "buff": 0.9,
+    "yyyp": 0.95,
+    "c5": 0.956
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 132489,
+   "volume": 628,
+   "listings": 6883,
+   "bidRatio": 211,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.944,
+   "officialRatio": 0.8839,
+   "officialProfit": 0.118
   },
   {
    "name": "AUG（StatTrak™） | 弹跳线条 (久经沙场)",
@@ -37623,6 +37731,60 @@ window.REALDATA = {
    "officialProfit": 0.292
   },
   {
+   "name": "MAC-10（纪念品） | 鸣沙 (战痕累累)",
+   "hashName": "Souvenir MAC-10 | Echoing Sands (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.82,
+   "steam": 1.09,
+   "steamSell": 1.21,
+   "toHand": 0.927,
+   "ask": 0.82,
+   "prices": {
+    "buff": 0.96,
+    "yyyp": 0.82,
+    "c5": 1.168
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 1918,
+   "volume": 19,
+   "listings": 137,
+   "bidRatio": 100.9,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.901,
+   "officialRatio": 0.8843,
+   "officialProfit": 0.107
+  },
+  {
+   "name": "SSG 08 | 半调轮纹 (略有磨损)",
+   "hashName": "SSG 08 | Halftone Whorl (Minimal Wear)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.82,
+   "steam": 1.09,
+   "steamSell": 1.33,
+   "toHand": 0.927,
+   "ask": 0.82,
+   "prices": {
+    "buff": 0.9,
+    "yyyp": 0.82,
+    "c5": 0.87
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 33293,
+   "volume": 31,
+   "listings": 387,
+   "bidRatio": 1074,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.82,
+   "officialRatio": 0.8843,
+   "officialProfit": 0.107
+  },
+  {
    "name": "MP9 | 毛细血管 (崭新出厂)",
    "hashName": "MP9 | Capillary (Factory New)",
    "type": "枪械",
@@ -37690,7 +37852,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.8,
     "yyyp": 2.35,
-    "c5": 2.198
+    "c5": 2.155
    },
    "bestPlatform": "BUFF",
    "bidCount": 17651,
@@ -37884,7 +38046,7 @@ window.REALDATA = {
    "bestPlatform": "悠悠有品",
    "bidCount": 19005,
    "volume": 36,
-   "listings": 69,
+   "listings": 70,
    "bidRatio": 527.9,
    "bidHealth": "risk",
    "buyEst": true,
@@ -37906,7 +38068,7 @@ window.REALDATA = {
    "prices": {
     "buff": 7.75,
     "yyyp": 9.29,
-    "c5": 8.229
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 3660,
@@ -38041,7 +38203,7 @@ window.REALDATA = {
    "prices": {
     "buff": 8.87,
     "yyyp": 8.79,
-    "c5": null
+    "c5": 9.248
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 3273,
@@ -38068,7 +38230,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.24,
     "yyyp": 2.52,
-    "c5": 4.279
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 350,
@@ -38190,33 +38352,6 @@ window.REALDATA = {
    "officialProfit": 0.709
   },
   {
-   "name": "M4A4（StatTrak™） | 涡轮 (战痕累累)",
-   "hashName": "StatTrak™ M4A4 | Turbine (Battle-Scarred)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 11.17,
-   "steam": 14.5,
-   "steamSell": 14.58,
-   "toHand": 12.609,
-   "ask": 11.17,
-   "prices": {
-    "buff": 11.17,
-    "yyyp": 13.99,
-    "c5": null
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 4401,
-   "volume": 19,
-   "listings": 85,
-   "bidRatio": 231.6,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.995,
-   "officialRatio": 0.8859,
-   "officialProfit": 1.439
-  },
-  {
    "name": "P2000（StatTrak™） | 乳白象牙 (久经沙场)",
    "hashName": "StatTrak™ P2000 | Ivory (Field-Tested)",
    "type": "枪械",
@@ -38311,7 +38446,7 @@ window.REALDATA = {
    "prices": {
     "buff": 3.56,
     "yyyp": 4.02,
-    "c5": 3.982
+    "c5": 4.109
    },
    "bestPlatform": "BUFF",
    "bidCount": 22688,
@@ -38689,7 +38824,7 @@ window.REALDATA = {
    "prices": {
     "buff": 7.13,
     "yyyp": 7.1,
-    "c5": null
+    "c5": 7.719
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 17162,
@@ -38701,6 +38836,141 @@ window.REALDATA = {
    "buySellRatio": 0.991,
    "officialRatio": 0.8875,
    "officialProfit": 0.9
+  },
+  {
+   "name": "印花 | 就怪绿色！",
+   "hashName": "Sticker | Green's Problem",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.71,
+   "steam": 0.95,
+   "steamSell": 1.17,
+   "toHand": 0.8,
+   "ask": 0.71,
+   "prices": {
+    "buff": 0.72,
+    "yyyp": 0.71,
+    "c5": 0.838
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 5708,
+   "volume": 134,
+   "listings": 163,
+   "bidRatio": 42.6,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.812,
+   "officialRatio": 0.8875,
+   "officialProfit": 0.09
+  },
+  {
+   "name": "印花 | kyxsan（全息）| 2024年上海锦标赛",
+   "hashName": "Sticker | kyxsan (Holo) | Shanghai 2024",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.71,
+   "steam": 0.95,
+   "steamSell": 1.04,
+   "toHand": 0.8,
+   "ask": 0.71,
+   "prices": {
+    "buff": 0.94,
+    "yyyp": 0.71,
+    "c5": 0.945
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 1595,
+   "volume": 13,
+   "listings": 525,
+   "bidRatio": 122.7,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.913,
+   "officialRatio": 0.8875,
+   "officialProfit": 0.09
+  },
+  {
+   "name": "SSG 08 | 霞坠 (久经沙场)",
+   "hashName": "SSG 08 | Blush Pour (Field-Tested)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.71,
+   "steam": 0.95,
+   "steamSell": 0.98,
+   "toHand": 0.8,
+   "ask": 0.71,
+   "prices": {
+    "buff": 0.71,
+    "yyyp": 0.71,
+    "c5": 0.722
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 20276,
+   "volume": 180,
+   "listings": 730,
+   "bidRatio": 112.6,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.969,
+   "officialRatio": 0.8875,
+   "officialProfit": 0.09
+  },
+  {
+   "name": "USP 消音版 | PC-GRN (久经沙场)",
+   "hashName": "USP-S | PC-GRN (Field-Tested)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.71,
+   "steam": 0.95,
+   "steamSell": 1.03,
+   "toHand": 0.8,
+   "ask": 0.71,
+   "prices": {
+    "buff": 0.73,
+    "yyyp": 0.71,
+    "c5": 0.722
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 108587,
+   "volume": 1311,
+   "listings": 1658,
+   "bidRatio": 82.8,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.922,
+   "officialRatio": 0.8875,
+   "officialProfit": 0.09
+  },
+  {
+   "name": "SSG 08 | 掠夺者 (略有磨损)",
+   "hashName": "SSG 08 | Prey (Minimal Wear)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.71,
+   "steam": 0.95,
+   "steamSell": 0.97,
+   "toHand": 0.8,
+   "ask": 0.71,
+   "prices": {
+    "buff": 0.71,
+    "yyyp": 0.85,
+    "c5": null
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 9823,
+   "volume": 116,
+   "listings": 264,
+   "bidRatio": 84.7,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.979,
+   "officialRatio": 0.8875,
+   "officialProfit": 0.09
   },
   {
    "name": "加利尔 AR（纪念品） | 渐变琥珀 (久经沙场)",
@@ -39337,7 +39607,7 @@ window.REALDATA = {
    "prices": {
     "buff": 9.89,
     "yyyp": 10.5,
-    "c5": 10.596
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 7459,
@@ -39567,6 +39837,33 @@ window.REALDATA = {
    "officialProfit": 0.245
   },
   {
+   "name": "印花 | MOUZ（闪耀）| 2024年上海锦标赛",
+   "hashName": "Sticker | MOUZ (Glitter) | Shanghai 2024",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.68,
+   "steam": 0.91,
+   "steamSell": 0.98,
+   "toHand": 0.764,
+   "ask": 0.68,
+   "prices": {
+    "buff": 0.68,
+    "yyyp": 0.79,
+    "c5": 0.818
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 10596,
+   "volume": 265,
+   "listings": 843,
+   "bidRatio": 40,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.929,
+   "officialRatio": 0.8905,
+   "officialProfit": 0.084
+  },
+  {
    "name": "R8 左轮手枪（StatTrak™） | 探戈 (略有磨损)",
    "hashName": "StatTrak™ R8 Revolver | Tango (Minimal Wear)",
    "type": "枪械",
@@ -39673,6 +39970,33 @@ window.REALDATA = {
    "buySellRatio": 0.783,
    "officialRatio": 0.8911,
    "officialProfit": 0.181
+  },
+  {
+   "name": "MP9（StatTrak™） | 中枢 (久经沙场)",
+   "hashName": "StatTrak™ MP9 | Nexus (Field-Tested)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.64,
+   "steam": 0.86,
+   "steamSell": 0.9,
+   "toHand": 0.718,
+   "ask": 0.64,
+   "prices": {
+    "buff": 0.64,
+    "yyyp": 0.99,
+    "c5": 1.486
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 7362,
+   "volume": 176,
+   "listings": 357,
+   "bidRatio": 41.8,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.956,
+   "officialRatio": 0.8911,
+   "officialProfit": 0.078
   },
   {
    "name": "音乐盒（StatTrak™） | Meechy Darko - 哥特浮华",
@@ -40091,14 +40415,14 @@ window.REALDATA = {
    "toHand": 0.65,
    "ask": 0.58,
    "prices": {
-    "buff": 0.6,
+    "buff": 0.59,
     "yyyp": 0.58,
-    "c5": 0.754
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 489,
    "volume": 20,
-   "listings": 116,
+   "listings": 117,
    "bidRatio": 24.4,
    "bidHealth": "warn",
    "buyEst": true,
@@ -40458,6 +40782,33 @@ window.REALDATA = {
    "officialProfit": 1.185
   },
   {
+   "name": "印花 | 轨迹（闪耀）",
+   "hashName": "Sticker | Boom Trail (Glitter)",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.65,
+   "steam": 0.87,
+   "steamSell": 0.96,
+   "toHand": 0.727,
+   "ask": 0.65,
+   "prices": {
+    "buff": 0.76,
+    "yyyp": 0.65,
+    "c5": 0.711
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 11428,
+   "volume": 2587,
+   "listings": 2342,
+   "bidRatio": 4.4,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.906,
+   "officialRatio": 0.8938,
+   "officialProfit": 0.077
+  },
+  {
    "name": "格洛克 18 型 | 崩络克-18 (破损不堪)",
    "hashName": "Glock-18 | Block-18 (Well-Worn)",
    "type": "枪械",
@@ -40606,7 +40957,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.39,
     "yyyp": 1.13,
-    "c5": 1.221
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 27577,
@@ -40917,6 +41268,33 @@ window.REALDATA = {
    "officialProfit": 2.606
   },
   {
+   "name": "法玛斯 | 2A2F (战痕累累)",
+   "hashName": "FAMAS | 2A2F (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.7,
+   "steam": 0.93,
+   "steamSell": 1.08,
+   "toHand": 0.782,
+   "ask": 0.7,
+   "prices": {
+    "buff": 0.7,
+    "yyyp": 0.7,
+    "c5": 0.796
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 7208,
+   "volume": 118,
+   "listings": 319,
+   "bidRatio": 61.1,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.861,
+   "officialRatio": 0.8953,
+   "officialProfit": 0.082
+  },
+  {
    "name": "印花 | 红色墨镜（闪亮）",
    "hashName": "Sticker | Red Shades (Foil)",
    "type": "印花",
@@ -41119,7 +41497,7 @@ window.REALDATA = {
    "prices": {
     "buff": 3.97,
     "yyyp": 3,
-    "c5": 3.047
+    "c5": 3.036
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 7925,
@@ -41178,7 +41556,7 @@ window.REALDATA = {
    "bestPlatform": "C5",
    "bidCount": 3544,
    "volume": 177,
-   "listings": 176,
+   "listings": 177,
    "bidRatio": 20,
    "bidHealth": "warn",
    "buyEst": true,
@@ -41308,7 +41686,7 @@ window.REALDATA = {
    "prices": {
     "buff": 10.09,
     "yyyp": 9.46,
-    "c5": null
+    "c5": 10.054
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 23998,
@@ -41578,7 +41956,7 @@ window.REALDATA = {
    "prices": {
     "buff": 17,
     "yyyp": 17.5,
-    "c5": null
+    "c5": 18.4
    },
    "bestPlatform": "BUFF",
    "bidCount": 18030,
@@ -41875,7 +42253,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.18,
     "yyyp": 1.4,
-    "c5": 1.582
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 4741,
@@ -42550,7 +42928,7 @@ window.REALDATA = {
    "prices": {
     "buff": 6.7,
     "yyyp": 6.87,
-    "c5": 7.251
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 25209,
@@ -42604,7 +42982,7 @@ window.REALDATA = {
    "prices": {
     "buff": 10,
     "yyyp": 10.68,
-    "c5": null
+    "c5": 12.316
    },
    "bestPlatform": "BUFF",
    "bidCount": 7725,
@@ -42861,33 +43239,6 @@ window.REALDATA = {
    "officialProfit": 1.113
   },
   {
-   "name": "Tec-9 | 青竹伪装 (久经沙场)",
-   "hashName": "Tec-9 | Bamboozle (Field-Tested)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 2.86,
-   "steam": 3.65,
-   "steamSell": 4.29,
-   "toHand": 3.174,
-   "ask": 2.86,
-   "prices": {
-    "buff": 3.04,
-    "yyyp": 2.86,
-    "c5": 3.058
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 17997,
-   "volume": 184,
-   "listings": 559,
-   "bidRatio": 97.8,
-   "bidHealth": "warn",
-   "buyEst": true,
-   "buySellRatio": 0.851,
-   "officialRatio": 0.9011,
-   "officialProfit": 0.314
-  },
-  {
    "name": "SCAR-20 | 蓝图 (崭新出厂)",
    "hashName": "SCAR-20 | Blueprint (Factory New)",
    "type": "枪械",
@@ -42928,7 +43279,7 @@ window.REALDATA = {
    "prices": {
     "buff": 5.07,
     "yyyp": 9.38,
-    "c5": 5.118
+    "c5": 5.096
    },
    "bestPlatform": "BUFF",
    "bidCount": 1131,
@@ -43041,7 +43392,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 8586,
    "volume": 47,
-   "listings": 249,
+   "listings": 250,
    "bidRatio": 182.7,
    "bidHealth": "risk",
    "buyEst": true,
@@ -43252,7 +43603,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.38,
     "yyyp": 1.41,
-    "c5": 1.646
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 34075,
@@ -43333,7 +43684,7 @@ window.REALDATA = {
    "prices": {
     "buff": 22.65,
     "yyyp": 25.8,
-    "c5": null
+    "c5": 24.717
    },
    "bestPlatform": "BUFF",
    "bidCount": 4912,
@@ -43414,7 +43765,7 @@ window.REALDATA = {
    "prices": {
     "buff": 68,
     "yyyp": 65.99,
-    "c5": null
+    "c5": 70.435
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 8335,
@@ -43536,6 +43887,33 @@ window.REALDATA = {
    "officialProfit": 0.705
   },
   {
+   "name": "新星 | 目镜 (战痕累累)",
+   "hashName": "Nova | Ocular (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 2.3,
+   "steam": 2.93,
+   "steamSell": 3.01,
+   "toHand": 2.548,
+   "ask": 2.3,
+   "prices": {
+    "buff": 2.3,
+    "yyyp": 2.66,
+    "c5": null
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 5099,
+   "volume": 140,
+   "listings": 336,
+   "bidRatio": 36.4,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.973,
+   "officialRatio": 0.9027,
+   "officialProfit": 0.248
+  },
+  {
    "name": "R8 左轮手枪 | 骸骨外罩 (崭新出厂)",
    "hashName": "R8 Revolver | Bone Mask (Factory New)",
    "type": "枪械",
@@ -43630,7 +44008,7 @@ window.REALDATA = {
    "prices": {
     "buff": 5.99,
     "yyyp": 6.09,
-    "c5": null
+    "c5": 6.657
    },
    "bestPlatform": "BUFF",
    "bidCount": 43034,
@@ -43846,7 +44224,7 @@ window.REALDATA = {
    "prices": {
     "buff": 18.49,
     "yyyp": 18.5,
-    "c5": 20.109
+    "c5": 20.183
    },
    "bestPlatform": "BUFF",
    "bidCount": 41363,
@@ -44143,7 +44521,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.01,
     "yyyp": 1.77,
-    "c5": null
+    "c5": 1.975
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 24124,
@@ -44202,7 +44580,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 15217,
    "volume": 266,
-   "listings": 600,
+   "listings": 601,
    "bidRatio": 57.2,
    "bidHealth": "warn",
    "buyEst": true,
@@ -44601,13 +44979,13 @@ window.REALDATA = {
    "ask": 177,
    "prices": {
     "buff": 177,
-    "yyyp": 177.5,
+    "yyyp": 177,
     "c5": 186.759
    },
    "bestPlatform": "BUFF",
    "bidCount": 8943,
    "volume": 25,
-   "listings": 837,
+   "listings": 850,
    "bidRatio": 357.7,
    "bidHealth": "risk",
    "buyEst": true,
@@ -44656,7 +45034,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.75,
     "yyyp": 1.8,
-    "c5": 1.773
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 17261,
@@ -45048,6 +45426,33 @@ window.REALDATA = {
    "officialProfit": 0.225
   },
   {
+   "name": "MP9 | 打口碟 (久经沙场)",
+   "hashName": "MP9 | Broken Record (Field-Tested)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.59,
+   "steam": 0.79,
+   "steamSell": 0.89,
+   "toHand": 0.65,
+   "ask": 0.59,
+   "prices": {
+    "buff": 0.59,
+    "yyyp": 0.69,
+    "c5": 0.648
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 25428,
+   "volume": 357,
+   "listings": 249,
+   "bidRatio": 71.2,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.888,
+   "officialRatio": 0.9077,
+   "officialProfit": 0.06
+  },
+  {
    "name": "P90（StatTrak™） | 给爷冲 (崭新出厂)",
    "hashName": "StatTrak™ P90 | Vent Rush (Factory New)",
    "type": "枪械",
@@ -45142,7 +45547,7 @@ window.REALDATA = {
    "prices": {
     "buff": 51.09,
     "yyyp": 56.16,
-    "c5": null
+    "c5": 57.896
    },
    "bestPlatform": "BUFF",
    "bidCount": 1573,
@@ -45289,6 +45694,33 @@ window.REALDATA = {
    "buySellRatio": 0.839,
    "officialRatio": 0.9086,
    "officialProfit": 0.129
+  },
+  {
+   "name": "印花 | 飘雪（闪耀）",
+   "hashName": "Sticker | Snowfall (Glitter)",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 15.79,
+   "steam": 19.98,
+   "steamSell": 23.47,
+   "toHand": 17.374,
+   "ask": 15.79,
+   "prices": {
+    "buff": 16.59,
+    "yyyp": 15.79,
+    "c5": 17.242
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 11314,
+   "volume": 54,
+   "listings": 2187,
+   "bidRatio": 209.5,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.851,
+   "officialRatio": 0.9088,
+   "officialProfit": 1.584
   },
   {
    "name": "USP 消音版 | 27 (破损不堪)",
@@ -45520,7 +45952,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.35,
     "yyyp": 0.3,
-    "c5": 0.414
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 846,
@@ -45912,6 +46344,33 @@ window.REALDATA = {
    "officialProfit": 0.131
   },
   {
+   "name": "M4A4 | 都市 DDPAT (破损不堪)",
+   "hashName": "M4A4 | Urban DDPAT (Well-Worn)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.61,
+   "steam": 0.81,
+   "steamSell": 0.86,
+   "toHand": 0.67,
+   "ask": 0.61,
+   "prices": {
+    "buff": 0.61,
+    "yyyp": 0.69,
+    "c5": 1.486
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 11696,
+   "volume": 49,
+   "listings": 148,
+   "bidRatio": 238.7,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.942,
+   "officialRatio": 0.9104,
+   "officialProfit": 0.06
+  },
+  {
    "name": "求生匕首（★） | 枯焦之色 (久经沙场)",
    "hashName": "★ Survival Knife | Scorched (Field-Tested)",
    "type": "刀具",
@@ -45937,6 +46396,33 @@ window.REALDATA = {
    "buySellRatio": 0.938,
    "officialRatio": 0.9105,
    "officialProfit": 23.2
+  },
+  {
+   "name": "Tec-9 | 青竹伪装 (久经沙场)",
+   "hashName": "Tec-9 | Bamboozle (Field-Tested)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 2.89,
+   "steam": 3.65,
+   "steamSell": 4.29,
+   "toHand": 3.174,
+   "ask": 2.89,
+   "prices": {
+    "buff": 3.04,
+    "yyyp": 2.89,
+    "c5": 3.058
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 17997,
+   "volume": 184,
+   "listings": 558,
+   "bidRatio": 97.8,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.851,
+   "officialRatio": 0.9105,
+   "officialProfit": 0.284
   },
   {
    "name": "MP5-SD | 磷光体 (略有磨损)",
@@ -46437,13 +46923,13 @@ window.REALDATA = {
    "ask": 537.5,
    "prices": {
     "buff": 537.5,
-    "yyyp": 546,
+    "yyyp": 543,
     "c5": 597.936
    },
    "bestPlatform": "BUFF",
    "bidCount": 7645,
    "volume": 26,
-   "listings": 1606,
+   "listings": 1608,
    "bidRatio": 294,
    "bidHealth": "risk",
    "buyEst": true,
@@ -46789,7 +47275,7 @@ window.REALDATA = {
    "prices": {
     "buff": 15.82,
     "yyyp": 17.29,
-    "c5": null
+    "c5": 17.678
    },
    "bestPlatform": "BUFF",
    "bidCount": 9365,
@@ -47127,6 +47613,33 @@ window.REALDATA = {
    "officialProfit": 2.168
   },
   {
+   "name": "双持贝瑞塔 | 龙之双子 (破损不堪)",
+   "hashName": "Dual Berettas | Dualing Dragons (Well-Worn)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 1.78,
+   "steam": 2.24,
+   "steamSell": 2.57,
+   "toHand": 1.948,
+   "ask": 1.78,
+   "prices": {
+    "buff": 1.78,
+    "yyyp": 1.91,
+    "c5": null
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 15870,
+   "volume": 49,
+   "listings": 50,
+   "bidRatio": 323.9,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.872,
+   "officialRatio": 0.9138,
+   "officialProfit": 0.168
+  },
+  {
    "name": "P2000 | 红翼 (久经沙场)",
    "hashName": "P2000 | Red Wing (Field-Tested)",
    "type": "枪械",
@@ -47262,6 +47775,33 @@ window.REALDATA = {
    "officialProfit": 0.151
   },
   {
+   "name": "印花 | ENCE | 2024年哥本哈根锦标赛",
+   "hashName": "Sticker | ENCE | Copenhagen 2024",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.064,
+   "steam": 0.21,
+   "steamSell": 0.21,
+   "toHand": 0.07,
+   "ask": 0.064,
+   "prices": {
+    "buff": 0.07,
+    "yyyp": 0.08,
+    "c5": 0.064
+   },
+   "bestPlatform": "C5",
+   "bidCount": 11,
+   "volume": 162,
+   "listings": 496,
+   "bidRatio": 0.1,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 1,
+   "officialRatio": 0.9143,
+   "officialProfit": 0.006
+  },
+  {
    "name": "印花 | Complexity Gaming（全息）| 2023年巴黎锦标赛",
    "hashName": "Sticker | Complexity Gaming (Holo) | Paris 2023",
    "type": "印花",
@@ -47316,33 +47856,6 @@ window.REALDATA = {
    "officialProfit": 0.338
   },
   {
-   "name": "印花 | 飘雪（闪耀）",
-   "hashName": "Sticker | Snowfall (Glitter)",
-   "type": "印花",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 15.89,
-   "steam": 19.98,
-   "steamSell": 23.47,
-   "toHand": 17.374,
-   "ask": 15.89,
-   "prices": {
-    "buff": 16.59,
-    "yyyp": 15.89,
-    "c5": 17.242
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 11314,
-   "volume": 54,
-   "listings": 2169,
-   "bidRatio": 209.5,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.851,
-   "officialRatio": 0.9146,
-   "officialProfit": 1.484
-  },
-  {
    "name": "AK-47（StatTrak™） | 精英之作 (战痕累累)",
    "hashName": "StatTrak™ AK-47 | Elite Build (Battle-Scarred)",
    "type": "枪械",
@@ -47368,6 +47881,33 @@ window.REALDATA = {
    "buySellRatio": 0.974,
    "officialRatio": 0.9147,
    "officialProfit": 1.939
+  },
+  {
+   "name": "P90（StatTrak™） | 元女王 (崭新出厂)",
+   "hashName": "StatTrak™ P90 | Neoqueen (Factory New)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 8.908,
+   "steam": 11.2,
+   "steamSell": 12.77,
+   "toHand": 9.739,
+   "ask": 8.908,
+   "prices": {
+    "buff": 9.16,
+    "yyyp": 9.29,
+    "c5": 8.908
+   },
+   "bestPlatform": "C5",
+   "bidCount": 8976,
+   "volume": 30,
+   "listings": 379,
+   "bidRatio": 299.2,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.877,
+   "officialRatio": 0.9147,
+   "officialProfit": 0.831
   },
   {
    "name": "PP-野牛（StatTrak™） | 神秘碑文 (久经沙场)",
@@ -47464,7 +48004,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.99,
     "yyyp": 1.1,
-    "c5": 0.998
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 22021,
@@ -47613,33 +48153,6 @@ window.REALDATA = {
    "officialProfit": 0.566
   },
   {
-   "name": "AWP | 冥界之河 (战痕累累)",
-   "hashName": "AWP | Acheron (Battle-Scarred)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 4.1,
-   "steam": 5.15,
-   "steamSell": 6.12,
-   "toHand": 4.478,
-   "ask": 4.1,
-   "prices": {
-    "buff": 4.1,
-    "yyyp": 4.92,
-    "c5": 4.427
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 21488,
-   "volume": 342,
-   "listings": 1302,
-   "bidRatio": 62.8,
-   "bidHealth": "warn",
-   "buyEst": true,
-   "buySellRatio": 0.842,
-   "officialRatio": 0.9155,
-   "officialProfit": 0.378
-  },
-  {
    "name": "印花 | Monte（金色）| 2023年巴黎锦标赛",
    "hashName": "Sticker | Monte (Gold) | Paris 2023",
    "type": "印花",
@@ -47667,6 +48180,33 @@ window.REALDATA = {
    "officialProfit": 0.378
   },
   {
+   "name": "AWP | 冥界之河 (战痕累累)",
+   "hashName": "AWP | Acheron (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 4.1,
+   "steam": 5.15,
+   "steamSell": 6.12,
+   "toHand": 4.478,
+   "ask": 4.1,
+   "prices": {
+    "buff": 4.1,
+    "yyyp": 4.92,
+    "c5": 4.427
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 21488,
+   "volume": 342,
+   "listings": 1302,
+   "bidRatio": 62.8,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.842,
+   "officialRatio": 0.9155,
+   "officialProfit": 0.378
+  },
+  {
    "name": "驾驶手套（★） | 墨绿色调 (破损不堪)",
    "hashName": "★ Driver Gloves | Racing Green (Well-Worn)",
    "type": "刀具",
@@ -47680,7 +48220,7 @@ window.REALDATA = {
    "prices": {
     "buff": 148.88,
     "yyyp": 171.19,
-    "c5": null
+    "c5": 182.204
    },
    "bestPlatform": "BUFF",
    "bidCount": 447,
@@ -47847,7 +48387,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 6230,
    "volume": 434,
-   "listings": 221,
+   "listings": 220,
    "bidRatio": 14.4,
    "bidHealth": "ok",
    "buyEst": true,
@@ -48036,7 +48576,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 8346,
    "volume": 27,
-   "listings": 206,
+   "listings": 207,
    "bidRatio": 309.1,
    "bidHealth": "risk",
    "buyEst": true,
@@ -48220,7 +48760,7 @@ window.REALDATA = {
    "prices": {
     "buff": 50.78,
     "yyyp": 49.66,
-    "c5": 52.959
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 4881,
@@ -48232,6 +48772,33 @@ window.REALDATA = {
    "buySellRatio": 0.988,
    "officialRatio": 0.918,
    "officialProfit": 4.436
+  },
+  {
+   "name": "印花 | ZywOo（闪耀）| 2024年上海锦标赛",
+   "hashName": "Sticker | ZywOo (Glitter) | Shanghai 2024",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.56,
+   "steam": 0.75,
+   "steamSell": 0.87,
+   "toHand": 0.61,
+   "ask": 0.56,
+   "prices": {
+    "buff": 0.64,
+    "yyyp": 0.56,
+    "c5": 0.977
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 3374,
+   "volume": 19,
+   "listings": 3409,
+   "bidRatio": 177.6,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.862,
+   "officialRatio": 0.918,
+   "officialProfit": 0.05
   },
   {
    "name": "双持贝瑞塔（StatTrak™） | 食人花 (破损不堪)",
@@ -48306,7 +48873,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 5161,
    "volume": 15,
-   "listings": 72,
+   "listings": 71,
    "bidRatio": 344.1,
    "bidHealth": "risk",
    "buyEst": true,
@@ -48409,7 +48976,7 @@ window.REALDATA = {
    "prices": {
     "buff": 53.64,
     "yyyp": 52.7,
-    "c5": 56.367
+    "c5": 56.378
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 29111,
@@ -48475,33 +49042,6 @@ window.REALDATA = {
    "buySellRatio": 0.989,
    "officialRatio": 0.9188,
    "officialProfit": 0.555
-  },
-  {
-   "name": "双持贝瑞塔 | 龙之双子 (破损不堪)",
-   "hashName": "Dual Berettas | Dualing Dragons (Well-Worn)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 1.79,
-   "steam": 2.24,
-   "steamSell": 2.57,
-   "toHand": 1.948,
-   "ask": 1.79,
-   "prices": {
-    "buff": 1.79,
-    "yyyp": 1.91,
-    "c5": 1.932
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 15870,
-   "volume": 49,
-   "listings": 49,
-   "bidRatio": 323.9,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.872,
-   "officialRatio": 0.919,
-   "officialProfit": 0.158
   },
   {
    "name": "MAG-7 | 北冥有鱼 (战痕累累)",
@@ -48947,20 +49487,47 @@ window.REALDATA = {
    "toHand": 33.139,
    "ask": 30.5,
    "prices": {
-    "buff": 31.4,
+    "buff": 31,
     "yyyp": 30.5,
-    "c5": 32.701
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 43891,
    "volume": 89,
-   "listings": 1755,
+   "listings": 1754,
    "bidRatio": 493.2,
    "bidHealth": "risk",
    "buyEst": true,
    "buySellRatio": 0.968,
    "officialRatio": 0.9204,
    "officialProfit": 2.639
+  },
+  {
+   "name": "印花 | Boombl4 （全息） | 2021年斯德哥尔摩锦标赛",
+   "hashName": "Sticker | Boombl4 (Holo) | Stockholm 2021",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.58,
+   "steam": 0.77,
+   "steamSell": 0.81,
+   "toHand": 0.63,
+   "ask": 0.58,
+   "prices": {
+    "buff": 0.68,
+    "yyyp": 0.58,
+    "c5": 1.051
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 8486,
+   "volume": 44,
+   "listings": 2197,
+   "bidRatio": 192.9,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.951,
+   "officialRatio": 0.9206,
+   "officialProfit": 0.05
   },
   {
    "name": "SCAR-20 | 执行者 (战痕累累)",
@@ -49165,7 +49732,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.98,
     "yyyp": 1.2,
-    "c5": null
+    "c5": 1.295
    },
    "bestPlatform": "BUFF",
    "bidCount": 15560,
@@ -49326,13 +49893,13 @@ window.REALDATA = {
    "ask": 12,
    "prices": {
     "buff": 12,
-    "yyyp": 12,
+    "yyyp": 12.2,
     "c5": 14.312
    },
    "bestPlatform": "BUFF",
    "bidCount": 11589,
    "volume": 296,
-   "listings": 1393,
+   "listings": 1395,
    "bidRatio": 39.2,
    "bidHealth": "warn",
    "buyEst": true,
@@ -49353,8 +49920,8 @@ window.REALDATA = {
    "ask": 288.22,
    "prices": {
     "buff": 288.22,
-    "yyyp": 317,
-    "c5": null
+    "yyyp": 316.5,
+    "c5": 309.262
    },
    "bestPlatform": "BUFF",
    "bidCount": 1074,
@@ -49528,33 +50095,6 @@ window.REALDATA = {
    "buySellRatio": 0.92,
    "officialRatio": 0.9226,
    "officialProfit": 0.722
-  },
-  {
-   "name": "USP 消音版 | 皇家卫队 (久经沙场)",
-   "hashName": "USP-S | Royal Guard (Field-Tested)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 2.824,
-   "steam": 3.52,
-   "steamSell": 3.6,
-   "toHand": 3.061,
-   "ask": 2.824,
-   "prices": {
-    "buff": 2.89,
-    "yyyp": 2.94,
-    "c5": 2.824
-   },
-   "bestPlatform": "C5",
-   "bidCount": 11348,
-   "volume": 128,
-   "listings": 1690,
-   "bidRatio": 88.7,
-   "bidHealth": "warn",
-   "buyEst": true,
-   "buySellRatio": 0.978,
-   "officialRatio": 0.9226,
-   "officialProfit": 0.237
   },
   {
    "name": "M4A1消音版 | 多变迷彩 (战痕累累)",
@@ -49926,7 +50466,7 @@ window.REALDATA = {
    "bestPlatform": "悠悠有品",
    "bidCount": 13844,
    "volume": 120,
-   "listings": 2097,
+   "listings": 2095,
    "bidRatio": 115.4,
    "bidHealth": "risk",
    "buyEst": true,
@@ -49948,7 +50488,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.69,
     "yyyp": 2.41,
-    "c5": 2.591
+    "c5": 2.548
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 17391,
@@ -50083,7 +50623,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.49,
     "yyyp": 0.79,
-    "c5": 1.03
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 2021,
@@ -50244,7 +50784,7 @@ window.REALDATA = {
    "ask": 418.5,
    "prices": {
     "buff": 418.5,
-    "yyyp": 420.31,
+    "yyyp": 419.89,
     "c5": 469.934
    },
    "bestPlatform": "BUFF",
@@ -50461,7 +51001,7 @@ window.REALDATA = {
    "prices": {
     "buff": 9.87,
     "yyyp": 13,
-    "c5": null
+    "c5": 10.054
    },
    "bestPlatform": "BUFF",
    "bidCount": 626,
@@ -50662,6 +51202,33 @@ window.REALDATA = {
    "buySellRatio": 0.953,
    "officialRatio": 0.9262,
    "officialProfit": 19.748
+  },
+  {
+   "name": "USP 消音版 | 皇家卫队 (久经沙场)",
+   "hashName": "USP-S | Royal Guard (Field-Tested)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 2.835,
+   "steam": 3.52,
+   "steamSell": 3.6,
+   "toHand": 3.061,
+   "ask": 2.835,
+   "prices": {
+    "buff": 2.89,
+    "yyyp": 2.94,
+    "c5": 2.835
+   },
+   "bestPlatform": "C5",
+   "bidCount": 11348,
+   "volume": 128,
+   "listings": 1690,
+   "bidRatio": 88.7,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.978,
+   "officialRatio": 0.9262,
+   "officialProfit": 0.226
   },
   {
    "name": "AWP | 响尾蛇 (战痕累累)",
@@ -51028,7 +51595,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.97,
     "yyyp": 3.18,
-    "c5": null
+    "c5": 3.132
    },
    "bestPlatform": "BUFF",
    "bidCount": 18695,
@@ -51222,7 +51789,7 @@ window.REALDATA = {
    "bestPlatform": "悠悠有品",
    "bidCount": 48793,
    "volume": 273,
-   "listings": 3214,
+   "listings": 3215,
    "bidRatio": 178.7,
    "bidHealth": "risk",
    "buyEst": true,
@@ -51573,7 +52140,7 @@ window.REALDATA = {
    "bestPlatform": "悠悠有品",
    "bidCount": 10339,
    "volume": 186,
-   "listings": 110,
+   "listings": 109,
    "bidRatio": 55.6,
    "bidHealth": "warn",
    "buyEst": true,
@@ -51676,7 +52243,7 @@ window.REALDATA = {
    "prices": {
     "buff": 27,
     "yyyp": 37.49,
-    "c5": null
+    "c5": 29.421
    },
    "bestPlatform": "BUFF",
    "bidCount": 1462,
@@ -52162,7 +52729,7 @@ window.REALDATA = {
    "prices": {
     "buff": 16.8,
     "yyyp": 16.83,
-    "c5": 17.328
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 11828,
@@ -52392,6 +52959,60 @@ window.REALDATA = {
    "officialProfit": 0.02
   },
   {
+   "name": "MAG-7（纪念品） | 海军之辉 (略有磨损)",
+   "hashName": "Souvenir MAG-7 | Navy Sheen (Minimal Wear)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.54,
+   "steam": 0.72,
+   "steamSell": 0.73,
+   "toHand": 0.58,
+   "ask": 0.54,
+   "prices": {
+    "buff": 0.54,
+    "yyyp": 0.63,
+    "c5": 0.903
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 2967,
+   "volume": 1230,
+   "listings": 855,
+   "bidRatio": 2.4,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.986,
+   "officialRatio": 0.931,
+   "officialProfit": 0.04
+  },
+  {
+   "name": "Tec-9 | 遥控 (破损不堪)",
+   "hashName": "Tec-9 | Remote Control (Well-Worn)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 9.311,
+   "steam": 11.5,
+   "steamSell": 12.07,
+   "toHand": 10,
+   "ask": 9.311,
+   "prices": {
+    "buff": 10.3,
+    "yyyp": 9.45,
+    "c5": 9.311
+   },
+   "bestPlatform": "C5",
+   "bidCount": 3258,
+   "volume": 171,
+   "listings": 106,
+   "bidRatio": 19.1,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.953,
+   "officialRatio": 0.9311,
+   "officialProfit": 0.689
+  },
+  {
    "name": "MP5-SD | 鼻青脸肿 (久经沙场)",
    "hashName": "MP5-SD | Acid Wash (Field-Tested)",
    "type": "枪械",
@@ -52554,6 +53175,60 @@ window.REALDATA = {
    "officialProfit": 0.298
   },
   {
+   "name": "P2000 | 坚毅大理石纹 (战痕累累)",
+   "hashName": "P2000 | Granite Marbleized (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.382,
+   "steam": 0.55,
+   "steamSell": 0.71,
+   "toHand": 0.41,
+   "ask": 0.382,
+   "prices": {
+    "buff": 0.41,
+    "yyyp": 0.46,
+    "c5": 0.382
+   },
+   "bestPlatform": "C5",
+   "bidCount": 4454,
+   "volume": 47,
+   "listings": 57,
+   "bidRatio": 94.8,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.775,
+   "officialRatio": 0.9317,
+   "officialProfit": 0.028
+  },
+  {
+   "name": "反恐精英 2 号武器箱",
+   "hashName": "CS:GO Weapon Case 2",
+   "type": "武器箱",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 98,
+   "steam": 120.95,
+   "steamSell": 140.93,
+   "toHand": 105.174,
+   "ask": 98,
+   "prices": {
+    "buff": 100,
+    "yyyp": 98,
+    "c5": 101.99
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 104724,
+   "volume": 191,
+   "listings": 163,
+   "bidRatio": 548.3,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.858,
+   "officialRatio": 0.9318,
+   "officialProfit": 7.174
+  },
+  {
    "name": "沙漠之鹰 | 后发制人 (战痕累累)",
    "hashName": "Desert Eagle | Trigger Discipline (Battle-Scarred)",
    "type": "枪械",
@@ -52675,7 +53350,7 @@ window.REALDATA = {
    "prices": {
     "buff": 9.88,
     "yyyp": 8.69,
-    "c5": null
+    "c5": 9.81
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 15513,
@@ -52702,7 +53377,7 @@ window.REALDATA = {
    "prices": {
     "buff": 5.48,
     "yyyp": 5.78,
-    "c5": 6.498
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 6120,
@@ -52714,6 +53389,60 @@ window.REALDATA = {
    "buySellRatio": 0.813,
    "officialRatio": 0.9322,
    "officialProfit": 0.398
+  },
+  {
+   "name": "MP7 | 星盘 (破损不堪)",
+   "hashName": "MP7 | Astrolabe (Well-Worn)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.55,
+   "steam": 0.73,
+   "steamSell": 0.96,
+   "toHand": 0.59,
+   "ask": 0.55,
+   "prices": {
+    "buff": 0.8,
+    "yyyp": 0.55,
+    "c5": 0.584
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 21656,
+   "volume": 33,
+   "listings": 173,
+   "bidRatio": 656.2,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.76,
+   "officialRatio": 0.9322,
+   "officialProfit": 0.04
+  },
+  {
+   "name": "P2000 | 珊瑚半调 (久经沙场)",
+   "hashName": "P2000 | Coral Halftone (Field-Tested)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.55,
+   "steam": 0.73,
+   "steamSell": 0.74,
+   "toHand": 0.59,
+   "ask": 0.55,
+   "prices": {
+    "buff": 0.83,
+    "yyyp": 0.55,
+    "c5": 0.648
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 36574,
+   "volume": 83,
+   "listings": 448,
+   "bidRatio": 440.7,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.986,
+   "officialRatio": 0.9322,
+   "officialProfit": 0.04
   },
   {
    "name": "G3SG1 | 净化者 (久经沙场)",
@@ -52756,7 +53485,7 @@ window.REALDATA = {
    "prices": {
     "buff": 6.47,
     "yyyp": 6.74,
-    "c5": 7.22
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 2753,
@@ -53094,6 +53823,33 @@ window.REALDATA = {
    "officialProfit": 0.4
   },
   {
+   "name": "M4A1消音版 | 请擦擦 (略有磨损)",
+   "hashName": "M4A1-S | Wash me plz (Minimal Wear)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.56,
+   "steam": 0.74,
+   "steamSell": 0.79,
+   "toHand": 0.6,
+   "ask": 0.56,
+   "prices": {
+    "buff": 0.56,
+    "yyyp": 0.58,
+    "c5": 0.637
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 29385,
+   "volume": 774,
+   "listings": 2168,
+   "bidRatio": 38,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.937,
+   "officialRatio": 0.9333,
+   "officialProfit": 0.04
+  },
+  {
    "name": "R8 左轮手枪 | 生存主义者 (久经沙场)",
    "hashName": "R8 Revolver | Survivalist (Field-Tested)",
    "type": "枪械",
@@ -53107,7 +53863,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.93,
     "yyyp": 3.99,
-    "c5": null
+    "c5": 3.44
    },
    "bestPlatform": "BUFF",
    "bidCount": 36087,
@@ -53188,7 +53944,7 @@ window.REALDATA = {
    "prices": {
     "buff": 34.04,
     "yyyp": 39.68,
-    "c5": null
+    "c5": 37.702
    },
    "bestPlatform": "BUFF",
    "bidCount": 4509,
@@ -53269,7 +54025,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.18,
     "yyyp": 1.53,
-    "c5": 1.369
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 10907,
@@ -53404,7 +54160,7 @@ window.REALDATA = {
    "prices": {
     "buff": 26.1,
     "yyyp": 29,
-    "c5": 28.475
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 3826,
@@ -53526,33 +54282,6 @@ window.REALDATA = {
    "officialProfit": 46.278
   },
   {
-   "name": "反恐精英 2 号武器箱",
-   "hashName": "CS:GO Weapon Case 2",
-   "type": "武器箱",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 98.29,
-   "steam": 120.95,
-   "steamSell": 140.93,
-   "toHand": 105.174,
-   "ask": 98.29,
-   "prices": {
-    "buff": 100,
-    "yyyp": 98.29,
-    "c5": 101.99
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 104724,
-   "volume": 191,
-   "listings": 163,
-   "bidRatio": 548.3,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.858,
-   "officialRatio": 0.9345,
-   "officialProfit": 6.884
-  },
-  {
    "name": "UMP-45 | 下士 (战痕累累)",
    "hashName": "UMP-45 | Corporal (Battle-Scarred)",
    "type": "枪械",
@@ -53618,14 +54347,14 @@ window.REALDATA = {
    "toHand": 13.661,
    "ask": 12.77,
    "prices": {
-    "buff": 12.98,
+    "buff": 12.88,
     "yyyp": 12.77,
     "c5": 14.312
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 18494,
    "volume": 43,
-   "listings": 1035,
+   "listings": 1039,
    "bidRatio": 430.1,
    "bidHealth": "risk",
    "buyEst": true,
@@ -53755,7 +54484,7 @@ window.REALDATA = {
    "prices": {
     "buff": 17.72,
     "yyyp": 17.5,
-    "c5": null
+    "c5": 18.74
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 14261,
@@ -53998,7 +54727,7 @@ window.REALDATA = {
    "prices": {
     "buff": 3.5,
     "yyyp": 3.93,
-    "c5": 3.716
+    "c5": 3.727
    },
    "bestPlatform": "BUFF",
    "bidCount": 18771,
@@ -54187,7 +54916,7 @@ window.REALDATA = {
    "prices": {
     "buff": 16.65,
     "yyyp": 17.59,
-    "c5": null
+    "c5": 16.818
    },
    "bestPlatform": "BUFF",
    "bidCount": 12756,
@@ -54727,7 +55456,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.17,
     "yyyp": 2.08,
-    "c5": null
+    "c5": 2.23
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 13849,
@@ -54862,7 +55591,7 @@ window.REALDATA = {
    "prices": {
     "buff": 77.97,
     "yyyp": 76,
-    "c5": 82.295
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 26132,
@@ -55078,7 +55807,7 @@ window.REALDATA = {
    "prices": {
     "buff": 36.25,
     "yyyp": 34.9,
-    "c5": null
+    "c5": 36.81
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 12965,
@@ -55105,7 +55834,7 @@ window.REALDATA = {
    "prices": {
     "buff": 20.3,
     "yyyp": 20.75,
-    "c5": 22.031
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 52761,
@@ -55132,7 +55861,7 @@ window.REALDATA = {
    "prices": {
     "buff": 277.54,
     "yyyp": 257,
-    "c5": 285.713
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 10712,
@@ -55240,7 +55969,7 @@ window.REALDATA = {
    "prices": {
     "buff": 13.99,
     "yyyp": 12.5,
-    "c5": 13.887
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 1516,
@@ -55267,7 +55996,7 @@ window.REALDATA = {
    "prices": {
     "buff": 2.59,
     "yyyp": 3.45,
-    "c5": 3.228
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 2629,
@@ -55294,7 +56023,7 @@ window.REALDATA = {
    "prices": {
     "buff": 369,
     "yyyp": 350,
-    "c5": null
+    "c5": 362.625
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 1088,
@@ -55468,33 +56197,6 @@ window.REALDATA = {
    "buySellRatio": 0.959,
    "officialRatio": 0.9405,
    "officialProfit": 0.133
-  },
-  {
-   "name": "P90（StatTrak™） | 元女王 (崭新出厂)",
-   "hashName": "StatTrak™ P90 | Neoqueen (Factory New)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 9.16,
-   "steam": 11.2,
-   "steamSell": 12.77,
-   "toHand": 9.739,
-   "ask": 9.16,
-   "prices": {
-    "buff": 9.16,
-    "yyyp": 9.29,
-    "c5": null
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 8976,
-   "volume": 30,
-   "listings": 379,
-   "bidRatio": 299.2,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.877,
-   "officialRatio": 0.9405,
-   "officialProfit": 0.579
   },
   {
    "name": "SG 553（StatTrak™） | 青龙 (久经沙场)",
@@ -55983,6 +56685,33 @@ window.REALDATA = {
    "officialProfit": 0.123
   },
   {
+   "name": "音乐盒 | Daniel Sadowski — 巨龙之眼",
+   "hashName": "Music Kit | Daniel Sadowski, Eye of the Dragon",
+   "type": "音乐盒",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 6.126,
+   "steam": 7.48,
+   "steamSell": 7.94,
+   "toHand": 6.504,
+   "ask": 6.126,
+   "prices": {
+    "buff": 6.14,
+    "yyyp": 6.37,
+    "c5": 6.126
+   },
+   "bestPlatform": "C5",
+   "bidCount": 5124,
+   "volume": 44,
+   "listings": 203,
+   "bidRatio": 116.5,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.942,
+   "officialRatio": 0.9418,
+   "officialProfit": 0.378
+  },
+  {
    "name": "印花 | 卡哇伊CT（全息）",
    "hashName": "Sticker | Kawaii CT (Holo)",
    "type": "印花",
@@ -56082,7 +56811,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 34413,
    "volume": 95,
-   "listings": 983,
+   "listings": 984,
    "bidRatio": 362.2,
    "bidHealth": "risk",
    "buyEst": true,
@@ -56158,7 +56887,7 @@ window.REALDATA = {
    "prices": {
     "buff": 47.6,
     "yyyp": 46.8,
-    "c5": null
+    "c5": 50.05
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 41364,
@@ -56212,12 +56941,12 @@ window.REALDATA = {
    "prices": {
     "buff": 16.37,
     "yyyp": 16.66,
-    "c5": null
+    "c5": 17.827
    },
    "bestPlatform": "BUFF",
    "bidCount": 6520,
    "volume": 13,
-   "listings": 461,
+   "listings": 462,
    "bidRatio": 501.5,
    "bidHealth": "risk",
    "buyEst": true,
@@ -56320,7 +57049,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.35,
     "yyyp": 1.14,
-    "c5": null
+    "c5": 1.221
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 1075,
@@ -56374,7 +57103,7 @@ window.REALDATA = {
    "prices": {
     "buff": 9.47,
     "yyyp": 9.55,
-    "c5": null
+    "c5": 9.948
    },
    "bestPlatform": "BUFF",
    "bidCount": 2050,
@@ -56482,7 +57211,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.23,
     "yyyp": 1.4,
-    "c5": null
+    "c5": 1.295
    },
    "bestPlatform": "BUFF",
    "bidCount": 22271,
@@ -56703,13 +57432,67 @@ window.REALDATA = {
    "bestPlatform": "悠悠有品",
    "bidCount": 6261,
    "volume": 15,
-   "listings": 205,
+   "listings": 206,
    "bidRatio": 417.4,
    "bidHealth": "risk",
    "buyEst": true,
    "buySellRatio": 0.805,
    "officialRatio": 0.9434,
    "officialProfit": 3.008
+  },
+  {
+   "name": "M4A1消音版 | 北方森林 (久经沙场)",
+   "hashName": "M4A1-S | Boreal Forest (Field-Tested)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.5,
+   "steam": 0.67,
+   "steamSell": 0.75,
+   "toHand": 0.53,
+   "ask": 0.5,
+   "prices": {
+    "buff": 0.5,
+    "yyyp": 0.51,
+    "c5": 0.626
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 83856,
+   "volume": 745,
+   "listings": 1971,
+   "bidRatio": 112.6,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.893,
+   "officialRatio": 0.9434,
+   "officialProfit": 0.03
+  },
+  {
+   "name": "MP9（StatTrak™） | 黑砂 (战痕累累)",
+   "hashName": "StatTrak™ MP9 | Black Sand (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.5,
+   "steam": 0.67,
+   "steamSell": 0.71,
+   "toHand": 0.53,
+   "ask": 0.5,
+   "prices": {
+    "buff": 0.5,
+    "yyyp": 0.62,
+    "c5": 0.616
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 12036,
+   "volume": 16,
+   "listings": 76,
+   "bidRatio": 752.3,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.944,
+   "officialRatio": 0.9434,
+   "officialProfit": 0.03
   },
   {
    "name": "格洛克 18 型（StatTrak™） | 摩登时代 (战痕累累)",
@@ -56766,33 +57549,6 @@ window.REALDATA = {
    "officialProfit": 0.639
   },
   {
-   "name": "音乐盒 | Daniel Sadowski — 巨龙之眼",
-   "hashName": "Music Kit | Daniel Sadowski, Eye of the Dragon",
-   "type": "音乐盒",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 6.14,
-   "steam": 7.48,
-   "steamSell": 7.94,
-   "toHand": 6.504,
-   "ask": 6.14,
-   "prices": {
-    "buff": 6.14,
-    "yyyp": 6.37,
-    "c5": null
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 5124,
-   "volume": 44,
-   "listings": 203,
-   "bidRatio": 116.5,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.942,
-   "officialRatio": 0.944,
-   "officialProfit": 0.364
-  },
-  {
    "name": "FN57（StatTrak™） | 斯康里娅 (破损不堪)",
    "hashName": "StatTrak™ Five-SeveN | Scumbria (Well-Worn)",
    "type": "枪械",
@@ -56833,7 +57589,7 @@ window.REALDATA = {
    "prices": {
     "buff": 6.19,
     "yyyp": 8.1,
-    "c5": 7.23
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 3774,
@@ -57189,40 +57945,13 @@ window.REALDATA = {
    "bestPlatform": "悠悠有品",
    "bidCount": 11426,
    "volume": 28,
-   "listings": 807,
+   "listings": 808,
    "bidRatio": 408.1,
    "bidHealth": "risk",
    "buyEst": true,
    "buySellRatio": 0.901,
    "officialRatio": 0.9449,
    "officialProfit": 0.266
-  },
-  {
-   "name": "Tec-9 | 遥控 (破损不堪)",
-   "hashName": "Tec-9 | Remote Control (Well-Worn)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 9.45,
-   "steam": 11.5,
-   "steamSell": 12.07,
-   "toHand": 10,
-   "ask": 9.45,
-   "prices": {
-    "buff": 10.3,
-    "yyyp": 9.45,
-    "c5": null
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 3258,
-   "volume": 171,
-   "listings": 106,
-   "bidRatio": 19.1,
-   "bidHealth": "ok",
-   "buyEst": true,
-   "buySellRatio": 0.953,
-   "officialRatio": 0.945,
-   "officialProfit": 0.55
   },
   {
    "name": "印花 | ropz（全息，冠军）| 2025年奥斯汀锦标赛",
@@ -57534,13 +58263,13 @@ window.REALDATA = {
    "ask": 2.78,
    "prices": {
     "buff": 2.78,
-    "yyyp": 3,
+    "yyyp": 3.09,
     "c5": 2.898
    },
    "bestPlatform": "BUFF",
    "bidCount": 82316,
    "volume": 324,
-   "listings": 1572,
+   "listings": 1571,
    "bidRatio": 254.1,
    "bidHealth": "risk",
    "buyEst": true,
@@ -57648,7 +58377,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 28426,
    "volume": 1105,
-   "listings": 1152,
+   "listings": 1149,
    "bidRatio": 25.7,
    "bidHealth": "warn",
    "buyEst": true,
@@ -57886,7 +58615,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.2,
     "yyyp": 1.66,
-    "c5": 1.285
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 8060,
@@ -58062,6 +58791,33 @@ window.REALDATA = {
    "officialProfit": 0.056
   },
   {
+   "name": "FN57（StatTrak™） | 焰色反应 (战痕累累)",
+   "hashName": "StatTrak™ Five-SeveN | Flame Test (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 1.08,
+   "steam": 1.32,
+   "steamSell": 1.54,
+   "toHand": 1.136,
+   "ask": 1.08,
+   "prices": {
+    "buff": 1.12,
+    "yyyp": 1.08,
+    "c5": 1.338
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 14066,
+   "volume": 24,
+   "listings": 91,
+   "bidRatio": 586.1,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.857,
+   "officialRatio": 0.9504,
+   "officialProfit": 0.056
+  },
+  {
    "name": "2025年布达佩斯锦标赛竞争组亲笔签名胶囊",
    "hashName": "Budapest 2025 Contenders Autograph Capsule",
    "type": "武器箱",
@@ -58102,7 +58858,7 @@ window.REALDATA = {
    "prices": {
     "buff": 1.38,
     "yyyp": 1.03,
-    "c5": 1.147
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 13043,
@@ -58224,6 +58980,60 @@ window.REALDATA = {
    "officialProfit": 0.034
   },
   {
+   "name": "2023年巴黎锦标赛挑战组亲笔签名胶囊",
+   "hashName": "Paris 2023 Challengers Autograph Capsule",
+   "type": "武器箱",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.47,
+   "steam": 0.63,
+   "steamSell": 0.79,
+   "toHand": 0.49,
+   "ask": 0.47,
+   "prices": {
+    "buff": 0.49,
+    "yyyp": 0.47,
+    "c5": 0.478
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 86628,
+   "volume": 4492,
+   "listings": 12221,
+   "bidRatio": 19.3,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.797,
+   "officialRatio": 0.9592,
+   "officialProfit": 0.02
+  },
+  {
+   "name": "AK-47 | 橄榄迷彩 (战痕累累)",
+   "hashName": "AK-47 | Olive Polycam (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.49,
+   "steam": 0.65,
+   "steamSell": 0.68,
+   "toHand": 0.51,
+   "ask": 0.49,
+   "prices": {
+    "buff": 0.49,
+    "yyyp": 0.6,
+    "c5": 0.626
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 21375,
+   "volume": 168,
+   "listings": 109,
+   "bidRatio": 127.2,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.956,
+   "officialRatio": 0.9608,
+   "officialProfit": 0.02
+  },
+  {
    "name": "SSG 08 | 碧蓝雕文 (久经沙场)",
    "hashName": "SSG 08 | Azure Glyph (Field-Tested)",
    "type": "枪械",
@@ -58276,33 +59086,6 @@ window.REALDATA = {
    "buySellRatio": 0.8,
    "officialRatio": 0.9615,
    "officialProfit": 0.01
-  },
-  {
-   "name": "FN57 | 焰色反应 (破损不堪)",
-   "hashName": "Five-SeveN | Flame Test (Well-Worn)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 0.98,
-   "steam": 1.19,
-   "steamSell": 1.54,
-   "toHand": 1.018,
-   "ask": 0.98,
-   "prices": {
-    "buff": 0.98,
-    "yyyp": 1.27,
-    "c5": 1.369
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 15687,
-   "volume": 41,
-   "listings": 50,
-   "bidRatio": 382.6,
-   "bidHealth": "risk",
-   "buyEst": true,
-   "buySellRatio": 0.773,
-   "officialRatio": 0.9625,
-   "officialProfit": 0.038
   },
   {
    "name": "MAG-7 | 野树林 (略有磨损)",
@@ -58399,7 +59182,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.36,
     "yyyp": 0.28,
-    "c5": 0.669
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 864,
@@ -59322,7 +60105,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 2,
    "volume": 196,
-   "listings": 1672,
+   "listings": 1670,
    "bidRatio": 0,
    "bidHealth": "ok",
    "buyEst": true,
@@ -59884,7 +60667,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.07,
     "yyyp": 0.14,
-    "c5": 0.159
+    "c5": 0.17
    },
    "bestPlatform": "BUFF",
    "bidCount": 82,
@@ -59894,6 +60677,33 @@ window.REALDATA = {
    "bidHealth": "ok",
    "buyEst": true,
    "buySellRatio": 1,
+   "officialRatio": 1,
+   "officialProfit": 0
+  },
+  {
+   "name": "P250 | 沙丘之黄 (破损不堪)",
+   "hashName": "P250 | Sand Dune (Well-Worn)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.07,
+   "steam": 0.21,
+   "steamSell": 0.27,
+   "toHand": 0.07,
+   "ask": 0.07,
+   "prices": {
+    "buff": 0.07,
+    "yyyp": 0.16,
+    "c5": null
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 567,
+   "volume": 473,
+   "listings": 118,
+   "bidRatio": 1.2,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.778,
    "officialRatio": 1,
    "officialProfit": 0
   },
@@ -61302,6 +62112,60 @@ window.REALDATA = {
    "officialProfit": 0
   },
   {
+   "name": "PP-野牛（StatTrak™） | 神秘碑文 (战痕累累)",
+   "hashName": "StatTrak™ PP-Bizon | Runic (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.42,
+   "steam": 0.56,
+   "steamSell": 0.58,
+   "toHand": 0.42,
+   "ask": 0.42,
+   "prices": {
+    "buff": 0.42,
+    "yyyp": 0.42,
+    "c5": 0.786
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 14589,
+   "volume": 130,
+   "listings": 90,
+   "bidRatio": 112.2,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.966,
+   "officialRatio": 1,
+   "officialProfit": 0
+  },
+  {
+   "name": "内格夫（StatTrak™） | 飞羽 (破损不堪)",
+   "hashName": "StatTrak™ Negev | Ultralight (Well-Worn)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.43,
+   "steam": 0.57,
+   "steamSell": 0.66,
+   "toHand": 0.43,
+   "ask": 0.43,
+   "prices": {
+    "buff": 0.43,
+    "yyyp": 0.48,
+    "c5": 0.764
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 9382,
+   "volume": 37,
+   "listings": 60,
+   "bidRatio": 253.6,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.864,
+   "officialRatio": 1,
+   "officialProfit": 0
+  },
+  {
    "name": "CZ75（纪念品） | 铜芯纤维 (战痕累累)",
    "hashName": "Souvenir CZ75-Auto | Copper Fiber (Battle-Scarred)",
    "type": "枪械",
@@ -61326,6 +62190,60 @@ window.REALDATA = {
    "buyEst": true,
    "buySellRatio": 0.818,
    "officialRatio": 1.025,
+   "officialProfit": -0.01
+  },
+  {
+   "name": "印花 | magixx（闪亮）| 2025年奥斯汀锦标赛",
+   "hashName": "Sticker | magixx (Foil) | Austin 2025",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.4,
+   "steam": 0.53,
+   "steamSell": 0.54,
+   "toHand": 0.39,
+   "ask": 0.4,
+   "prices": {
+    "buff": 0.54,
+    "yyyp": 0.4,
+    "c5": 0.478
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 458,
+   "volume": 16,
+   "listings": 1352,
+   "bidRatio": 28.6,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.981,
+   "officialRatio": 1.0256,
+   "officialProfit": -0.01
+  },
+  {
+   "name": "印花 | 日本武士",
+   "hashName": "Sticker | The Samurai",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.4,
+   "steam": 0.53,
+   "steamSell": 0.68,
+   "toHand": 0.39,
+   "ask": 0.4,
+   "prices": {
+    "buff": 0.4,
+    "yyyp": 0.48,
+    "c5": 0.775
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 1243,
+   "volume": 67,
+   "listings": 105,
+   "bidRatio": 18.6,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.779,
+   "officialRatio": 1.0256,
    "officialProfit": -0.01
   },
   {
@@ -61612,7 +62530,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.34,
     "yyyp": 0.3,
-    "c5": 0.542
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 1322,
@@ -61950,6 +62868,33 @@ window.REALDATA = {
    "officialProfit": -0.004
   },
   {
+   "name": "AUG | 暴风呼啸 (破损不堪)",
+   "hashName": "AUG | Storm (Well-Worn)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.074,
+   "steam": 0.21,
+   "steamSell": 0.26,
+   "toHand": 0.07,
+   "ask": 0.074,
+   "prices": {
+    "buff": 0.08,
+    "yyyp": 0.12,
+    "c5": 0.074
+   },
+   "bestPlatform": "C5",
+   "bidCount": 3,
+   "volume": 150,
+   "listings": 105,
+   "bidRatio": 0,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.808,
+   "officialRatio": 1.0571,
+   "officialProfit": -0.004
+  },
+  {
    "name": "Tec-9 | 束带-9 (久经沙场)",
    "hashName": "Tec-9 | Garter-9 (Field-Tested)",
    "type": "枪械",
@@ -61973,33 +62918,6 @@ window.REALDATA = {
    "bidHealth": "ok",
    "buyEst": true,
    "buySellRatio": 0.955,
-   "officialRatio": 1.0571,
-   "officialProfit": -0.004
-  },
-  {
-   "name": "AUG | 暴风呼啸 (破损不堪)",
-   "hashName": "AUG | Storm (Well-Worn)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 0.074,
-   "steam": 0.21,
-   "steamSell": 0.26,
-   "toHand": 0.07,
-   "ask": 0.074,
-   "prices": {
-    "buff": 0.09,
-    "yyyp": 0.12,
-    "c5": 0.074
-   },
-   "bestPlatform": "C5",
-   "bidCount": 3,
-   "volume": 150,
-   "listings": 104,
-   "bidRatio": 0,
-   "bidHealth": "ok",
-   "buyEst": true,
-   "buySellRatio": 0.808,
    "officialRatio": 1.0571,
    "officialProfit": -0.004
   },
@@ -62029,6 +62947,114 @@ window.REALDATA = {
    "buySellRatio": 1,
    "officialRatio": 1.0571,
    "officialProfit": -0.004
+  },
+  {
+   "name": "MAC-10（StatTrak™） | 坐牢 (久经沙场)",
+   "hashName": "StatTrak™ MAC-10 | Ensnared (Field-Tested)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.37,
+   "steam": 0.49,
+   "steamSell": 0.55,
+   "toHand": 0.35,
+   "ask": 0.37,
+   "prices": {
+    "buff": 0.37,
+    "yyyp": 0.4,
+    "c5": 0.436
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 9093,
+   "volume": 271,
+   "listings": 377,
+   "bidRatio": 33.6,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.891,
+   "officialRatio": 1.0571,
+   "officialProfit": -0.02
+  },
+  {
+   "name": "P250 | 牛蛙 (战痕累累)",
+   "hashName": "P250 | Bullfrog (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.36,
+   "steam": 0.48,
+   "steamSell": 0.51,
+   "toHand": 0.34,
+   "ask": 0.36,
+   "prices": {
+    "buff": 0.36,
+    "yyyp": 0.36,
+    "c5": 0.382
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 17903,
+   "volume": 142,
+   "listings": 139,
+   "bidRatio": 126.1,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.941,
+   "officialRatio": 1.0588,
+   "officialProfit": -0.02
+  },
+  {
+   "name": "XM1014（StatTrak™） | 刺青 (战痕累累)",
+   "hashName": "StatTrak™ XM1014 | Irezumi (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.36,
+   "steam": 0.48,
+   "steamSell": 0.64,
+   "toHand": 0.34,
+   "ask": 0.36,
+   "prices": {
+    "buff": 0.36,
+    "yyyp": 0.44,
+    "c5": 0.488
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 4837,
+   "volume": 73,
+   "listings": 81,
+   "bidRatio": 66.3,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.75,
+   "officialRatio": 1.0588,
+   "officialProfit": -0.02
+  },
+  {
+   "name": "P2000 | 坚毅大理石纹 (破损不堪)",
+   "hashName": "P2000 | Granite Marbleized (Well-Worn)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.36,
+   "steam": 0.48,
+   "steamSell": 0.5,
+   "toHand": 0.34,
+   "ask": 0.36,
+   "prices": {
+    "buff": 0.36,
+    "yyyp": 0.51,
+    "c5": 0.552
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 5314,
+   "volume": 12,
+   "listings": 72,
+   "bidRatio": 442.8,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.96,
+   "officialRatio": 1.0588,
+   "officialProfit": -0.02
   },
   {
    "name": "印花 | 别起下把买",
@@ -62233,7 +63259,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.3,
     "yyyp": 0.45,
-    "c5": null
+    "c5": 3.185
    },
    "bestPlatform": "BUFF",
    "bidCount": 530,
@@ -62637,13 +63663,13 @@ window.REALDATA = {
    "ask": 0.27,
    "prices": {
     "buff": 0.27,
-    "yyyp": 0.34,
+    "yyyp": 0.33,
     "c5": 0.287
    },
    "bestPlatform": "BUFF",
    "bidCount": 57950,
    "volume": 1064,
-   "listings": 859,
+   "listings": 862,
    "bidRatio": 54.5,
    "bidHealth": "warn",
    "buyEst": true,
@@ -62972,6 +63998,33 @@ window.REALDATA = {
    "bidHealth": "warn",
    "buyEst": true,
    "buySellRatio": 0.896,
+   "officialRatio": 1.1034,
+   "officialProfit": -0.03
+  },
+  {
+   "name": "MAG-7（StatTrak™） | 鱼长梦短 (破损不堪)",
+   "hashName": "StatTrak™ MAG-7 | Insomnia (Well-Worn)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.32,
+   "steam": 0.43,
+   "steamSell": 0.55,
+   "toHand": 0.29,
+   "ask": 0.32,
+   "prices": {
+    "buff": 0.32,
+    "yyyp": 0.34,
+    "c5": 0.34
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 5147,
+   "volume": 117,
+   "listings": 113,
+   "bidRatio": 44,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.782,
    "officialRatio": 1.1034,
    "officialProfit": -0.03
   },
@@ -63696,7 +64749,7 @@ window.REALDATA = {
    "bestPlatform": "悠悠有品",
    "bidCount": 45,
    "volume": 648,
-   "listings": 624,
+   "listings": 623,
    "bidRatio": 0.1,
    "bidHealth": "ok",
    "buyEst": true,
@@ -63934,7 +64987,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.08,
     "yyyp": 0.1,
-    "c5": 0.17
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 10,
@@ -64049,33 +65102,6 @@ window.REALDATA = {
    "volume": 233,
    "listings": 109,
    "bidRatio": 0,
-   "bidHealth": "ok",
-   "buyEst": true,
-   "buySellRatio": 0.778,
-   "officialRatio": 1.1429,
-   "officialProfit": -0.01
-  },
-  {
-   "name": "P250 | 沙丘之黄 (破损不堪)",
-   "hashName": "P250 | Sand Dune (Well-Worn)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 0.08,
-   "steam": 0.21,
-   "steamSell": 0.27,
-   "toHand": 0.07,
-   "ask": 0.08,
-   "prices": {
-    "buff": 0.08,
-    "yyyp": 0.16,
-    "c5": null
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 567,
-   "volume": 473,
-   "listings": 117,
-   "bidRatio": 1.2,
    "bidHealth": "ok",
    "buyEst": true,
    "buySellRatio": 0.778,
@@ -64218,6 +65244,114 @@ window.REALDATA = {
    "officialProfit": -0.02
   },
   {
+   "name": "XM1014 | 铜斑迷彩 (破损不堪)",
+   "hashName": "XM1014 | Copperflage (Well-Worn)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.298,
+   "steam": 0.4,
+   "steamSell": 0.56,
+   "toHand": 0.26,
+   "ask": 0.298,
+   "prices": {
+    "buff": 0.3,
+    "yyyp": 0.3,
+    "c5": 0.298
+   },
+   "bestPlatform": "C5",
+   "bidCount": 19259,
+   "volume": 32,
+   "listings": 98,
+   "bidRatio": 601.8,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.714,
+   "officialRatio": 1.1462,
+   "officialProfit": -0.038
+  },
+  {
+   "name": "印花 | 游园巨龙",
+   "hashName": "Sticker | Dragon Tale",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.31,
+   "steam": 0.41,
+   "steamSell": 0.43,
+   "toHand": 0.27,
+   "ask": 0.31,
+   "prices": {
+    "buff": 0.35,
+    "yyyp": 0.31,
+    "c5": 0.574
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 10742,
+   "volume": 102,
+   "listings": 2183,
+   "bidRatio": 105.3,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.953,
+   "officialRatio": 1.1481,
+   "officialProfit": -0.04
+  },
+  {
+   "name": "印花 | 爱弹寄语",
+   "hashName": "Sticker | Sent With Love",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.31,
+   "steam": 0.41,
+   "steamSell": 0.58,
+   "toHand": 0.27,
+   "ask": 0.31,
+   "prices": {
+    "buff": 0.34,
+    "yyyp": 0.31,
+    "c5": 0.34
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 30095,
+   "volume": 779,
+   "listings": 4515,
+   "bidRatio": 38.6,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.707,
+   "officialRatio": 1.1481,
+   "officialProfit": -0.04
+  },
+  {
+   "name": "MAC-10 | 坐牢 (久经沙场)",
+   "hashName": "MAC-10 | Ensnared (Field-Tested)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.31,
+   "steam": 0.41,
+   "steamSell": 0.48,
+   "toHand": 0.27,
+   "ask": 0.31,
+   "prices": {
+    "buff": 0.31,
+    "yyyp": 0.36,
+    "c5": 0.361
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 87551,
+   "volume": 3667,
+   "listings": 1081,
+   "bidRatio": 23.9,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.854,
+   "officialRatio": 1.1481,
+   "officialProfit": -0.04
+  },
+  {
    "name": "MAG-7（纪念品） | 海军之辉 (破损不堪)",
    "hashName": "Souvenir MAG-7 | Navy Sheen (Well-Worn)",
    "type": "枪械",
@@ -64258,7 +65392,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.23,
     "yyyp": 0.31,
-    "c5": 0.244
+    "c5": 0.276
    },
    "bestPlatform": "BUFF",
    "bidCount": 51823,
@@ -64430,33 +65564,6 @@ window.REALDATA = {
    "bidHealth": "warn",
    "buyEst": true,
    "buySellRatio": 0.902,
-   "officialRatio": 1.1739,
-   "officialProfit": -0.04
-  },
-  {
-   "name": "印花 | ropz | 2024年上海锦标赛",
-   "hashName": "Sticker | ropz | Shanghai 2024",
-   "type": "印花",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 0.27,
-   "steam": 0.37,
-   "steamSell": 0.39,
-   "toHand": 0.23,
-   "ask": 0.27,
-   "prices": {
-    "buff": 0.27,
-    "yyyp": 0.3,
-    "c5": 0.319
-   },
-   "bestPlatform": "BUFF",
-   "bidCount": 2032,
-   "volume": 123,
-   "listings": 1134,
-   "bidRatio": 16.5,
-   "bidHealth": "ok",
-   "buyEst": true,
-   "buySellRatio": 0.949,
    "officialRatio": 1.1739,
    "officialProfit": -0.04
   },
@@ -64662,13 +65769,13 @@ window.REALDATA = {
    "ask": 0.13,
    "prices": {
     "buff": 0.13,
-    "yyyp": 0.21,
+    "yyyp": 0.22,
     "c5": 0.212
    },
    "bestPlatform": "BUFF",
    "bidCount": 39939,
    "volume": 2208,
-   "listings": 1303,
+   "listings": 1300,
    "bidRatio": 18.1,
    "bidHealth": "ok",
    "buyEst": true,
@@ -64960,7 +66067,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.12,
     "yyyp": 0.12,
-    "c5": 0.372
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 17,
@@ -65271,6 +66378,33 @@ window.REALDATA = {
    "officialProfit": -0.03
   },
   {
+   "name": "印花 | Perfecto（闪耀）| 2024年上海锦标赛",
+   "hashName": "Sticker | Perfecto (Glitter) | Shanghai 2024",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.28,
+   "steam": 0.37,
+   "steamSell": 0.44,
+   "toHand": 0.23,
+   "ask": 0.28,
+   "prices": {
+    "buff": 0.28,
+    "yyyp": 0.28,
+    "c5": 0.404
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 290,
+   "volume": 32,
+   "listings": 84,
+   "bidRatio": 9.1,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.841,
+   "officialRatio": 1.2174,
+   "officialProfit": -0.05
+  },
+  {
    "name": "印花 | dycha（闪耀） | 2022年安特卫普锦标赛",
    "hashName": "Sticker | dycha (Glitter) | Antwerp 2022",
    "type": "印花",
@@ -65404,6 +66538,114 @@ window.REALDATA = {
    "buySellRatio": 0.931,
    "officialRatio": 1.2231,
    "officialProfit": -0.029
+  },
+  {
+   "name": "R8 左轮手枪（纪念品） | 镶嵌装饰 (久经沙场)",
+   "hashName": "Souvenir R8 Revolver | Inlay (Field-Tested)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.27,
+   "steam": 0.36,
+   "steamSell": 0.42,
+   "toHand": 0.22,
+   "ask": 0.27,
+   "prices": {
+    "buff": 0.31,
+    "yyyp": 0.27,
+    "c5": 0.361
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 398,
+   "volume": 182,
+   "listings": 409,
+   "bidRatio": 2.2,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.857,
+   "officialRatio": 1.2273,
+   "officialProfit": -0.05
+  },
+  {
+   "name": "印花 | 原爆点（闪耀）",
+   "hashName": "Sticker | Boom Epicenter (Glitter)",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.27,
+   "steam": 0.36,
+   "steamSell": 0.44,
+   "toHand": 0.22,
+   "ask": 0.27,
+   "prices": {
+    "buff": 0.28,
+    "yyyp": 0.27,
+    "c5": 0.329
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 6508,
+   "volume": 2045,
+   "listings": 4899,
+   "bidRatio": 3.2,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.818,
+   "officialRatio": 1.2273,
+   "officialProfit": -0.05
+  },
+  {
+   "name": "XM1014 | 铜斑迷彩 (战痕累累)",
+   "hashName": "XM1014 | Copperflage (Battle-Scarred)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.27,
+   "steam": 0.36,
+   "steamSell": 0.5,
+   "toHand": 0.22,
+   "ask": 0.27,
+   "prices": {
+    "buff": 0.27,
+    "yyyp": 0.28,
+    "c5": 0.287
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 7419,
+   "volume": 37,
+   "listings": 120,
+   "bidRatio": 200.5,
+   "bidHealth": "risk",
+   "buyEst": true,
+   "buySellRatio": 0.72,
+   "officialRatio": 1.2273,
+   "officialProfit": -0.05
+  },
+  {
+   "name": "印花 | 阿兹特克",
+   "hashName": "Sticker | Aztec",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.27,
+   "steam": 0.36,
+   "steamSell": 0.41,
+   "toHand": 0.22,
+   "ask": 0.27,
+   "prices": {
+    "buff": 0.27,
+    "yyyp": 0.34,
+    "c5": 0.329
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 193,
+   "volume": 63,
+   "listings": 181,
+   "bidRatio": 3.1,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.878,
+   "officialRatio": 1.2273,
+   "officialProfit": -0.05
   },
   {
    "name": "R8 左轮手枪 | 骸骨外罩 (略有磨损)",
@@ -65554,7 +66796,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.39,
     "yyyp": 0.26,
-    "c5": 0.414
+    "c5": null
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 499,
@@ -65811,33 +67053,6 @@ window.REALDATA = {
    "officialProfit": -0.02
   },
   {
-   "name": "印花 | apEX（闪耀）| 2024年上海锦标赛",
-   "hashName": "Sticker | apEX (Glitter) | Shanghai 2024",
-   "type": "印花",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 0.09,
-   "steam": 0.21,
-   "steamSell": 0.22,
-   "toHand": 0.07,
-   "ask": 0.09,
-   "prices": {
-    "buff": 0.16,
-    "yyyp": 0.09,
-    "c5": null
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 153,
-   "volume": 57,
-   "listings": 616,
-   "bidRatio": 2.7,
-   "bidHealth": "ok",
-   "buyEst": true,
-   "buySellRatio": 0.955,
-   "officialRatio": 1.2857,
-   "officialProfit": -0.02
-  },
-  {
    "name": "P250 | 绛络 (崭新出厂)",
    "hashName": "P250 | Plum Netting (Factory New)",
    "type": "枪械",
@@ -65856,7 +67071,7 @@ window.REALDATA = {
    "bestPlatform": "悠悠有品",
    "bidCount": 99,
    "volume": 471,
-   "listings": 1776,
+   "listings": 1773,
    "bidRatio": 0.2,
    "bidHealth": "ok",
    "buyEst": true,
@@ -66255,13 +67470,13 @@ window.REALDATA = {
    "ask": 0.22,
    "prices": {
     "buff": 0.22,
-    "yyyp": 0.3,
+    "yyyp": 0.29,
     "c5": 0.233
    },
    "bestPlatform": "BUFF",
    "bidCount": 19939,
    "volume": 376,
-   "listings": 1040,
+   "listings": 1041,
    "bidRatio": 53,
    "bidHealth": "warn",
    "buyEst": true,
@@ -66909,7 +68124,7 @@ window.REALDATA = {
    "bestPlatform": "悠悠有品",
    "bidCount": 326,
    "volume": 84,
-   "listings": 113,
+   "listings": 114,
    "bidRatio": 3.9,
    "bidHealth": "ok",
    "buyEst": true,
@@ -67184,6 +68399,33 @@ window.REALDATA = {
    "bidHealth": "ok",
    "buyEst": true,
    "buySellRatio": 0.75,
+   "officialRatio": 1.4286,
+   "officialProfit": -0.03
+  },
+  {
+   "name": "印花 | apEX（闪耀）| 2024年上海锦标赛",
+   "hashName": "Sticker | apEX (Glitter) | Shanghai 2024",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.1,
+   "steam": 0.21,
+   "steamSell": 0.22,
+   "toHand": 0.07,
+   "ask": 0.1,
+   "prices": {
+    "buff": 0.16,
+    "yyyp": 0.1,
+    "c5": null
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 153,
+   "volume": 57,
+   "listings": 616,
+   "bidRatio": 2.7,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.955,
    "officialRatio": 1.4286,
    "officialProfit": -0.03
   },
@@ -67800,7 +69042,7 @@ window.REALDATA = {
    "bestPlatform": "BUFF",
    "bidCount": 1080,
    "volume": 190,
-   "listings": 103,
+   "listings": 104,
    "bidRatio": 5.7,
    "bidHealth": "ok",
    "buyEst": true,
@@ -67888,6 +69130,114 @@ window.REALDATA = {
    "buySellRatio": 0.897,
    "officialRatio": 1.5,
    "officialProfit": -0.06
+  },
+  {
+   "name": "印花 | Natus Vincere | 2020 RMR",
+   "hashName": "Sticker | Natus Vincere | 2020 RMR",
+   "type": "印花",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.21,
+   "steam": 0.28,
+   "steamSell": 0.29,
+   "toHand": 0.14,
+   "ask": 0.21,
+   "prices": {
+    "buff": 0.21,
+    "yyyp": 0.21,
+    "c5": 0.298
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 692,
+   "volume": 976,
+   "listings": 1617,
+   "bidRatio": 0.7,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.966,
+   "officialRatio": 1.5,
+   "officialProfit": -0.07
+  },
+  {
+   "name": "MAC-10（纪念品） | 赭色大马士革 (久经沙场)",
+   "hashName": "Souvenir MAC-10 | Sienna Damask (Field-Tested)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.21,
+   "steam": 0.28,
+   "steamSell": 0.3,
+   "toHand": 0.14,
+   "ask": 0.21,
+   "prices": {
+    "buff": 0.23,
+    "yyyp": 0.21,
+    "c5": 0.298
+   },
+   "bestPlatform": "悠悠有品",
+   "bidCount": 5732,
+   "volume": 1476,
+   "listings": 1688,
+   "bidRatio": 3.9,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 0.933,
+   "officialRatio": 1.5,
+   "officialProfit": -0.07
+  },
+  {
+   "name": "G3SG1 | 多变迷彩 (破损不堪)",
+   "hashName": "G3SG1 | VariCamo (Well-Worn)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.21,
+   "steam": 0.28,
+   "steamSell": 0.3,
+   "toHand": 0.14,
+   "ask": 0.21,
+   "prices": {
+    "buff": 0.21,
+    "yyyp": 0.24,
+    "c5": 0.372
+   },
+   "bestPlatform": "BUFF",
+   "bidCount": 1955,
+   "volume": 48,
+   "listings": 81,
+   "bidRatio": 40.7,
+   "bidHealth": "warn",
+   "buyEst": true,
+   "buySellRatio": 0.933,
+   "officialRatio": 1.5,
+   "officialProfit": -0.07
+  },
+  {
+   "name": "FN57 | 秋日灌木 (崭新出厂)",
+   "hashName": "Five-SeveN | Autumn Thicket (Factory New)",
+   "type": "枪械",
+   "size": "小件",
+   "wear": "—",
+   "purchase": 0.106,
+   "steam": 0.21,
+   "steamSell": 0.21,
+   "toHand": 0.07,
+   "ask": 0.106,
+   "prices": {
+    "buff": 0.13,
+    "yyyp": 0.11,
+    "c5": 0.106
+   },
+   "bestPlatform": "C5",
+   "bidCount": 100,
+   "volume": 414,
+   "listings": 1620,
+   "bidRatio": 0.2,
+   "bidHealth": "ok",
+   "buyEst": true,
+   "buySellRatio": 1,
+   "officialRatio": 1.5143,
+   "officialProfit": -0.036
   },
   {
    "name": "G3SG1 | 红碧玉 (崭新出厂)",
@@ -68315,33 +69665,6 @@ window.REALDATA = {
    "volume": 582,
    "listings": 1778,
    "bidRatio": 0,
-   "bidHealth": "ok",
-   "buyEst": true,
-   "buySellRatio": 1,
-   "officialRatio": 1.5714,
-   "officialProfit": -0.04
-  },
-  {
-   "name": "FN57 | 秋日灌木 (崭新出厂)",
-   "hashName": "Five-SeveN | Autumn Thicket (Factory New)",
-   "type": "枪械",
-   "size": "小件",
-   "wear": "—",
-   "purchase": 0.11,
-   "steam": 0.21,
-   "steamSell": 0.21,
-   "toHand": 0.07,
-   "ask": 0.11,
-   "prices": {
-    "buff": 0.13,
-    "yyyp": 0.11,
-    "c5": null
-   },
-   "bestPlatform": "悠悠有品",
-   "bidCount": 100,
-   "volume": 414,
-   "listings": 1620,
-   "bidRatio": 0.2,
    "bidHealth": "ok",
    "buyEst": true,
    "buySellRatio": 1,
@@ -69172,7 +70495,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.12,
     "yyyp": 0.13,
-    "c5": 0.223
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 53,
@@ -69334,7 +70657,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.12,
     "yyyp": 0.5,
-    "c5": 0.138
+    "c5": null
    },
    "bestPlatform": "BUFF",
    "bidCount": 8,
@@ -69901,7 +71224,7 @@ window.REALDATA = {
    "prices": {
     "buff": 0.16,
     "yyyp": 0.15,
-    "c5": null
+    "c5": 0.478
    },
    "bestPlatform": "悠悠有品",
    "bidCount": 3,
