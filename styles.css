@@ -357,6 +357,13 @@ tbody tr:hover { background: var(--panel2); }
 .btn-primary { background: var(--accent); color: #fff; border: none; }
 .btn-secondary { background: var(--bg2); color: var(--text); border: 1px solid var(--border); }
 
+/* 分批加载条 */
+.load-more-bar {
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    padding: 18px 12px; color: var(--muted); font-size: 12px;
+}
+.load-more-bar .view-toggle { padding: 6px 16px; font-size: 12px; }
+
 /* Empty */
 .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
 .empty-icon { font-size: 42px; margin-bottom: 12px; }
