@@ -700,7 +700,9 @@ let lastWriteMs = Date.now(); // 数据文件真实写入时间（由 /api/statu
 let refreshState = 'ok';      // ok | loading | err
 // 静态托管模式（GitHub Pages）：无 /api 后端，数据由 GitHub Actions 定时抓取并提交。
 // 更新按钮降级为「带时间戳重新拉取静态数据文件破 CDN 缓存」，倒计时显示云端更新频率。
-let STATIC_MODE = false;
+// GitHub Pages / 本地文件打开时没有 /api 后端，直接进静态模式，
+// 避免首屏发出 3 次必失败的 /api/status 请求（每次都要等国际链路往返）
+let STATIC_MODE = /\.github\.io$/i.test(location.hostname) || location.protocol === 'file:';
 
 let _btnResetTimer = null;
 function setRefreshStatus(state, text) {
@@ -738,6 +740,7 @@ function tickCountdown() {
 // 静态托管（GitHub Pages）没有 /api 后端 → /api/status 返回非 JSON，fetch().json() 抛错，
 // 此处判定为静态模式并返回 null，前端所有刷新逻辑据此走「重载静态文件」分支。
 async function syncServerTime() {
+    if (STATIC_MODE) return null;
     try {
         const st = await fetch('/api/status?_t=' + Date.now(), { cache: 'no-store' }).then(r => r.json());
         STATIC_MODE = false;
