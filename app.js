@@ -437,29 +437,37 @@ function renderChart(list) {
     svg += `<text class="axis-label" x="${L + pw / 2}" y="${H - 6}" text-anchor="middle">比例（BUFF现价 ÷ Steam求购价）→ 越低越好</text>`;
     svg += `<text class="axis-label" transform="translate(14 ${T + ph / 2}) rotate(-90)" text-anchor="middle">流通性评分 → 越高越好</text>`;
 
-    // 气泡
+    // 气泡：超过 600 个时均匀抽样，保留整体分布但避免几千个 SVG 节点拖慢渲染
     const maxProfit = Math.max(1, ...list.map(d => d.profit));
-    [...list].reverse().forEach(d => {
+    const step = Math.max(1, Math.ceil(list.length / 600));
+    const sampled = list.filter((_, i) => i % step === 0);
+    [...sampled].reverse().forEach(d => {
         const x = X(d.ratio), y = Y(d.liquidity);
         const r = 3 + Math.sqrt(Math.max(d.profit, 0) / maxProfit) * 9;
         const c = colorForScore(d.score);
         svg += `<circle class="bubble" cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity="0.42" stroke="${c}" stroke-width="1.2" data-idx="${d.idx}"><title>${d.name}（${d.size}）\n最低售价 ${fmtY(d.purchase)}（${d.bestPlatform}）· Steam求购价 ${fmtY(d.steam)} · 到手 ${fmtY(d.toHand != null ? d.toHand : steamToHand(d.steam))}\n比例 ${d.ratio.toFixed(3)} · 流通 ${Math.round(d.liquidity)} · 利润 ${fmtY(d.profit)} · 评分 ${d.score.toFixed(1)}</title></circle>`;
     });
     $('scatter').innerHTML = svg;
-    document.querySelectorAll('.bubble').forEach(el => el.onclick = () => {
+    // 事件委托：2600 个气泡不逐个绑定，减少初始化开销
+    $('scatter').onclick = e => {
+        const el = e.target.closest('.bubble');
+        if (!el) return;
+        const pos = visibleList.findIndex(d => String(d.idx) === String(el.dataset.idx));
+        if (pos < 0) return;
+        // 目标行若未渲染，先分批加载到覆盖它
+        while (shownRows <= pos && shownRows < visibleList.length) loadMore();
         const row = document.querySelector(`[data-row="${el.dataset.idx}"]`);
         if (row) { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); row.style.background = '#3a2f12'; setTimeout(() => row.style.background = '', 1200); }
-    });
+    };
 }
 
-/* ========== 渲染：表格 ========== */
-function renderTable(list) {
-    const isDota = state.game === 'dota';
-    const head = `<thead><tr>
-        <th>#</th><th>饰品名称</th><th>类型</th><th>规格</th><th>比例</th><th>最低售价(买入)</th>
-        <th>${isDota ? 'Steam求购价' : '求购价<span class="est-mark" title="CSQAQ 估算价，非真实买单簿，砸单前请到 Steam 实盘核实">估⚠</span>'}</th><th>到手</th><th>预估利润</th><th>${isDota ? '30天成交' : '有效求购 / 总量⚠'}</th><th>流通性</th><th>综合评分</th><th>建议</th><th>购买辅助</th>
-    </tr></thead>`;
-    const rows = list.map((d, i) => {
+/* ========== 渲染：表格（分批渲染，滚动到底自动追加，避免一次性塞几万 DOM 节点） ========== */
+const INITIAL_ROWS = 100;   // 首屏只渲染 100 行
+const MORE_ROWS = 200;      // 每次追加 200 行
+let visibleList = [];       // 当前筛选结果的完整列表
+let shownRows = INITIAL_ROWS;
+
+function tableRowHtml(d, i, isDota) {
         const rec = recForScore(d.score);
         const c = colorForScore(d.score);
         // 三平台比价：hover 显示明细，主格显示最低价 + 来源平台角标
@@ -490,13 +498,27 @@ function renderTable(list) {
             <td><span class="recommend ${rec.cls}">${rec.text}</span></td>
             <td>${buyOpsHtml(d)}</td>
         </tr>`;
-    }).join('');
+}
+
+function renderTable(list) {
+    const isDota = state.game === 'dota';
+    const head = `<thead><tr>
+        <th>#</th><th>饰品名称</th><th>类型</th><th>规格</th><th>比例</th><th>最低售价(买入)</th>
+        <th>${isDota ? 'Steam求购价' : '求购价<span class="est-mark" title="CSQAQ 估算价，非真实买单簿，砸单前请到 Steam 实盘核实">估⚠</span>'}</th><th>到手</th><th>预估利润</th><th>${isDota ? '30天成交' : '有效求购 / 总量⚠'}</th><th>流通性</th><th>综合评分</th><th>建议</th><th>购买辅助</th>
+    </tr></thead>`;
+    const rows = list.slice(0, shownRows).map((d, i) => tableRowHtml(d, i, isDota)).join('');
     $('tableWrap').innerHTML = `<table>${head}<tbody>${rows}</tbody></table>`;
 }
 
+function appendTableRows(list, from, to) {
+    const isDota = state.game === 'dota';
+    const tbody = $('tableWrap').querySelector('tbody');
+    if (!tbody) return;
+    tbody.insertAdjacentHTML('beforeend', list.slice(from, to).map((d, i) => tableRowHtml(d, i + from, isDota)).join(''));
+}
+
 /* ========== 渲染：卡片 ========== */
-function renderCards(list) {
-    $('cardWrap').innerHTML = list.map((d, i) => {
+function cardHtml(d, i) {
         const rec = recForScore(d.score);
         const c = colorForScore(d.score);
         return `<div class="skin-card" data-row="${d.idx}">
@@ -514,27 +536,54 @@ function renderCards(list) {
             </div>
             ${buyOpsHtml(d, 'card-buy-ops')}
         </div>`;
-    }).join('');
+}
+
+function renderCards(list) {
+    $('cardWrap').innerHTML = list.slice(0, shownRows).map((d, i) => cardHtml(d, i)).join('');
+}
+
+function appendCards(list, from, to) {
+    $('cardWrap').insertAdjacentHTML('beforeend', list.slice(from, to).map((d, i) => cardHtml(d, i + from)).join(''));
+}
+
+/* ========== 分批加载 ========== */
+function updateLoadMore() {
+    const bar = $('loadMoreBar');
+    const total = visibleList.length;
+    const shown = Math.min(shownRows, total);
+    bar.classList.toggle('hidden', shown >= total);
+    $('loadMoreInfo').textContent = `已显示 ${shown} / 共 ${total} 件 · 滚动到底自动加载`;
+}
+
+function loadMore() {
+    if (shownRows >= visibleList.length) return;
+    const from = shownRows;
+    shownRows = Math.min(shownRows + MORE_ROWS, visibleList.length);
+    if (state.view === 'table') appendTableRows(visibleList, from, shownRows);
+    else appendCards(visibleList, from, shownRows);
+    updateLoadMore();
 }
 
 /* ========== 主渲染 ========== */
 function renderAll() {
-    const list = getResults();
+    visibleList = getResults();
+    shownRows = INITIAL_ROWS;
+    const list = visibleList;
     renderSource();
     $('resultCount').textContent = `共 ${list.length} 件`;
     $('emptyState').classList.toggle('hidden', list.length > 0);
     renderStats(list);
+    renderChart(list);
     if (state.view === 'table') {
-        renderChart(list);
         renderTable(list);
         $('tableWrap').classList.remove('hidden');
         $('cardWrap').classList.add('hidden');
     } else {
-        renderChart(list);
         renderCards(list);
         $('cardWrap').classList.remove('hidden');
         $('tableWrap').classList.add('hidden');
     }
+    updateLoadMore();
 }
 
 /* ========== 数据管理：导入 / 导出 / 恢复 ========== */
@@ -862,15 +911,22 @@ document.addEventListener('click', e => {
     else if (btn.dataset.act === 'copyPrice') copyToClipboard(String(d.purchase), btn);
 });
 
+// 滑块/搜索防抖：拖动时数值实时更新，重渲染延迟到停手后，避免每帧重建整表
+let renderTimer = null;
+function scheduleRender() {
+    clearTimeout(renderTimer);
+    renderTimer = setTimeout(renderAll, 120);
+}
+
 function bindEvents() {
     // 游戏切换
     document.querySelectorAll('.game-tab').forEach(btn => btn.onclick = () => switchGame(btn.dataset.game));
 
-    $('ratioMax').oninput = e => { state.ratioMax = +e.target.value; $('ratioMaxVal').textContent = (+e.target.value).toFixed(2); renderAll(); };
-    $('bidMin').oninput = e => { state.bidMin = +e.target.value; $('bidMinVal').textContent = e.target.value; renderAll(); };
-    $('liqMin').oninput = e => { state.liqMin = +e.target.value; $('liqMinVal').textContent = e.target.value; renderAll(); };
-    $('priceMax').oninput = e => { state.priceMax = +e.target.value; $('priceMaxVal').textContent = (+e.target.value >= 10000 ? (+e.target.value / 10000).toFixed(1) + '万' : e.target.value); renderAll(); };
-    $('searchInput').oninput = e => { state.search = e.target.value.trim(); renderAll(); };
+    $('ratioMax').oninput = e => { state.ratioMax = +e.target.value; $('ratioMaxVal').textContent = (+e.target.value).toFixed(2); scheduleRender(); };
+    $('bidMin').oninput = e => { state.bidMin = +e.target.value; $('bidMinVal').textContent = e.target.value; scheduleRender(); };
+    $('liqMin').oninput = e => { state.liqMin = +e.target.value; $('liqMinVal').textContent = e.target.value; scheduleRender(); };
+    $('priceMax').oninput = e => { state.priceMax = +e.target.value; $('priceMaxVal').textContent = (+e.target.value >= 10000 ? (+e.target.value / 10000).toFixed(1) + '万' : e.target.value); scheduleRender(); };
+    $('searchInput').oninput = e => { state.search = e.target.value.trim(); scheduleRender(); };
     $('sortBy').onchange = e => { state.sortBy = e.target.value; renderAll(); };
 
     const syncWeight = () => {
@@ -878,7 +934,7 @@ function bindEvents() {
         state.wLiq = +$('wLiq').value;
         $('wRatioVal').textContent = state.wRatio + '%';
         $('wLiqVal').textContent = state.wLiq + '%';
-        renderAll();
+        scheduleRender();
     };
     $('wRatio').oninput = syncWeight;
     $('wLiq').oninput = syncWeight;
@@ -942,6 +998,20 @@ function bindEvents() {
         setRefreshStatus('ok', '✓ 已恢复');
         setTimeout(tickCountdown, 1500);
     };
+
+    // 分批加载：点按钮或滚动到底部附近自动追加下一批
+    $('loadMoreBtn').onclick = loadMore;
+    let scrollTick = false;
+    window.addEventListener('scroll', () => {
+        if (scrollTick || shownRows >= visibleList.length) return;
+        scrollTick = true;
+        requestAnimationFrame(() => {
+            scrollTick = false;
+            const bar = $('loadMoreBar');
+            if (bar.classList.contains('hidden')) return;
+            if (bar.getBoundingClientRect().top < window.innerHeight + 400) loadMore();
+        });
+    }, { passive: true });
 }
 
 /* ========== 初始化 ========== */
