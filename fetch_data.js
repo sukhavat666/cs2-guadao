@@ -244,23 +244,21 @@ async function main() {
         else if (cost === buff && buff != null && (yyyp == null || buff <= yyyp)) bestPlatform = 'BUFF';
         else if (cost === yyyp && yyyp != null) bestPlatform = '悠悠有品';
 
+        // 只输出不可推导的原始字段；wear/toHand/ask/officialRatio/officialProfit/bidRatio/buyEst
+        // 由前端 enrich() 统一补齐（都是定值或可由 purchase/steam/bidCount/volume 算出），
+        // 避免 2600 件重复字段让 realdata.js 体积翻倍、拖慢国内访问 GitHub Pages 的首屏下载。
         items.push({
             name: (x.name || '').replace('★ ', ''),
             hashName: x.market_hash_name || '',   // 英文名，用于 Steam 市场精确搜索直链
-            type, size, wear: '—',
+            type, size,
             purchase: +cost.toFixed(3),
             steam: +steamBuy.toFixed(3),
             steamSell: +steamSell.toFixed(3),
-            toHand: +toHand.toFixed(3),
-            ask: +cost.toFixed(3),
             prices: { buff: buff != null ? +buff.toFixed(3) : null, yyyp: yyyp != null ? +yyyp.toFixed(3) : null, c5: c5 != null ? +c5.toFixed(3) : null },
             bestPlatform,
             bidCount, volume, listings,
-            bidRatio: +bidRatio.toFixed(1), bidHealth,
-            buyEst: true,                          // 求购价为 CSQAQ 估算值，非真实买单簿（前端需标注）
+            bidHealth,
             buySellRatio: +buySellRatio.toFixed(3), // 求购价/在售价，供核验提示
-            officialRatio: +ratio.toFixed(4),
-            officialProfit: +profit.toFixed(3),
         });
     }
 
@@ -305,7 +303,8 @@ async function main() {
         return;
     }
 
-    fs.writeFileSync(file, 'window.REALDATA = ' + JSON.stringify(out, null, 1) + ';\n');
+    // 紧凑 JSON（不带缩进空白）：2600 件省约 350KB 明文，加快 GitHub Pages 首屏下载
+    fs.writeFileSync(file, 'window.REALDATA = ' + JSON.stringify(out) + ';\n');
     console.log(`\n已写入 ${file}，共 ${items.length} 件（印花 ${nStamp}），抓取时间 ${fetched}`);
 }
 

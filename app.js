@@ -94,6 +94,9 @@ function steamToHand(p) {
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 function enrich(d) {
+    // 紧凑抓取数据省略了可推导字段，此处补齐；自定义导入数据若自带则优先保留
+    const ask = (typeof d.ask === 'number') ? d.ask : d.purchase;
+    const wear = d.wear != null ? d.wear : '—';
     // 比例：优先用抓取时算好的比例（越低越好），否则用 最低现价 ÷ 到手余额
     const toHand = (typeof d.toHand === 'number' && d.toHand > 0) ? d.toHand : steamToHand(d.steam);
     const hasOfficial = typeof d.officialRatio === 'number' && d.officialRatio > 0;
@@ -140,7 +143,9 @@ function enrich(d) {
     }
     // 比例得分：最低现价÷到手余额 0.15→满分，0.65→0分（低价印花可达0.15深折）
     const ratioScore = clamp((0.65 - ratio) / 0.5, 0, 1) * 100;
-    return { ...d, toHand, ratio, profit, profitRate, rawBid, effectiveBid, liquidity, ratioScore };
+    const bidRatio = (typeof d.bidRatio === 'number') ? d.bidRatio
+        : (Number(d.volume) > 0 ? Number(d.bidCount) / Number(d.volume) : (Number(d.bidCount) > 0 ? 999 : 0));
+    return { ...d, ask, wear, toHand, ratio, profit, profitRate, rawBid, effectiveBid, bidRatio, liquidity, ratioScore };
 }
 let RAW = REAL.map(d => ({ ...d }));   // 原始副本，供"恢复原始数据"用
 let DATA = RAW.map(enrich);
